@@ -678,6 +678,7 @@ Procedural languages like C are mostly a list of steps telling the computer exac
 
 - **[All about Zig](https://ziggit.dev/t/zig-learning-resources/3160)**
 - **[Awesome Zig](https://github.com/zigcc/awesome-zig)**
+- **[Ziglings](https://codeberg.org/ziglings/exercises)** A list of broken prorgams that you have to resolve to exercise in Zig.
 
 #### Odin
 
