@@ -1,0 +1,48 @@
+#### Think Beyond Objects
+
+Low-level programming also asks you to think differently about how a program is structured. In particular, don't lean too hard on object-oriented thinking. Pay attention to how data is stored, how memory is managed, how control flow works, and how your program talks to the hardware underneath. Along the way you'll run into styles that are more [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [function-based](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) than what you're used to.
+
+Here's the same task written in an OOP style in Java and a procedural style in C.
+
+**Java:**
+```java
+class Player {
+    int health;
+
+    void takeDamage(int damage) {
+        health -= damage;
+    }
+}
+
+Player player = new Player();
+player.health = 100;
+
+player.takeDamage(20);
+```
+
+**C:**
+```c
+struct Player {
+    int health;
+};
+
+void take_damage(struct Player *player, int damage) {
+    player->health -= damage;
+}
+
+int main(void) {
+    struct Player player = {100};
+    take_damage(&player, 20);
+    printf("%d\n", player.health);
+
+    return 0;
+}
+```
+
+> **Why is C written this way ?** C has no classes or methods. A `struct` groups data, and behavior lives in plain functions that are kept separate from that data. Notice that `take_damage` receives `&player`, the address of the struct. C passes arguments by value, so without the pointer the function would only get a copy, and the original `health` would stay untouched.
+
+This gives you more control over how data is stored, accessed, and changed. Instead of piling up layers of abstraction, you can see exactly what gets passed around, where it lives in memory, and how the different parts of your program touch it.
+
+> None of this means OOP is bad or something to avoid. It's used heavily in C++, especially in game development, graphics, simulations, and large software projects. Just don't treat it as the default answer to every problem.
+
+You don't have to relearn everything from scratch. Focus on the C concepts and computer fundamentals you haven't seen yet, and once you're comfortable with memory, data representation, and program flow, you can look into other programming styles and see where each one makes sense.

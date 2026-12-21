@@ -1,22 +1,60 @@
-import { API_BASE, RAW_BASE, REPO } from './config.js';
+import { API_BASE, RAW_BASE, REPO } from "./config.js";
+
+let contentBase;
 
 async function fetchJson(path) {
-    const response = await fetch(`${API_BASE}${path}`);
-    if (!response.ok) throw new Error(`GitHub API responded with ${response.status}`);
-    return response.json();
+  const response = await fetch(`${API_BASE}${path}`);
+  if (!response.ok) {
+    throw new Error(`GitHub API responded with ${response.status}`);
+  }
+  return response.json();
 }
 
 export async function fetchReadme() {
-    const response = await fetch(`${RAW_BASE}README.md?_=${Date.now()}`, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`GitHub responded with ${response.status}`);
-    return response.text();
+  const candidates = [
+    new URL(".", document.baseURI),
+    new URL("..", document.baseURI),
+    new URL(RAW_BASE),
+  ];
+  let lastError;
+  for (const base of candidates) {
+    try {
+      const markdown = await fetchMarkdownFrom(base, "README.md");
+      contentBase = base;
+      return markdown;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
 }
 
-export async function fetchLastUpdated() {
-    const [latest] = await fetchJson(`/commits?path=README.md&sha=${REPO.branch}&per_page=1`);
-    return new Date(latest.commit.committer.date);
+async function fetchMarkdownFrom(base, path) {
+  const response = await fetch(new URL(path, base), { cache: "no-cache" });
+  if (!response.ok) {
+    throw new Error(`Could not load ${path} (${response.status})`);
+  }
+  if (response.headers.get("content-type")?.includes("text/html")) {
+    throw new Error(`Expected Markdown for ${path}`);
+  }
+  return response.text();
 }
 
-export const fetchRepoStats = () => fetchJson('');
+export function fetchMarkdown(path) {
+  return fetchMarkdownFrom(contentBase, path);
+}
 
-export const fetchContributors = () => fetchJson('/contributors?per_page=12');
+export async function fetchLastUpdated(path) {
+  const [latest] = await fetchJson(
+    `/commits?path=${encodeURIComponent(path)}&sha=${REPO.branch}&per_page=1`,
+  );
+  return latest ? new Date(latest.commit.committer.date) : null;
+}
+
+export function fetchRepoStats() {
+  return fetchJson("");
+}
+
+export function fetchContributors() {
+  return fetchJson("/contributors?per_page=12");
+}

@@ -2,8 +2,8 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main"] 
-  workflow_dispatch:      
+    branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,6 +26,11 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
+      - name: Copy guide content
+        run: |
+          cp README.md www/README.md
+          cp -R docs www/docs
 
       - name: Upload artifact (www/ folder)
         uses: actions/upload-pages-artifact@v3

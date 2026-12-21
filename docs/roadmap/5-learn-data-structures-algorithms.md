@@ -1,0 +1,21 @@
+## 5. Learn Data Structures & Algorithms
+
+Once you're comfortable writing programs in C, start learning data structures and algorithms (DSA). They're the tools you use to organize data and solve problems efficiently. Don't try to learn everything at once, though. DSA is a big topic, and it's much easier to take in small steps.
+
+Start with [arrays](https://en.wikipedia.org/wiki/Array_(data_structure)) and [linked lists](https://en.wikipedia.org/wiki/Linked_list). They show you how data is stored in memory and how pointers connect it, which is something C teaches really well. Alongside them, learn the simple forms of [searching](https://en.wikipedia.org/wiki/Search_algorithm) and [sorting](https://en.wikipedia.org/wiki/Sorting_algorithm), like linear search, binary search, and bubble sort. Get comfortable with [recursion](https://en.wikipedia.org/wiki/Recursion_(computer_science)) too, since a lot of the later topics build on it.
+
+Once those feel natural, move on to [stacks](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)), [queues](https://en.wikipedia.org/wiki/Queue_(abstract_data_type)), and [hash tables](https://en.wikipedia.org/wiki/Hash_table). After that, learn [trees](https://en.wikipedia.org/wiki/Binary_tree) and [traversal techniques](https://en.wikipedia.org/wiki/Tree_traversal), then [heaps](https://en.wikipedia.org/wiki/Heap_(data_structure)) and [graphs](https://en.wikipedia.org/wiki/Graph_(abstract_data_type)). These are the hardest ones, so it's okay to leave them for last.
+
+After each topic, solve a few small problems before moving on. Don't worry about memorizing everything. Focus on understanding why each one works, and the problem-solving skills will come with practice.
+
+> DSA doesn't depend on any language, so you can learn the core ideas in whatever you like. Since this roadmap is about low-level programming, though, resources that teach it in C will usually serve you better.
+
+- **[MIT 6.006: Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/)**
+- **[CS3 Data Structures & Algorithms](https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/index.html)**
+- **[Analysis of Algorithms Lectures](https://www3.cs.stonybrook.edu/~skiena/373/videos/)**
+- **[Notes on Data Structures and Programming Techniques](https://cs.yale.edu/homes/aspnes/classes/223/notes.html)**
+- **[Algorithms for Competitive Programming](https://cp-algorithms.com/)**
+- **[Algorithms Design in C](https://www.ime.usp.br/~pf/algorithms/)**
+- **[C DSA interactive Suite](https://github.com/darshan2456/C_DSA_interactive_suite)**
+- **[Algorithms (Sedgewick & Wayne)](https://algs4.cs.princeton.edu/home/)**
+- **[Algorithm Books](https://github.com/0bprashanthc/algorithm-books/tree/master)**
