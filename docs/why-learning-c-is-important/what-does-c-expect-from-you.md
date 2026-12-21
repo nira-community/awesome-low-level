@@ -12,7 +12,7 @@ for (int i = 0; i <= 3; i++) {   // bug: should be i < 3
 }
 ```
 
-> **What goes wrong:** The array only has indexes 0, 1, and 2, so `numbers[3]` reads memory that doesn't belong to the array. C won't stop you or print an error. That's undefined behavior: the program might print garbage, crash, or seem to work fine today and break tomorrow. Higher-level languages usually catch this and throw an exception, while C trusts you to get it right.
+> **What goes wrong:** The array only has indexes 0, 1, and 2, so `numbers[3]` reads memory that doesn't belong to the array. C won't stop you or print an error. That's undefined behavior: the program might print garbage, crash, or seem to work fine today and break tomorrow. Higher-level languages usually catch this and throw an [exception](https://en.wikipedia.org/wiki/Exception_handling), while C trusts you to get it right.
 
 This exact mistake has its own entry in the SEI CERT C Coding Standard, a widely used set of rules for writing safer C. It explains why out-of-bounds access happens and shows compliant fixes:
 

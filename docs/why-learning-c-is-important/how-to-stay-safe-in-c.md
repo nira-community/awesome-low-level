@@ -33,7 +33,7 @@ int get_item(const int *arr, size_t len, size_t index, int *out) {
 gcc -Wall -Wextra -g -fsanitize=address,undefined main.c -o main
 ```
 
-> `-fsanitize=address` catches out-of-bounds reads and writes, use-after-free, and memory leaks. `-fsanitize=undefined` catches things like signed integer overflow and bad shifts. Valgrind is another good option. These tools slow your program down, so use them while developing and testing, not in the final build.
+> [`-fsanitize=address`](https://en.wikipedia.org/wiki/AddressSanitizer) catches out-of-bounds reads and writes, use-after-free, and memory leaks. `-fsanitize=undefined` catches things like [signed integer overflow](https://en.wikipedia.org/wiki/Integer_overflow) and bad shifts. Valgrind is another good option. These tools slow your program down, so use them while developing and testing, not in the final build.
 
 **4. Avoid the other common sources of undefined behavior.**
 

@@ -2,7 +2,7 @@
 
 <img width="150" alt="odin" src="https://github.com/user-attachments/assets/0d3d6347-2da6-4545-9a8c-391259d70d93" />
 
-Odin is a systems programming language built around simplicity and data-oriented design. It uses manual memory management with explicit allocators, and it ships with built-in vector and matrix types, which makes it popular for games and graphics work.
+Odin is a systems programming language built around simplicity and data-oriented design. It uses manual memory management with explicit allocators, and it ships with built-in [vector and matrix types](https://en.wikipedia.org/wiki/Linear_algebra), which makes it popular for games and graphics work.
 
 - **[Odin Overview](https://odin-lang.org/docs/overview/)**
 - **[Odin Demo Program](https://github.com/odin-lang/Odin/blob/master/examples/demo/demo.odin)**

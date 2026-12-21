@@ -1,6 +1,6 @@
 #### Think Beyond Objects
 
-Low-level programming also asks you to think differently about how a program is structured. In particular, don't lean too hard on object-oriented thinking. Pay attention to how data is stored, how memory is managed, how control flow works, and how your program talks to the hardware underneath. Along the way you'll run into styles that are more [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [function-based](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) than what you're used to.
+Low-level programming also asks you to think differently about how a program is structured. In particular, don't lean too hard on [object-oriented thinking](https://en.wikipedia.org/wiki/Object-oriented_programming). Pay attention to how data is stored, how memory is managed, how [control flow](https://en.wikipedia.org/wiki/Control_flow) works, and how your program talks to the hardware underneath. Along the way you'll run into styles that are more [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [function-based](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) than what you're used to.
 
 Here's the same task written in an OOP style in Java and a procedural style in C.
 
@@ -39,7 +39,7 @@ int main(void) {
 }
 ```
 
-> **Why is C written this way ?** C has no classes or methods. A `struct` groups data, and behavior lives in plain functions that are kept separate from that data. Notice that `take_damage` receives `&player`, the address of the struct. C passes arguments by value, so without the pointer the function would only get a copy, and the original `health` would stay untouched.
+> **Why is C written this way ?** C has no classes or methods. A [`struct`](https://en.wikipedia.org/wiki/Struct_(C_programming_language)) groups data, and behavior lives in plain functions that are kept separate from that data. Notice that `take_damage` receives `&player`, the address of the struct. C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value), so without the pointer the function would only get a copy, and the original `health` would stay untouched.
 
 This gives you more control over how data is stored, accessed, and changed. Instead of piling up layers of abstraction, you can see exactly what gets passed around, where it lives in memory, and how the different parts of your program touch it.
 

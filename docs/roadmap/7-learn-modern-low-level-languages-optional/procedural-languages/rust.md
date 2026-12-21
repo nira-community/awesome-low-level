@@ -2,7 +2,7 @@
 
 <img width="150" alt="rust-logo-512x512" src="https://github.com/user-attachments/assets/86e703e4-ff32-44c2-9e65-4dc8af1093c7" />
 
-[Rust](https://en.wikipedia.org/wiki/Rust_(programming_language)) is built for systems programming. Its ownership and borrowing rules are checked at compile time, which gives you memory safety and data-race freedom without a garbage collector.
+[Rust](https://en.wikipedia.org/wiki/Rust_(programming_language)) is built for systems programming. Its ownership and borrowing rules are checked at compile time, which gives you [memory safety](https://en.wikipedia.org/wiki/Memory_safety) and [data-race freedom](https://en.wikipedia.org/wiki/Race_condition#Data_race) without a garbage collector.
 
 - **[The Rust Programming Language](https://doc.rust-lang.org/book/)**
 - **[Rustlings](https://github.com/rust-lang/rustlings)**
