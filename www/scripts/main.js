@@ -33,7 +33,6 @@ const dom = {
 const state = {
   source: null,
   toc: null,
-  items: [],
   itemsById: new Map(),
   routesByPath: new Map([["README.md", ""]]),
   sectionCache: new Map(),
@@ -278,12 +277,11 @@ function render(markdown) {
     throw new Error("The README has no guide pages.");
   }
   state.source = source;
-  state.items = items;
   state.itemsById.clear();
-  indexItems(state.items);
+  indexItems(items);
 
-  dom.tocBox.hidden = !state.items.length;
-  state.toc = createToc(state.items, (expanded) => {
+  dom.tocBox.hidden = false;
+  state.toc = createToc(items, (expanded) => {
     dom.tocExpandAll.textContent = expanded ? "collapse all" : "expand all";
   });
   dom.tocExpandAll.hidden = !state.toc.hasBranches;

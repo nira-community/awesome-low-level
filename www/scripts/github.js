@@ -12,7 +12,7 @@ async function fetchJson(path) {
 
 export async function fetchReadme() {
   const candidates = [
-    new URL(".", document.baseURI),
+    new URL("guide/", document.baseURI),
     new URL("..", document.baseURI),
     new URL(RAW_BASE),
   ];

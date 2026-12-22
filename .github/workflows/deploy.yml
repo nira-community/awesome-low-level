@@ -29,8 +29,9 @@ jobs:
 
       - name: Copy guide content
         run: |
-          cp README.md www/README.md
-          cp -R docs www/docs
+          mkdir -p www/guide
+          cp README.md www/guide/README.md
+          cp -R docs www/guide/docs
 
       - name: Upload artifact (www/ folder)
         uses: actions/upload-pages-artifact@v3
