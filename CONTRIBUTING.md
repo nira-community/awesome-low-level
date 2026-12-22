@@ -1,14 +1,21 @@
 # Contribution Guidelines
 
-Anyone can contribute. You can add useful resources, fix mistakes, update links, or improve explanations.
+Anyone can contribute to Awesome Low Level. You can add useful resources, fix mistakes, update links, improve explanations, or help develop the website.
 
-## Editing an Existing Section
+## Getting Started
+
+- **Learning guide:** Use the [table of contents](README.md) to find the section you want to contribute to.
+- **Website:** Start with the [website documentation](www/README.md). It covers local development, how the wiki works, styling, and deployment.
+
+## Contributing to the Learning Guide
+
+### Editing an Existing Section
 
 1. Find the section in `docs/` using the [table of contents](README.md).
 2. Edit the relevant Markdown file.
 3. Check that your changes follow the guidelines below.
 
-## Adding Resources
+### Adding Resources
 
 - Check that the resource is relevant, useful, and not already listed.
 - Prefer free resources, official documentation, good books, courses, and practical projects.
@@ -24,7 +31,7 @@ Use this format.
 
 Add a short description only when needed.
 
-## Writing a Section
+### Writing a Section
 
 - Explain what the topic is, why it matters, and what people should learn.
 - Use simple English and write in your own words.
@@ -33,14 +40,23 @@ Add a short description only when needed.
 - Follow the existing heading levels and formatting.
 - Use relative links to other Markdown files in the guide.
 
-## Adding a New Section
+### Adding a New Section
 
 1. Create a Markdown file in the right folder under `docs/`.
 2. If the section has subsections, create a folder with a `README.md` and a file for each subsection.
 3. Add its link to the table of contents in the root `README.md`.
 4. Match the heading title, indentation, and order of nearby entries.
 
-The website builds its navigation from the root `README.md`. Update the table of contents when you rename or move a section. Add a new section only when it covers a meaningful topic.
+The website builds its navigation from the root `README.md`. Update the table of contents and affected links when you rename or move a section. Add a new section only when it covers a meaningful topic.
+
+## Contributing to the Website
+
+The website's source files and developer documentation are in `www/`.
+
+1. Read the [website documentation](www/README.md) to understand the project structure.
+2. Follow the [local development guide](www/docs/local-development.md) to run the website.
+3. Make your changes in the relevant HTML, CSS, or JavaScript files.
+4. Test the affected feature in the browser and update the corresponding documentation in `www/docs/` when its behavior changes.
 
 ## Using AI
 
@@ -48,7 +64,7 @@ Write explanations yourself. You may use AI to improve grammar and clarity. Avoi
 
 ## Previewing Changes
 
-Run `python -m http.server 8000` from the repository root and open [the local website](http://localhost:8000/www/).
+Run `python -m http.server 8000` from the repository root and open [the local website](http://localhost:8000/www/). See the [local development guide](www/docs/local-development.md) for more details.
 
 ## Before Opening a Pull Request
 
