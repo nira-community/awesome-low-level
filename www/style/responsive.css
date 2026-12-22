@@ -1,0 +1,56 @@
+/* tablet */
+@media (max-width: 900px) {
+    :root {
+        --gutter: 32px;
+    }
+
+    .page {
+        padding-bottom: 100px;
+    }
+}
+
+/* phone */
+@media (max-width: 480px) {
+    :root {
+        --gutter: 16px;
+        --fs-xl: 1.375rem;
+        --fs-lg: 1.125rem;
+        --fs-2xl: 1.875rem;
+    }
+
+    .page {
+        padding-top: 20px;
+        padding-bottom: 88px;
+    }
+
+    .toc-box {
+        flex-basis: 100%;
+    }
+
+    .content h3 {
+        font-size: var(--fs-sm);
+    }
+
+    .pager {
+        grid-template-columns: 1fr;
+    }
+
+    .pager-next {
+        grid-column: auto;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}

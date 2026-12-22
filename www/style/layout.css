@@ -1,0 +1,13 @@
+/* layout */
+.wrap {
+    max-width: var(--page-w);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+.page {
+    flex: 1;
+    width: 100%;
+    padding-top: 28px;
+    padding-bottom: 120px;
+}

@@ -1,0 +1,136 @@
+/* contents */
+.toc-box {
+    min-width: min(340px, 100%);
+    max-width: 100%;
+}
+
+.toc-tool {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--fs-xs);
+    cursor: pointer;
+}
+
+.toc-tool::before,
+.toc-tool::after {
+    color: var(--muted);
+}
+
+.toc-tool::before {
+    content: "[";
+}
+
+.toc-tool::after {
+    content: "]";
+}
+
+#toc {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.collapsed #toc,
+.collapsed #tocExpandAll {
+    display: none;
+}
+
+#toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: toc;
+}
+
+#toc .toc-children {
+    padding-left: 20px;
+}
+
+.toc-node {
+    counter-increment: toc;
+}
+
+.toc-row {
+    display: flex;
+    align-items: flex-start;
+}
+
+.toc-row a {
+    flex: 1;
+    display: flex;
+    gap: 8px;
+    padding: 3px 8px 3px 4px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: var(--fs-s);
+    line-height: 1.45;
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+}
+
+.toc-children a {
+    font-size: var(--fs-xs);
+}
+
+/* automatic 1, 1.1, 1.2 numbering */
+.toc-row a::before {
+    content: counters(toc, ".");
+    flex: none;
+    min-width: 1.6em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.toc-row a:hover {
+    color: var(--accent);
+    background: var(--bg-raised);
+}
+
+.toc-row a.current,
+.toc-row a.current::before {
+    color: var(--accent);
+}
+
+.toc-row a.current {
+    font-weight: 600;
+    background: var(--accent-soft);
+}
+
+.has-current>.toc-row a {
+    color: var(--ink);
+}
+
+.toc-toggle,
+.toc-spacer {
+    flex: none;
+    width: 20px;
+    height: calc(var(--fs-s) * 1.45 + 6px);
+}
+
+.toc-toggle {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.toc-toggle:hover {
+    color: var(--accent);
+    background: var(--bg-raised);
+}
+
+.toc-toggle svg {
+    width: 12px;
+    height: 12px;
+    transition: transform 0.15s ease;
+}
+
+.expanded>.toc-row .toc-toggle svg {
+    transform: rotate(90deg);
+}

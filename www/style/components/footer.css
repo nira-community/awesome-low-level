@@ -1,0 +1,29 @@
+/* footer */
+.footer {
+    background: var(--bg-panel);
+    border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+
+.footer-inner p {
+    margin: 0;
+}
+
+.footer-inner strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.footer-inner img {
+    display: block;
+}

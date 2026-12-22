@@ -1,0 +1,70 @@
+/* syntax highlight */
+.hljs {
+    background: var(--code-bg);
+    color: var(--ink-soft);
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-tag {
+    color: var(--muted);
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-emphasis {
+    font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-type,
+.hljs-doctag,
+.hljs-tag .hljs-name {
+    color: var(--hl-keyword);
+}
+
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition,
+.hljs-regexp {
+    color: var(--hl-string);
+}
+
+.hljs-number {
+    color: var(--hl-number);
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-built_in {
+    color: var(--hl-func);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-params,
+.hljs-template-variable {
+    color: var(--hl-attr);
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-type,
+.hljs-title,
+.hljs-section,
+.hljs-strong {
+    font-weight: 600;
+}
+
+.hljs-deletion {
+    color: #e08a8a;
+}
+
+.hljs-link {
+    text-decoration: underline;
+}

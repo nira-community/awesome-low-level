@@ -6,8 +6,8 @@ You don't have to read or finish everything here. Everyone learns differently, s
 
 So, where should you start ? Pick the description that fits you best:
 
-- **[New to programming](if-youre-new-to-programming/README.md):** start from the very basics.
-- **[Already know how to program](if-you-already-know-how-to-program/README.md):** skip the basics and learn what C and low-level programming add.
-- **[Have some low-level experience](if-you-have-some-low-level-experience.md):** jump straight to the topics you're missing.
+- **[New to programming](beginners/README.md):** start from the very basics.
+- **[Already know how to program](experienced-programmers/README.md):** skip the basics and learn what C and low-level programming add.
+- **[Have some low-level experience](low-level-experience.md):** jump straight to the topics you're missing.
 
 Whichever fits you, the rest works the same way: follow the roadmap (or the parts of it you need) at your own pace and build your understanding step by step.

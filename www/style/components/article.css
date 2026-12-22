@@ -1,0 +1,215 @@
+/* article */
+.content :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--white);
+    line-height: 1.3;
+    scroll-margin-top: 24px;
+}
+
+.content :is(h1, h2) {
+    font-weight: 500;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.content :is(h3, h4, h5, h6) {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.content h1 {
+    font-size: var(--fs-xl);
+    margin: 40px 0 14px;
+}
+
+.content h2 {
+    font-size: var(--fs-lg);
+    margin: 36px 0 12px;
+}
+
+.content h3 {
+    font-size: var(--fs-md);
+    margin: 26px 0 8px;
+}
+
+.content h4 {
+    font-size: var(--fs-sm);
+    margin: 20px 0 6px;
+}
+
+.content h5 {
+    font-size: var(--fs-s);
+    margin: 16px 0 6px;
+}
+
+.content h6 {
+    font-size: var(--fs-xs);
+    margin: 14px 0 6px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* page title on home, topic title in a section */
+.content>h1:first-child,
+.content .view-title {
+    margin: 0 0 16px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: var(--fs-2xl);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--white);
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.content .view-title:focus {
+    outline: none;
+}
+
+.content .meta {
+    margin: -8px 0 18px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+
+.content .meta a {
+    color: var(--muted);
+}
+
+.content .meta a:hover {
+    color: var(--accent);
+}
+
+.content p {
+    margin: 0 0 14px;
+    overflow-wrap: break-word;
+}
+
+.content :is(strong, b) {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.content a {
+    word-break: break-word;
+}
+
+.content a:visited {
+    color: var(--accent-visited);
+}
+
+/* small arrow on external links */
+.content a[target="_blank"]:not(:has(img), .wiki-term)::after {
+    content: "↗";
+    margin-left: 2px;
+    font-size: 0.7em;
+    vertical-align: super;
+    line-height: 0;
+    color: var(--muted);
+}
+
+.content a.wiki-term {
+    text-decoration: underline dotted var(--muted);
+    text-underline-offset: 3px;
+}
+
+.content a.wiki-term:hover {
+    text-decoration: underline solid var(--accent);
+}
+
+.content :is(ul, ol) {
+    margin: 0 0 14px;
+    padding-left: 1.6em;
+}
+
+.content ul {
+    list-style: square;
+}
+
+.content li {
+    margin-bottom: 4px;
+}
+
+.content li::marker {
+    color: var(--muted);
+}
+
+.content li> :is(ul, ol) {
+    margin: 4px 0;
+}
+
+.content blockquote {
+    margin: 0 0 18px;
+    padding: 10px 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--accent);
+    font-size: var(--fs-s);
+}
+
+.content blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.content code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 1px 5px;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.content pre {
+    margin: 0 0 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow-x: auto;
+}
+
+.content pre code {
+    display: block;
+    padding: 14px 16px !important;
+    border: 0;
+    line-height: 1.55;
+}
+
+.content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.content hr {
+    margin: 28px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+.content table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0 0 20px;
+    border-collapse: collapse;
+    font-size: var(--fs-s);
+    background: var(--bg-panel);
+}
+
+.content :is(th, td) {
+    padding: 6px 12px;
+    border: 1px solid var(--line-strong);
+    text-align: left;
+    vertical-align: top;
+}
+
+.content th,
+.content tbody tr:hover td {
+    background: var(--bg-raised);
+}
+
+.content th {
+    color: var(--ink);
+    font-weight: 600;
+}

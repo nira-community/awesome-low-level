@@ -1,0 +1,28 @@
+/* contents and community boxes */
+.hub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 8px 0 28px;
+    scroll-margin-top: 16px;
+}
+
+.box {
+    padding: 10px 14px 12px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+}
+
+.box-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.box-title {
+    margin-right: auto;
+    font-weight: 600;
+    color: var(--ink);
+}

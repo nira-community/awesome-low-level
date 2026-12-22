@@ -1,0 +1,13 @@
+/* breadcrumb */
+.crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    margin-bottom: 14px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+
+.crumbs [aria-current] {
+    color: var(--ink-soft);
+}

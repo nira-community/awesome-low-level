@@ -1,0 +1,21 @@
+/* loading and error */
+.status,
+.error {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+
+.error button {
+    margin-top: 8px;
+    padding: 4px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.error button:hover {
+    border-color: var(--accent);
+}

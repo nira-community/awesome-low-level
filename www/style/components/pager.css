@@ -1,0 +1,39 @@
+/* previous and next */
+.pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.pager a {
+    padding: 10px 14px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    text-decoration: none;
+}
+
+.pager a:hover {
+    border-color: var(--accent);
+}
+
+.pager span {
+    display: block;
+    font-size: var(--fs-2xs);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.pager strong {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.pager-next {
+    grid-column: 2;
+    text-align: right;
+}

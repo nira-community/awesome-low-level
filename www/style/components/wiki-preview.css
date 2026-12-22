@@ -1,0 +1,55 @@
+/* wikipedia hover preview, fixed so it never widens the page */
+.wiki-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 320px;
+    max-width: calc(100vw - 16px);
+    padding: 12px 14px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease;
+}
+
+.wiki-preview.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.wiki-preview-body {
+    display: flex;
+    gap: 12px;
+}
+
+.wiki-preview-thumb {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.wiki-preview-title {
+    margin: 0 0 4px;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.wiki-preview-status,
+.wiki-preview-extract {
+    margin: 0;
+    font-size: var(--fs-xs);
+    line-height: 1.55;
+}
+
+.wiki-preview-extract {
+    max-height: 7.75em;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
