@@ -26,7 +26,7 @@ The [creator directory](../../docs/recommended-creators.md) contains a list of Y
 - <https://www.youtube.com/@example>
 ```
 
-The deployment workflow retrieves channel names, descriptions, keywords, tags from recent uploads, and YouTube topic categories. The website shows a three-line description preview with a Learn more control for the original text. It prioritizes technical tags related to the wiki while retaining every retrieved tag in the card and filter.
+The deployment workflow retrieves channel names, descriptions, keywords, tags from recent uploads, and YouTube topic categories. The website shows a description preview of up to two lines with a Learn more control for the original text. The creator cards and tag filter show technical tags related to the wiki. Text search includes all retrieved tags.
 
 See the [deployment guide](deployment.md) for configuring automatic updates.
 

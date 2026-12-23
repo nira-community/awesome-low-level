@@ -1,5 +1,4 @@
 const MAX_METADATA_AGE = 30 * 24 * 60 * 60 * 1000;
-const VISIBLE_TAGS = 6;
 const WIKI_TAG_PATTERN = new RegExp([
   '\\b(?:c\\+\\+|c)(?=$|[^\\w+])',
   '\\b(?:assembly|asm|rust|zig|odin|golang|go programming)\\b',
@@ -73,8 +72,8 @@ export function matchesCreator(creator, query, topic) {
     ...creator.topics,
   ].join(' '));
   const words = normalize(query).trim().split(/\s+/).filter(Boolean);
-  const matchesTopic = !topic || creator.topics.some((tag) =>
-    normalize(tag) === normalize(topic));
+  const matchesTopic = !topic || (isWikiTag(topic) &&
+    creator.topics.some((tag) => normalize(tag) === normalize(topic)));
   return matchesTopic && words.every((word) => content.includes(word));
 }
 
@@ -107,8 +106,8 @@ export function createCreatorDirectory(root, metadata = {}) {
         <input type="search" placeholder="Name or topic" autocomplete="off">
       </label>
       <label>
-        Filter by tag
-        <select><option value="">All tags</option></select>
+        Filter by wiki tag
+        <select><option value="">All wiki tags</option></select>
       </label>
     </div>
     <p class="creator-count" role="status"></p>
@@ -122,29 +121,20 @@ export function createCreatorDirectory(root, metadata = {}) {
   const grid = directory.querySelector('.creator-grid');
   const empty = directory.querySelector('.creator-empty');
   const topics = new Map();
-  for (const topic of creators.flatMap((creator) => creator.topics)) {
+  const wikiTopics = creators.flatMap((creator) =>
+    creator.topics.filter(isWikiTag));
+  for (const topic of wikiTopics) {
     const key = normalize(topic);
     if (!topics.has(key)) {
       topics.set(key, topic);
     }
   }
   const sortedTopics = [...topics.values()].sort((a, b) => a.localeCompare(b));
-  for (const [label, related] of [
-    ['Related to the wiki', true], ['Other YouTube tags', false],
-  ]) {
-    const group = document.createElement('optgroup');
-    group.label = label;
-    const groupTopics = sortedTopics.filter((tag) =>
-      isWikiTag(tag) === related);
-    for (const topic of groupTopics) {
-      const option = document.createElement('option');
-      option.value = normalize(topic);
-      option.textContent = topic;
-      group.append(option);
-    }
-    if (group.children.length) {
-      select.append(group);
-    }
+  for (const topic of sortedTopics) {
+    const option = document.createElement('option');
+    option.value = normalize(topic);
+    option.textContent = topic;
+    select.append(option);
   }
 
   const cards = creators.map((creator, index) => {
@@ -174,13 +164,10 @@ export function createCreatorDirectory(root, metadata = {}) {
       card.append(description, more);
     }
 
-    const primary = creator.topics.filter(isWikiTag).slice(0, VISIBLE_TAGS);
-    const remaining = creator.topics.filter((tag) => !primary.includes(tag));
+    const wikiTags = creator.topics.filter(isWikiTag);
     const tags = document.createElement('div');
     tags.className = 'creator-tags';
-    const extraTags = document.createElement('div');
-    extraTags.className = 'creator-tags';
-    for (const topic of [...primary, ...remaining]) {
+    for (const topic of wikiTags) {
       const tag = document.createElement('button');
       tag.type = 'button';
       tag.className = 'creator-tag';
@@ -190,17 +177,10 @@ export function createCreatorDirectory(root, metadata = {}) {
         select.value = normalize(topic);
         update();
       });
-      (primary.includes(topic) ? tags : extraTags).append(tag);
+      tags.append(tag);
     }
-    if (primary.length) {
+    if (wikiTags.length) {
       card.append(tags);
-    }
-    if (remaining.length) {
-      const details = document.createElement('details');
-      const summary = document.createElement('summary');
-      summary.textContent = `More YouTube tags (${remaining.length})`;
-      details.append(summary, extraTags);
-      card.append(details);
     }
     grid.append(card);
     return card;

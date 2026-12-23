@@ -49,7 +49,9 @@ test("Technical YouTube tags receive priority without omitting other tags", () =
   const topics = ["C++", "travel", "Linux kernel"];
   const creator = creatorDetails({name: "Channel", tags: topics});
   assert.deepEqual(creator.topics, topics);
-  assert.equal(matchesCreator(creator, "", "travel"), true);
+  assert.equal(matchesCreator(creator, "", "travel"), false);
+  assert.equal(matchesCreator(creator, "travel", ""), true);
+  assert.equal(matchesCreator(creator, "", "Linux kernel"), true);
 });
 
 test("All creator links provide unique YouTube handles", () => {
