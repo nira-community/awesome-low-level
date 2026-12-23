@@ -4,6 +4,8 @@ The [GitHub Actions workflow](../../.github/workflows/deploy.yml) publishes the 
 
 The workflow copies the root guide README and its `docs/` directory into `www/guide/`, then uploads the complete `www/` directory. The browser reads the Markdown from `guide/` on the published website.
 
+Each deployment attempt uses its own artifact name. This allows a workflow to be retried even when an earlier attempt already uploaded an artifact.
+
 ```text
 www/
 ├── index.html
