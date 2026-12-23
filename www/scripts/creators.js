@@ -1,4 +1,5 @@
 const MAX_METADATA_AGE = 30 * 24 * 60 * 60 * 1000;
+const VISIBLE_TAGS = 5;
 const WIKI_TAG_PATTERN = new RegExp([
   '\\b(?:c\\+\\+|c)(?=$|[^\\w+])',
   '\\b(?:assembly|asm|rust|zig|odin|golang|go programming)\\b',
@@ -164,7 +165,7 @@ export function createCreatorDirectory(root, metadata = {}) {
       card.append(description, more);
     }
 
-    const wikiTags = creator.topics.filter(isWikiTag);
+    const wikiTags = creator.topics.filter(isWikiTag).slice(0, VISIBLE_TAGS);
     const tags = document.createElement('div');
     tags.className = 'creator-tags';
     for (const topic of wikiTags) {
