@@ -1,6 +1,6 @@
 # Awesome Low Level
 
-A curated collection of resources for learning low-level programming from the ground up, starting with electronics and working toward whichever specialized field ends up catching your interest.
+A collection of resources for learning low-level programming from the ground up. Start with electronics and work toward the specialized field that interests you.
 
 ---
 

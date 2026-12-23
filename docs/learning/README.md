@@ -1,7 +1,7 @@
 ## How to Learn ?
 
-Learning low-level programming is not always easy. At some point you'll be stuck on a bug for hours, confused by a concept, burned out, or wondering why you started this in the first place. That's completely normal, and every programmer has been there. Dealing with hard problems is a big part of becoming a better one.
+Learning basic programming can be hard. At some point, you might spend hours on a bug, get confused by a concept, get tired, or wonder why you started this. This is normal, and every programmer has been there. Dealing with hard problems is a big part of getting better.
 
-If you want a more realistic picture of what learning to program looks like, we highly recommend this article:
+If you want to know what learning to program is really like, we suggest reading this article:
 
-- **[Teach Yourself Programming in Ten Years](https://www.norvig.com/21-days.html)**: A classic article that sets realistic expectations about learning programming and explains why getting good takes time, patience, and steady practice.
+- **[Teach Yourself Programming in Ten Years](https://www.norvig.com/21-days.html)**: This is a classic article that explains how learning programming works. It says that it takes time and practice to get good at something, and that you need to be patient.

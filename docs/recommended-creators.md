@@ -1,8 +1,8 @@
 # Recommended Creators
 
-A collection of creators who cover topics related to low-level programming.
+This is a group of creators who talk about topics related to low-level programming.
 
-> Learn from these creators by watching their videos, following their projects, and studying their code and how they solve problems. Treat them like mentors and learn from their experience.
+> Watch their videos, follow their projects, and study their code and how they solve problems to learn from these creators. Treat them like mentors and learn from their experience.
 
 **#**
 - **[3Blue1Brown](https://youtube.com/@3blue1brown)**

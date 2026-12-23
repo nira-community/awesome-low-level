@@ -1,7 +1,7 @@
 #### Following How Close You Want to Be to Hardware
 
-Another way is to think about how much you want to deal with real hardware and electronics.
+Another way to think about it is to consider how much you want to deal with real hardware and electronics.
 
-Some areas need very little electronics knowledge, while others need a deep understanding of digital logic and [computer architecture](https://en.wikipedia.org/wiki/Computer_architecture). In general, the closer a field is to the hardware, the more you'll need to know about how electronic systems work.
+Some areas don't require much knowledge of electronics. Others require a deep understanding of digital logic and [computer architecture](https://en.wikipedia.org/wiki/Computer_architecture). In general, the closer a field is to the hardware, the more you'll need to know about how electronic systems work.
 
-For example, Embedded Systems sits much closer to the hardware layer than something like Network Systems Programming, so it usually needs a stronger understanding of electronics. As explained in [Why We Stop at Embedded](../../../fundamentals/low-level-vs-systems/why-we-stop-at-embedded.md), going even lower, into hardware design itself, is outside the scope of this wiki.
+For example, Embedded Systems is more closely related to the hardware layer than Network Systems Programming. As a result, it usually requires a stronger understanding of electronics. As [Why We Stop at Embedded](../../../fundamentals/low-level-vs-systems/why-we-stop-at-embedded.md) explains, going even deeper into hardware design is outside the scope of this wiki.
