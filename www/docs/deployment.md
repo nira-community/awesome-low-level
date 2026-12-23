@@ -20,12 +20,12 @@ www/
 └── guide/         Learning content copied during deployment
 ```
 
-After deployment, open the published site and confirm that the table of contents and at least one article load. If content is missing, check the workflow artifact and the requests for `guide/README.md` and the linked files in the browser network panel.
+After deployment, open the published site and confirm that the table of contents, at least one article, and the creator directory load. Check that creator logos, search, and topic filters work. If content is missing, check the workflow artifact and the requests for `guide/README.md`, `data/creator-tags.json`, and the linked files in the browser network panel.
 
-## Automatic creator tags
+## Automatic creator metadata
 
 Enable the [YouTube Data API](https://developers.google.com/youtube/data/getting-started) in a Google Cloud project. Create an API key restricted to the YouTube Data API and add it to the repository's Actions secrets as `YOUTUBE_API_KEY`.
 
-The workflow runs `node scripts/refresh-creator-tags.mjs` before it deploys the site. It writes `www/data/creator-tags.json` into the deployment artifact. The API key stays in the build environment, and the generated file is ignored by Git.
+The workflow runs `node scripts/refresh-creator-tags.mjs` before it deploys the site. It refreshes up to four channels at a time and writes `www/data/creator-tags.json` into the deployment artifact. The API key stays in the build environment, and the generated file is ignored by Git.
 
-The API key is required for the deployment. If a channel request fails, the workflow reports the affected channel. If all requests fail, the deployment stops. The browser ignores metadata older than 30 days and displays a status message when creator information is unavailable.
+The API key is required for the deployment. If a channel request fails, the workflow reports the affected channel. If all requests fail, the deployment stops. The refresh log also lists any channels with no matching wiki topics. The browser ignores metadata older than 30 days and displays a status message when creator information is unavailable.

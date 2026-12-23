@@ -2,8 +2,6 @@
 
 Explore creators who share videos, projects, and explanations related to low-level programming. Find people whose work matches what you're interested in learning.
 
-> Watch their videos, follow their projects, and study their code and how they solve problems to learn from these creators. Treat them like mentors and learn from their experience.
-
 - <https://youtube.com/@3blue1brown>
 - <https://www.youtube.com/@Acerola_t>
 - <https://www.youtube.com/@artfulbytes>

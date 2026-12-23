@@ -20,10 +20,10 @@ The [quality tests](tests/quality.test.mjs) and [ESLint configuration](tests/esl
 
 | Check | Latest local result |
 | --- | --- |
-| Automated tests | 19 passed |
+| Automated tests | 21 passed |
 | JavaScript syntax | 8 modules passed |
 | Learning-guide table of contents | 66 unique pages, all present |
-| Local Markdown links | 131 destinations checked, 0 broken |
+| Local Markdown links | 148 destinations checked, 0 broken |
 | Website assets | 18 references checked, 0 missing |
 | ESLint 10.17.0 | 0 errors, 0 warnings |
 
@@ -34,4 +34,6 @@ node --test tests/quality.test.mjs
 npm exec --yes --package=eslint@10.17.0 -- eslint --config tests/eslint.config.mjs --max-warnings 0 www/scripts scripts
 ```
 
-ESLint checks a subset of the Google guide, including two-space indentation, semicolons, const/let, and whitespace. The creator directory and its refresh script also enforce single quotes, braces, an 80-character line limit, and consistent object spacing. Tests cover local links, navigation, mocked network responses, automatically retrieved creator information, and tag filtering. Live external URLs and end-to-end browser behavior are outside this test run.
+ESLint checks a subset of the Google guide, including two-space indentation, semicolons, const/let, and whitespace. The creator directory and its refresh script also enforce single quotes, braces, an 80-character line limit, and consistent object spacing. Tests cover local links, navigation, mocked network responses, creator metadata retrieval, bounded concurrent refreshes, and all 18 approved topics and their filtering behavior. Live external URLs and end-to-end browser behavior are outside this automated test run.
+
+The browser checks on December 23, 2026 confirmed that all 35 published channel logos loaded and every one of the 18 topic filters matched the published metadata. A local preview using test data also confirmed the five-tag card limit, description expansion, and filtering of all 18 topics.

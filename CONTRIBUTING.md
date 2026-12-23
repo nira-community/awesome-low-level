@@ -31,6 +31,10 @@ Use this format.
 
 Add a short description only when needed.
 
+### Adding a Recommended Creator
+
+Add the YouTube channel's handle link to the [creator directory](docs/recommended-creators.md). The website retrieves the channel's information automatically and matches its tags to the wiki's topics. See [Adding content](www/docs/content.md) for the link format.
+
 ### Writing a Section
 
 - Explain what the topic is, why it matters, and what people should learn.
@@ -69,5 +73,6 @@ Run `python -m http.server 8000` from the repository root and open [the local we
 ## Before Opening a Pull Request
 
 - Check your links, spelling, and Markdown formatting.
+- Run the automated checks in the [local development guide](www/docs/local-development.md) when changing the website or its refresh script.
 - Keep your changes focused.
 - Briefly explain what you changed and why.

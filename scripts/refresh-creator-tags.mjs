@@ -5,6 +5,7 @@ import {creatorHandle, selectWikiTopics} from '../www/scripts/creators.js';
 
 const API_BASE = 'https://www.googleapis.com/youtube/v3/';
 const MAX_UPLOADS = 12;
+const MAX_CONCURRENT_CHANNELS = 4;
 
 export function readCreatorHandles(markdown) {
   const handles = new Set();
@@ -57,7 +58,7 @@ export async function fetchCreator(handle, apiKey, request = fetch) {
       'topicDetails(topicCategories))',
   }, apiKey, request);
   const channel = channels.items?.[0];
-  if (!channel) {
+  if (!channel?.snippet?.title) {
     return null;
   }
 
@@ -85,12 +86,33 @@ export async function fetchCreator(handle, apiKey, request = fetch) {
 
   const thumbnails = channel.snippet?.thumbnails;
   return {
-    name: channel.snippet?.title || '',
+    name: channel.snippet.title,
     tags: selectTags(channel, videos),
     description: channel.snippet?.description || '',
     thumbnailUrl: thumbnails?.medium?.url || thumbnails?.default?.url ||
       thumbnails?.high?.url || '',
   };
+}
+
+export async function refreshCreators(handles, apiKey, request = fetch) {
+  const creators = Object.create(null);
+  for (let i = 0; i < handles.length; i += MAX_CONCURRENT_CHANNELS) {
+    const batch = handles.slice(i, i + MAX_CONCURRENT_CHANNELS);
+    const results = await Promise.all(batch.map(async (handle) => {
+      try {
+        const creator = await fetchCreator(handle, apiKey, request);
+        if (creator) {
+          return {[handle]: creator};
+        }
+        console.warn(`Channel @${handle} was not found.`);
+      } catch {
+        console.warn(`Could not refresh @${handle}.`);
+      }
+      return {};
+    }));
+    Object.assign(creators, ...results);
+  }
+  return creators;
 }
 
 async function main() {
@@ -99,21 +121,9 @@ async function main() {
     throw new Error('YOUTUBE_API_KEY is required to refresh creator metadata.');
   }
   const output = new URL('../www/data/creator-tags.json', import.meta.url);
-  const creators = Object.create(null);
   const markdown = await readFile(
     new URL('../docs/recommended-creators.md', import.meta.url), 'utf8');
-  for (const handle of readCreatorHandles(markdown)) {
-    try {
-      const creator = await fetchCreator(handle, apiKey);
-      if (creator) {
-        creators[handle] = creator;
-      } else {
-        console.warn(`Channel @${handle} was not found.`);
-      }
-    } catch {
-      console.warn(`Could not refresh @${handle}.`);
-    }
-  }
+  const creators = await refreshCreators(readCreatorHandles(markdown), apiKey);
   if (!Object.keys(creators).length) {
     throw new Error(
       'No creator metadata could be retrieved. Check the API key and quota.');
@@ -123,6 +133,12 @@ async function main() {
   const snapshot = JSON.stringify({fetchedAt, creators}, null, 2);
   await writeFile(output, snapshot + '\n');
   console.log(`Loaded metadata for ${Object.keys(creators).length} channels.`);
+  const unmatched = Object.entries(creators)
+    .filter(([, creator]) => !creator.tags.length)
+    .map(([handle]) => `@${handle}`);
+  if (unmatched.length) {
+    console.log(`No matching wiki topics for ${unmatched.join(', ')}.`);
+  }
 }
 
 if (process.argv[1] &&

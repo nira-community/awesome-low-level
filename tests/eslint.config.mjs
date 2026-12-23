@@ -4,6 +4,7 @@ export default [{
     ecmaVersion: "latest",
     sourceType: "module",
     globals: {
+      AbortSignal: "readonly",
       clearTimeout: "readonly",
       document: "readonly",
       fetch: "readonly",
@@ -29,7 +30,6 @@ export default [{
   files: ["scripts/*.mjs"],
   languageOptions: {
     globals: {
-      AbortSignal: "readonly",
       console: "readonly",
       process: "readonly",
       URLSearchParams: "readonly",

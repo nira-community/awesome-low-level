@@ -115,13 +115,10 @@
     color: var(--muted);
     font: inherit;
     font-size: var(--fs-2xs);
-}
-
-button.creator-tag {
     cursor: pointer;
 }
 
-button.creator-tag:hover {
+.creator-tag:hover {
     color: var(--ink);
     border-color: var(--accent);
 }

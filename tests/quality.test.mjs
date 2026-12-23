@@ -13,7 +13,7 @@ import {
   matchesCreator,
   selectWikiTopics,
 } from "../www/scripts/creators.js";
-import {fetchCreator, readCreatorHandles, selectTags} from "../scripts/refresh-creator-tags.mjs";
+import {fetchCreator, readCreatorHandles, refreshCreators, selectTags} from "../scripts/refresh-creator-tags.mjs";
 import {fetchLastUpdated, fetchMarkdown, fetchReadme} from "../www/scripts/github.js";
 import {slugify} from "../www/scripts/markdown.js";
 import {buildTocItems} from "../www/scripts/toc.js";
@@ -50,6 +50,23 @@ test("Only approved wiki topics and explicit aliases are selected", () => {
   assert.equal(matchesCreator(creator, "", "travel"), false);
   assert.equal(matchesCreator(creator, "travel", ""), false);
   assert.equal(matchesCreator(creator, "", "Operating systems"), true);
+});
+
+test("All approved topics are returned and can filter creators", () => {
+  const rawTags = ["dsp", "c tutorial", "cpp", "compiler design", "computer engineering",
+    "generative art", "embedded c", "cuda", "gamedev", "glsl", "linear algebra",
+    "network protocols", "linux kernel", "zig", "rust tutorial", "cybersecurity",
+    "assembly language", "developer tools", "unrelated vlog"];
+  const expected = ["Audio", "C", "C++", "Compilers", "Computer fundamentals",
+    "Creative coding", "Embedded", "GPU computing", "Game engines", "Graphics",
+    "Math", "Networking", "Operating systems", "Programming languages", "Rust",
+    "Security", "Systems", "Tools"];
+  const creator = creatorDetails({name: "Example", tags: rawTags});
+  assert.deepEqual(creator.topics, expected);
+  for (const topic of expected) {
+    assert.equal(matchesCreator(creator, "", topic), true, topic);
+  }
+  assert.equal(matchesCreator(creator, "", "unrelated vlog"), false);
 });
 
 test("All creator links provide unique YouTube handles", () => {
@@ -97,6 +114,8 @@ test("Creator metadata expires after 30 days", () => {
   assert.deepEqual(freshCreatorMetadata(snapshot, Date.parse("2026-01-15T00:00:00Z")),
     snapshot.creators);
   assert.deepEqual(freshCreatorMetadata(snapshot, Date.parse("2026-01-31T00:00:00Z")), {});
+  assert.deepEqual(freshCreatorMetadata({fetchedAt: snapshot.fetchedAt, creators: []},
+    Date.parse("2026-01-15T00:00:00Z")), {});
   assert.deepEqual(freshCreatorMetadata(null), {});
 });
 
@@ -135,6 +154,23 @@ test("Creator refresh reads channel metadata and recent video tags", async () =>
   assert.deepEqual(requests, ["/youtube/v3/channels", "/youtube/v3/playlistItems", "/youtube/v3/videos"]);
   await assert.rejects(fetchCreator("example", "private-key", async () =>
     new Response("", {status: 403})), /^Error: YouTube returned HTTP 403\.$/);
+});
+
+test("Creator refresh uses bounded concurrent requests in list order", async () => {
+  const handles = Array.from({length: 9}, (_, index) => `channel-${index}`);
+  let active = 0;
+  let peak = 0;
+  const request = async (url) => {
+    active++;
+    peak = Math.max(peak, active);
+    await Promise.resolve();
+    active--;
+    return Response.json({items: [{snippet: {title: url.searchParams.get("forHandle")}}]});
+  };
+  const creators = await refreshCreators(handles, "test-key", request);
+  assert.equal(peak, 4);
+  assert.deepEqual(Object.keys(creators), handles);
+  assert.equal(creators[handles[8]].name, handles[8]);
 });
 
 function filesWithExtension(directory, extension) {

@@ -171,10 +171,12 @@ async function renderSection(item, version) {
   window.scrollTo(0, 0);
   dom.content.innerHTML = '<p class="status">Loading section…</p>';
   try {
-    const nodes = await getSectionNodes(item);
-    const creatorMetadata = item.path === "docs/recommended-creators.md"
-      ? await fetchCreatorMetadata()
-      : null;
+    const [nodes, creatorMetadata] = await Promise.all([
+      getSectionNodes(item),
+      item.path === "docs/recommended-creators.md"
+        ? fetchCreatorMetadata()
+        : null,
+    ]);
     if (version !== state.routeVersion) {
       return;
     }

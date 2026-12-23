@@ -16,6 +16,14 @@ Each section has a URL hash generated from its table of contents label. For exam
 
 Fetched sections are cached in memory while the website is open. Failed requests can be retried. Relative links to indexed guide files become wiki section links, while other repository links resolve to GitHub. Highlight.js provides syntax highlighting for section code blocks.
 
+## Creator directory
+
+1. The [creator list](../../docs/recommended-creators.md) identifies channels by their YouTube handles.
+2. The [refresh script](../../scripts/refresh-creator-tags.mjs) retrieves the channel details and tags from up to 12 recent uploads. It matches keywords and tags to the approved wiki topics and writes `www/data/creator-tags.json` during deployment.
+3. [`creators.js`](../scripts/creators.js) loads the generated data alongside the Markdown section. It renders the creator cards, including square channel logos, and provides search and topic filtering.
+
+The cards show up to five matched topics, while the filter includes every matched topic. The browser loads logos directly from YouTube and ignores creator metadata older than 30 days. If the metadata is unavailable, the section displays its channel links and a status message.
+
 ## Other features
 
 - [`config.js`](../scripts/config.js) defines repository information and shared URLs.

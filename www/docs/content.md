@@ -26,9 +26,9 @@ The [creator directory](../../docs/recommended-creators.md) contains a list of Y
 - <https://www.youtube.com/@example>
 ```
 
-The deployment workflow retrieves channel names, descriptions, profile thumbnails, keywords, tags from recent uploads, and YouTube topic categories. The approved topics and their recognized aliases are defined in [creators.js](../scripts/creators.js). Only exact matches to these topics or aliases are retained, and equivalent tags share one topic label.
+The deployment workflow retrieves channel names, descriptions, profile thumbnails, channel keywords, tags from up to 12 recent uploads, and YouTube topic categories. The approved topics and their recognized aliases are defined in [creators.js](../scripts/creators.js). Only exact matches to these topics or aliases are retained, ignoring case and surrounding whitespace. Each matched topic appears once per creator.
 
-The website shows a description preview of up to two lines with a Learn more control for the original text. Each creator card shows up to five matched topics, and the tag filter includes all matched topics. Text search includes the creator's name, description, and matched topics.
+The website shows a square channel logo and a description preview of up to two lines with a Learn more control for the original text. Each creator card shows up to five matched topics, and the tag filter includes all matched topics. Text search includes the creator's name, description, and matched topics. A channel without a matching topic still appears in the directory and can be found by name or description.
 
 See the [deployment guide](deployment.md) for configuring automatic updates.
 
