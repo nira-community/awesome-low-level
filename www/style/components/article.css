@@ -188,6 +188,8 @@
 }
 
 .content .video-figure {
+    width: fit-content;
+    max-width: 100%;
     margin: 0 auto 18px;
     text-align: center;
 }
@@ -197,6 +199,8 @@
 }
 
 .content .video-figure figcaption {
+    display: block;
+    text-align: center;
     color: var(--muted);
     font-size: var(--fs-xs);
 }
