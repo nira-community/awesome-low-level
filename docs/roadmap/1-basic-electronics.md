@@ -1,8 +1,11 @@
 ## 1. Basic Electronics
 
-<video width="560" controls playsinline preload="metadata" src="../../media/videos/VoltToALU.mp4" aria-label="From voltage to the arithmetic logic unit">
-  <a href="../../media/videos/VoltToALU.mp4">Watch the voltage-to-ALU animation</a>
-</video>
+<figure class="video-figure">
+  <video width="440" controls playsinline preload="metadata" src="../../media/videos/VoltToALU.mp4" aria-label="From voltage to the arithmetic logic unit">
+    <a href="../../media/videos/VoltToALU.mp4">Watch the voltage-to-ALU animation</a>
+  </video>
+  <figcaption>From voltage to the CPU's ALU</figcaption>
+</figure>
 
 You don't need to be an electronics expert to learn C or low-level programming. A basic understanding is all you need.
 

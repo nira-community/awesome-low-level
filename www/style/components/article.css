@@ -187,6 +187,20 @@
     margin: 0 auto 18px;
 }
 
+.content .video-figure {
+    margin: 0 auto 18px;
+    text-align: center;
+}
+
+.content .video-figure video {
+    margin-bottom: 6px;
+}
+
+.content .video-figure figcaption {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+}
+
 .content hr {
     margin: 28px 0;
     border: 0;
