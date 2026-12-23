@@ -10,5 +10,5 @@ If you understand how a computer works on the inside, it's easier to see what ha
 - **[Computer Systems: A Programmer's Perspective](https://www.amazon.com/dp/9332573905/)**
 - **[The Hidden Language of Computer Hardware and Software](https://charlespetzold.com/code/)**
 - **[Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)**
-- **[Intro to Computer Systems, Summer 2017](https://www.cs.cmu.edu/afs/cs/academic/class/15213-m17/www/schedule.html)**
+- **[2015 Fall: 15-213 Introduction to Computer Systems](https://scs.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx#folderID=%22b96d90ae-9871-4fae-91e2-b1627b43e25e%22)**
 - **[Low-Level Programming](https://evalandaply.neocities.org/books/lowlevelprogramming.pdf)**
