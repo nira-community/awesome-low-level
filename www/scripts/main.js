@@ -7,6 +7,7 @@ import {
   fetchMarkdown,
   fetchReadme,
   fetchRepoStats,
+  getContentBase,
 } from "./github.js";
 import { parseReadme, parseSection } from "./markdown.js";
 import { buildTocItems, createToc } from "./toc.js";
@@ -51,7 +52,9 @@ const noop = () => {};
 function loadSection(item) {
   if (!state.sectionCache.has(item.path)) {
     const pending = fetchMarkdown(item.path)
-      .then((markdown) => parseSection(markdown, item, state.routesByPath))
+      .then((markdown) =>
+        parseSection(markdown, item, state.routesByPath, getContentBase()),
+      )
       .catch((error) => {
         state.sectionCache.delete(item.path);
         throw error;
@@ -281,7 +284,7 @@ function indexItems(items) {
 }
 
 function render(markdown) {
-  const { source, contents } = parseReadme(markdown);
+  const { source, contents } = parseReadme(markdown, getContentBase());
   const items = buildTocItems(contents);
   if (!items.length) {
     throw new Error("The README has no guide pages.");

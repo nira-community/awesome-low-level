@@ -44,6 +44,10 @@ export function fetchMarkdown(path) {
   return fetchMarkdownFrom(contentBase, path);
 }
 
+export function getContentBase() {
+  return contentBase ?? RAW_BASE;
+}
+
 export async function fetchLastUpdated(path) {
   const [latest] = await fetchJson(
     `/commits?path=${encodeURIComponent(path)}&sha=${REPO.branch}&per_page=1`,

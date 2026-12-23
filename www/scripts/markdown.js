@@ -47,7 +47,7 @@ function resolveUrl(value, base) {
   }
 }
 
-function prepareLinks(root, path, routesByPath) {
+function prepareLinks(root, path, routesByPath, contentBase = RAW_BASE) {
   const linkBase = BLOB_BASE + path;
   const imageBase = RAW_BASE + path;
   root.querySelectorAll("a[href]").forEach((anchor) => {
@@ -93,6 +93,19 @@ function prepareLinks(root, path, routesByPath) {
       }
     }
   });
+
+  const videoBase = new URL(path, contentBase);
+  root.querySelectorAll("video[src], video source[src]").forEach((media) => {
+    const src = media.getAttribute("src");
+    if (!ABSOLUTE_URL.test(src)) {
+      const url = resolveUrl(src, videoBase);
+      if (url) {
+        media.setAttribute("src", url.href);
+      } else {
+        media.removeAttribute("src");
+      }
+    }
+  });
 }
 
 function renderMarkdown(markdown) {
@@ -101,21 +114,21 @@ function renderMarkdown(markdown) {
   return source;
 }
 
-export function parseReadme(markdown) {
+export function parseReadme(markdown, contentBase) {
   const source = renderMarkdown(markdown);
   const contents = extractContents(source);
-  prepareLinks(source, "README.md", new Map());
+  prepareLinks(source, "README.md", new Map(), contentBase);
   return { source, contents };
 }
 
-export function parseSection(markdown, item, routesByPath) {
+export function parseSection(markdown, item, routesByPath, contentBase) {
   const source = renderMarkdown(markdown);
   const heading = source.querySelector(HEADING_SELECTOR);
   if (!heading || heading !== source.firstElementChild) {
     throw new Error(`Missing section heading in ${item.path}`);
   }
   heading.id = item.id;
-  prepareLinks(source, item.path, routesByPath);
+  prepareLinks(source, item.path, routesByPath, contentBase);
 
   if (window.hljs) {
     for (const block of source.querySelectorAll("pre code")) {

@@ -59,6 +59,8 @@ jobs:
           mkdir -p www/guide
           cp README.md www/guide/README.md
           cp -R docs www/guide/docs
+          mkdir -p www/guide/media
+          cp -R media/videos www/guide/media/videos
 
       - name: Version metadata assets
         run: |

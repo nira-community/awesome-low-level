@@ -180,6 +180,13 @@
     height: auto;
 }
 
+.content video {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 18px;
+}
+
 .content hr {
     margin: 28px 0;
     border: 0;
