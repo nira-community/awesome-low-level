@@ -81,8 +81,12 @@ test("Creator details use YouTube names, descriptions and tags exclusively", () 
   assert.deepEqual(creatorDetails(metadata), {
     name: "Example channel",
     description: "Channel text",
+    thumbnailUrl: "",
     topics: ["Systems"],
   });
+  assert.equal(creatorDetails({...metadata, thumbnailUrl: "https://yt3.ggpht.com/example"}).thumbnailUrl,
+    "https://yt3.ggpht.com/example");
+  assert.equal(creatorDetails({...metadata, thumbnailUrl: "http://example.org/image"}).thumbnailUrl, "");
   assert.deepEqual(creatorDetails({name: "Example channel", tags: []}).topics, []);
   assert.equal(creatorDetails(null), null);
   assert.equal(creatorDetails({tags: ["C"]}), null);
@@ -103,8 +107,10 @@ test("Creator refresh reads channel metadata and recent video tags", async () =>
     assert.equal(url.searchParams.get("key"), "test-key");
     if (url.pathname.endsWith("/channels")) {
       assert.equal(url.searchParams.get("forHandle"), "example");
+      assert.match(url.searchParams.get("fields"), /thumbnails/);
       return Response.json({items: [{
-        snippet: {title: "Example channel", description: "Channel description"},
+        snippet: {title: "Example channel", description: "Channel description",
+          thumbnails: {medium: {url: "https://yt3.ggpht.com/example"}}},
         brandingSettings: {channel: {keywords: '"Embedded Systems"'}},
         contentDetails: {relatedPlaylists: {uploads: "upload-list"}},
       }]});
@@ -124,6 +130,7 @@ test("Creator refresh reads channel metadata and recent video tags", async () =>
     name: "Example channel",
     tags: ["Embedded", "C"],
     description: "Channel description",
+    thumbnailUrl: "https://yt3.ggpht.com/example",
   });
   assert.deepEqual(requests, ["/youtube/v3/channels", "/youtube/v3/playlistItems", "/youtube/v3/videos"]);
   await assert.rejects(fetchCreator("example", "private-key", async () =>

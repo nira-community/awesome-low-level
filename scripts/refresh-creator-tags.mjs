@@ -51,7 +51,7 @@ export async function fetchCreator(handle, apiKey, request = fetch) {
   const channels = await youtubeRequest('channels', {
     part: 'snippet,brandingSettings,contentDetails,topicDetails',
     forHandle: handle,
-    fields: 'items(snippet(title,description),' +
+    fields: 'items(snippet(title,description,thumbnails),' +
       'brandingSettings(channel(keywords)),' +
       'contentDetails(relatedPlaylists(uploads)),' +
       'topicDetails(topicCategories))',
@@ -83,10 +83,13 @@ export async function fetchCreator(handle, apiKey, request = fetch) {
     }
   }
 
+  const thumbnails = channel.snippet?.thumbnails;
   return {
     name: channel.snippet?.title || '',
     tags: selectTags(channel, videos),
     description: channel.snippet?.description || '',
+    thumbnailUrl: thumbnails?.medium?.url || thumbnails?.default?.url ||
+      thumbnails?.high?.url || '',
   };
 }
 

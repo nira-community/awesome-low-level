@@ -95,6 +95,8 @@ export function creatorDetails(metadata) {
     name: metadata.name,
     description: typeof metadata.description === 'string' ?
       metadata.description : '',
+    thumbnailUrl: typeof metadata.thumbnailUrl === 'string' &&
+      metadata.thumbnailUrl.startsWith('https://') ? metadata.thumbnailUrl : '',
     topics: Array.isArray(metadata.tags) ? selectWikiTopics(metadata.tags) : [],
   };
 }
@@ -169,6 +171,19 @@ export function createCreatorDirectory(root, metadata = {}) {
     const link = creator.link.cloneNode(true);
     link.className = 'creator-name';
     link.textContent = creator.name;
+    if (creator.thumbnailUrl) {
+      const thumbnail = document.createElement('img');
+      thumbnail.className = 'creator-thumbnail';
+      thumbnail.alt = '';
+      thumbnail.loading = 'lazy';
+      thumbnail.decoding = 'async';
+      thumbnail.width = 48;
+      thumbnail.height = 48;
+      thumbnail.addEventListener('error', () => thumbnail.remove(),
+        {once: true});
+      thumbnail.src = creator.thumbnailUrl;
+      link.prepend(thumbnail);
+    }
     card.append(link);
 
     if (creator.description) {

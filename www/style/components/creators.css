@@ -55,8 +55,19 @@
 }
 
 .creator-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-weight: 600;
     font-size: var(--fs-md);
+    overflow-wrap: anywhere;
+}
+
+.content .creator-thumbnail {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
 }
 
 .content .creator-card p {
