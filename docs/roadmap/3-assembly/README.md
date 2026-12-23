@@ -2,6 +2,8 @@
 
 Now that you know how a CPU fetches and executes instructions, the next question is how it actually gets told what to do. The answer is [Assembly](https://en.wikipedia.org/wiki/Assembly_language). Every CPU family defines an instruction set architecture (ISA). This is the set of instructions, registers, and memory rules that software can use. Assembly is the readable text form of those instructions. It is the step right above the machine code from the layers diagram earlier. Most assembly instructions map one to one to a machine instruction. However, an assembler also gives you labels, directives, macros, and sometimes pseudo-instructions. These pseudo-instructions expand into real ones.
 
+For now, focus on understanding how the instructions work with registers, memory, and control flow. You don't need to write whole programs in assembly yet. When you reach the C section, you'll use the compiler's assembly output to connect these ideas to the programs you write.
+
 Here's a small C function and the x86-64 assembly (Intel syntax) that [GCC](https://en.wikipedia.org/wiki/GNU_Compiler_Collection) produces for it with optimization turned on:
 
 ```c

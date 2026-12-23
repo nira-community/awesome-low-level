@@ -1,6 +1,6 @@
 ### Read What the Compiler Writes
 
-Start here to learn the basics, then come back to this section once you reach C. Write small C programs and compare them with the assembly the compiler produces. You can try it yourself by saving the `add` function from earlier as `add.c`:
+Now that you've learned some C and practiced compiling it, go back to the [assembly example from earlier](README.md). Write small C programs and compare them with the assembly the compiler produces. You can try this by saving the earlier `add` function as `add.c`:
 
 ```bash
 gcc -S -O1 -masm=intel add.c -o add.s   # writes the assembly to add.s

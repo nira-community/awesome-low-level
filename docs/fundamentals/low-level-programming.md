@@ -10,6 +10,8 @@ The diagram shows the layers between the programmer and the hardware. At the bot
 
 People say it's "close to the hardware" for a reason. Assembly and C are classic examples. Modern languages like C++, Rust, Zig, and Odin are also widely used for low-level and systems work. Each has its own trade-offs between control, safety, and abstraction.
 
+> If you're new to programming, don't worry about understanding every line of code in the examples below. For now, notice that the two programs do the same thing and give you different amounts of control. You'll revisit these ideas after learning the basics.
+
 To understand what "close to the hardware" means, compare two ways of adding up numbers. In a [high-level language](https://en.wikipedia.org/wiki/High-level_programming_language), you write one line, and the language decides everything else:
 
 ```python

@@ -4,6 +4,8 @@ This megathread isn't a perfect or complete guide, and we almost certainly misse
 
 You don't have to read or finish everything here. Everyone learns differently, so choose one or two resources that suit you and stick with them.
 
+If you're new to the topic, start with [What is Low-Level Programming ?](../fundamentals/low-level-programming.md) and [Low-Level Programming vs Systems Programming](../fundamentals/low-level-vs-systems/README.md). Then choose the starting point that matches your experience. The sections on C and C++ explain why the roadmap uses C. You can return to those sections once you've written a few programs.
+
 Where should you start? Pick the description that best fits you:
 
 - **[New to programming](beginners/README.md):** start from the very basics.
