@@ -182,9 +182,9 @@
 
 .content video {
     display: block;
-    width: 100%;
+    max-width: 100%;
     height: auto;
-    margin: 0 0 18px;
+    margin: 0 auto 18px;
 }
 
 .content hr {

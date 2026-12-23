@@ -1,6 +1,6 @@
 ## 1. Basic Electronics
 
-<video controls playsinline preload="metadata" src="../../media/videos/VoltToALU.mp4" aria-label="From voltage to the arithmetic logic unit">
+<video width="560" controls playsinline preload="metadata" src="../../media/videos/VoltToALU.mp4" aria-label="From voltage to the arithmetic logic unit">
   <a href="../../media/videos/VoltToALU.mp4">Watch the voltage-to-ALU animation</a>
 </video>
 
