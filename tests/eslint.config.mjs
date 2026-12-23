@@ -1,5 +1,5 @@
 export default [{
-  files: ["www/scripts/*.js"],
+  files: ["www/scripts/*.js", "scripts/*.mjs"],
   languageOptions: {
     ecmaVersion: "latest",
     sourceType: "module",
@@ -24,5 +24,23 @@ export default [{
     "no-var": "error",
     "prefer-const": "error",
     "semi": ["error", "always"],
+  },
+}, {
+  files: ["scripts/*.mjs"],
+  languageOptions: {
+    globals: {
+      AbortSignal: "readonly",
+      console: "readonly",
+      process: "readonly",
+      URLSearchParams: "readonly",
+    },
+  },
+}, {
+  files: ["www/scripts/creators.js", "scripts/*.mjs"],
+  rules: {
+    curly: ["error", "all"],
+    quotes: ["error", "single", {avoidEscape: true, allowTemplateLiterals: true}],
+    "max-len": ["error", {code: 80, ignoreUrls: true}],
+    "object-curly-spacing": ["error", "never"],
   },
 }];

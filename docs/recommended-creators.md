@@ -1,70 +1,41 @@
 # Recommended Creators
 
-This is a group of creators who talk about topics related to low-level programming.
+Explore creators who share videos, projects, and explanations related to low-level programming. Find people whose work matches what you're interested in learning.
 
 > Watch their videos, follow their projects, and study their code and how they solve problems to learn from these creators. Treat them like mentors and learn from their experience.
 
-**#**
-- **[3Blue1Brown](https://youtube.com/@3blue1brown)**
-
-**A**
-- **[Acerola](https://www.youtube.com/@Acerola_t)**
-- **[Artful Bytes](https://www.youtube.com/@artfulbytes)**
-
-**C**
-- **[CakeZ](https://www.youtube.com/@Cakez77)**
-- **[Charles Cabergs](https://www.youtube.com/@cacharle)**
-- **[Code Guild](https://youtube.com/@code-guild)**
-- **[Code With Cypert](https://www.youtube.com/@CodeWithCypert)**
-- **[Coding Jesus](https://www.youtube.com/@CodingJesus)**
-- **[Coding with Tom](https://www.youtube.com/@CodingWithTom-tn7nl)**
-- **[Core Dumped](https://youtube.com/@coredumpped)**
-
-**D**
-- **[Daniel Hirsch](https://www.youtube.com/@HirschDaniel)**
-- **[Dave Churchill](https://www.youtube.com/@DaveChurchill)**
-- **[Dave's Garage](https://www.youtube.com/@DavesGarage)**
-- **[dustmite](https://www.youtube.com/@dustmite-c)**
-
-**E**
-- **[eisfrosch](https://www.youtube.com/@eisfrosch)**
-
-**F**
-- **[Freya Holmér](https://www.youtube.com/@FreyaHolmer)**
-
-**G**
-- **[gingerBill](https://www.youtube.com/@GingerGames)**
-
-**H**
-- **[hoff._world](https://www.youtube.com/@hoff._world)**
-
-**I**
-- **[Inigo Quilez](https://www.youtube.com/@InigoQuilez)**
-
-**J**
-- **[Jacob Sorber](https://www.youtube.com/@JacobSorber)**
-- **[javidx9](https://youtube.com/@javidx9)**
-- **[Jonathan Blow Clips](https://www.youtube.com/@JonathanBlowClips)**
-
-**K**
-- **[Kay Lack](https://www.youtube.com/@neoeno4242)**
-
-**L**
-- **[LaurieWired](https://www.youtube.com/@lauriewired)**
-- **[LiveOverflow](https://www.youtube.com/@LiveOverflow)**
-- **[Low Level](https://www.youtube.com/@LowLevelTV)**
-- **[Low Level Game Dev](https://www.youtube.com/@lowlevelgamedev9330)**
-
-**S**
-- **[Sebastian Lague](https://youtube.com/@sebastianlague)**
-
-**T**
-- **[TechExplained](https://www.youtube.com/@TechsExplained)**
-- **[The Coding Train](https://www.youtube.com/@TheCodingTrain)**
-- **[ThePrimeTimeagen](https://www.youtube.com/@ThePrimeTimeagen)**
-- **[tokyospliff](https://youtube.com/@tokyospliff)**
-- **[Travis Vroman](https://www.youtube.com/@TravisVroman/)**
-- **[Tsoding](https://www.youtube.com/@Tsoding)**
-
-**R**
-- **[rats159](https://www.youtube.com/@awesome.rats159)**
+- <https://youtube.com/@3blue1brown>
+- <https://www.youtube.com/@Acerola_t>
+- <https://www.youtube.com/@artfulbytes>
+- <https://www.youtube.com/@Cakez77>
+- <https://www.youtube.com/@cacharle>
+- <https://youtube.com/@code-guild>
+- <https://www.youtube.com/@CodeWithCypert>
+- <https://www.youtube.com/@CodingJesus>
+- <https://www.youtube.com/@CodingWithTom-tn7nl>
+- <https://youtube.com/@coredumpped>
+- <https://www.youtube.com/@HirschDaniel>
+- <https://www.youtube.com/@DaveChurchill>
+- <https://www.youtube.com/@DavesGarage>
+- <https://www.youtube.com/@dustmite-c>
+- <https://www.youtube.com/@eisfrosch>
+- <https://www.youtube.com/@FreyaHolmer>
+- <https://www.youtube.com/@GingerGames>
+- <https://www.youtube.com/@hoff._world>
+- <https://www.youtube.com/@InigoQuilez>
+- <https://www.youtube.com/@JacobSorber>
+- <https://youtube.com/@javidx9>
+- <https://www.youtube.com/@JonathanBlowClips>
+- <https://www.youtube.com/@neoeno4242>
+- <https://www.youtube.com/@lauriewired>
+- <https://www.youtube.com/@LiveOverflow>
+- <https://www.youtube.com/@LowLevelTV>
+- <https://www.youtube.com/@lowlevelgamedev9330>
+- <https://www.youtube.com/@awesome.rats159>
+- <https://youtube.com/@sebastianlague>
+- <https://www.youtube.com/@TechsExplained>
+- <https://www.youtube.com/@TheCodingTrain>
+- <https://www.youtube.com/@ThePrimeTimeagen>
+- <https://youtube.com/@tokyospliff>
+- <https://www.youtube.com/@TravisVroman/>
+- <https://www.youtube.com/@Tsoding>

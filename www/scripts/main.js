@@ -1,4 +1,5 @@
 import { HISTORY_URL, REPO, REPO_URL } from "./config.js";
+import { createCreatorDirectory, fetchCreatorMetadata } from "./creators.js";
 import { escapeHtml, isHeading } from "./dom-utils.js";
 import {
   fetchContributors,
@@ -171,10 +172,16 @@ async function renderSection(item, version) {
   dom.content.innerHTML = '<p class="status">Loading section…</p>';
   try {
     const nodes = await getSectionNodes(item);
+    const creatorMetadata = item.path === "docs/recommended-creators.md"
+      ? await fetchCreatorMetadata()
+      : null;
     if (version !== state.routeVersion) {
       return;
     }
     showNodes(nodes);
+    if (creatorMetadata) {
+      createCreatorDirectory(dom.content, creatorMetadata);
+    }
     const title = dom.content.firstElementChild;
     title.classList.add("view-title");
     title.tabIndex = -1;

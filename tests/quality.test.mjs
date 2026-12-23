@@ -6,11 +6,115 @@ import {test} from "node:test";
 import {fileURLToPath} from "node:url";
 
 import {escapeHtml, isHeading} from "../www/scripts/dom-utils.js";
+import {
+  creatorDetails,
+  creatorHandle,
+  freshCreatorMetadata,
+  matchesCreator,
+} from "../www/scripts/creators.js";
+import {fetchCreator, readCreatorHandles, selectTags} from "../scripts/refresh-creator-tags.mjs";
 import {fetchLastUpdated, fetchMarkdown, fetchReadme} from "../www/scripts/github.js";
 import {slugify} from "../www/scripts/markdown.js";
 import {buildTocItems} from "../www/scripts/toc.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+
+test("Creator directory search matches names, descriptions and topics", () => {
+  const creator = {
+    name: "Freya Holmér",
+    description: "Shaders and mathematics for game developers",
+    topics: ["Graphics", "Math", "Game engines"],
+  };
+  assert.equal(matchesCreator(creator, "HOLMER shaders", "Graphics"), true);
+  assert.equal(matchesCreator(creator, "game", ""), true);
+  assert.equal(matchesCreator(creator, "shaders", "Networking"), false);
+  assert.equal(matchesCreator(creator, "graphics missing", ""), false);
+  assert.equal(matchesCreator(creator, "", ""), true);
+});
+
+test("Creator topics distinguish C from C++", () => {
+  const creator = {name: "Example", description: "A C++ developer", topics: ["C++"]};
+  assert.equal(matchesCreator(creator, "", "C++"), true);
+  assert.equal(matchesCreator(creator, "", "C"), false);
+});
+
+test("All creator links provide unique YouTube handles", () => {
+  const markdown = readFileSync(resolve(root, "docs/recommended-creators.md"), "utf8");
+  const handles = readCreatorHandles(markdown);
+  const rows = [...markdown.matchAll(/^- <https:\/\/[^>]+>\s*$/gm)];
+  assert.ok(rows.length > 0);
+  assert.equal(handles.length, rows.length);
+  assert.equal(creatorHandle("https://youtube.com/@TravisVroman/"), "travisvroman");
+  assert.equal(creatorHandle("https://example.org/@Fake"), null);
+  assert.deepEqual(readCreatorHandles(
+    "- https://youtube.com/@Example\n- <https://www.youtube.com/@example>\n"),
+  ["example"]);
+});
+
+test("YouTube tags preserve published keywords without manual categories", () => {
+  const channel = {
+    brandingSettings: {channel: {keywords: '"Graphics Programming" C++ travel'}},
+    topicDetails: {topicCategories: ["https://en.wikipedia.org/wiki/Technology"]},
+  };
+  const videos = [{snippet: {tags: ["c++", "Vulkan", "cooking", "Rust"]}}];
+  assert.deepEqual(selectTags(channel, videos), [
+    "Graphics Programming", "C++", "travel", "Vulkan", "cooking", "Rust", "Technology",
+  ]);
+});
+
+test("Creator details use YouTube names, descriptions and tags exclusively", () => {
+  const metadata = {name: "Example channel", tags: ["Systems programming"], description: "Channel text"};
+  assert.deepEqual(creatorDetails(metadata), {
+    name: "Example channel",
+    description: "Channel text",
+    topics: ["Systems programming"],
+  });
+  assert.deepEqual(creatorDetails({name: "Example channel", tags: []}).topics, []);
+  assert.equal(creatorDetails(null), null);
+  assert.equal(creatorDetails({tags: ["C"]}), null);
+});
+
+test("Creator metadata expires after 30 days", () => {
+  const snapshot = {fetchedAt: "2026-01-01T00:00:00Z", creators: {example: {tags: ["C"]}}};
+  assert.deepEqual(freshCreatorMetadata(snapshot, Date.parse("2026-01-15T00:00:00Z")),
+    snapshot.creators);
+  assert.deepEqual(freshCreatorMetadata(snapshot, Date.parse("2026-01-31T00:00:00Z")), {});
+  assert.deepEqual(freshCreatorMetadata(null), {});
+});
+
+test("Creator refresh reads channel metadata and recent video tags", async () => {
+  const requests = [];
+  const request = async (url) => {
+    requests.push(url.pathname);
+    assert.equal(url.searchParams.get("key"), "test-key");
+    if (url.pathname.endsWith("/channels")) {
+      assert.equal(url.searchParams.get("forHandle"), "example");
+      return Response.json({items: [{
+        snippet: {title: "Example channel", description: "Channel description"},
+        brandingSettings: {channel: {keywords: '"Embedded Systems"'}},
+        contentDetails: {relatedPlaylists: {uploads: "upload-list"}},
+      }]});
+    }
+    if (url.pathname.endsWith("/playlistItems")) {
+      assert.equal(url.searchParams.get("playlistId"), "upload-list");
+      return Response.json({items: [{contentDetails: {videoId: "video-1"}}]});
+    }
+    if (url.pathname.endsWith("/videos")) {
+      assert.equal(url.searchParams.get("id"), "video-1");
+      return Response.json({items: [{snippet: {tags: ["C", "electronics"]}}]});
+    }
+    assert.fail("Unexpected YouTube request");
+  };
+
+  assert.deepEqual(await fetchCreator("example", "test-key", request), {
+    name: "Example channel",
+    tags: ["Embedded Systems", "C", "electronics"],
+    description: "Channel description",
+  });
+  assert.deepEqual(requests, ["/youtube/v3/channels", "/youtube/v3/playlistItems", "/youtube/v3/videos"]);
+  await assert.rejects(fetchCreator("example", "private-key", async () =>
+    new Response("", {status: 403})), /^Error: YouTube returned HTTP 403\.$/);
+});
 
 function filesWithExtension(directory, extension) {
   return readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {

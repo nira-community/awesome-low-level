@@ -18,20 +18,20 @@ This format is based on [AI-DECLARATION.md](https://ai-declaration.md/en/0.1.2).
 
 The [quality tests](tests/quality.test.mjs) and [ESLint configuration](tests/eslint.config.mjs) provide reproducible checks. The [first CI run](https://github.com/nira-community/awesome-low-level/actions/runs/51252636989) passed. Ongoing results are available in [GitHub Actions](https://github.com/nira-community/awesome-low-level/actions/workflows/quality.yml).
 
-| Check | Initial local result |
+| Check | Latest local result |
 | --- | --- |
-| Automated tests | 11 passed |
-| JavaScript syntax | 7 modules passed |
-| Learning-guide table of contents | 65 unique pages, all present |
-| Local Markdown links | 119 destinations checked, 0 broken |
-| Website assets | 17 references checked, 0 missing |
+| Automated tests | 18 passed |
+| JavaScript syntax | 8 modules passed |
+| Learning-guide table of contents | 66 unique pages, all present |
+| Local Markdown links | 130 destinations checked, 0 broken |
+| Website assets | 18 references checked, 0 missing |
 | ESLint 10.17.0 | 0 errors, 0 warnings |
 
 Run the same checks from the repository root.
 
 ```sh
 node --test tests/quality.test.mjs
-npm exec --yes --package=eslint@10.17.0 -- eslint --config tests/eslint.config.mjs --max-warnings 0 www/scripts
+npm exec --yes --package=eslint@10.17.0 -- eslint --config tests/eslint.config.mjs --max-warnings 0 www/scripts scripts
 ```
 
-ESLint checks a subset of the Google guide, including two-space indentation, semicolons, const/let, and whitespace. It also checks undefined and unused variables, unreachable code, and strict equality. The project uses double-quoted strings. Tests cover local links, navigation and mocked network responses. Live external URLs and end-to-end browser behavior are outside this test run.
+ESLint checks a subset of the Google guide, including two-space indentation, semicolons, const/let, and whitespace. The creator directory and its refresh script also enforce single quotes, braces, an 80-character line limit, and consistent object spacing. Tests cover local links, navigation, mocked network responses, automatically retrieved creator information, and tag filtering. Live external URLs and end-to-end browser behavior are outside this test run.

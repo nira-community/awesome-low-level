@@ -1,0 +1,118 @@
+.creator-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 12px;
+    margin: 24px 0 12px;
+}
+
+.creator-controls label {
+    display: grid;
+    gap: 6px;
+    color: var(--ink);
+    font-size: var(--fs-s);
+    font-weight: 500;
+}
+
+.creator-controls :is(input, select) {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg-panel);
+    color: var(--ink);
+    color-scheme: dark;
+    font: inherit;
+}
+
+.creator-controls input::placeholder {
+    color: var(--muted);
+}
+
+.content .creator-count {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    margin: 0 0 12px;
+}
+
+.content .creator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.content .creator-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    margin: 0;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+}
+
+.creator-name {
+    font-weight: 600;
+    font-size: var(--fs-md);
+}
+
+.content .creator-card p {
+    margin: 0;
+    font-size: var(--fs-s);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.creator-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.creator-card summary {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    cursor: pointer;
+}
+
+.creator-card details {
+    margin-top: auto;
+}
+
+.creator-card details[open] .creator-tags {
+    margin-top: 8px;
+}
+
+.creator-tag {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 2px 7px;
+    background: var(--bg-raised);
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--fs-2xs);
+    cursor: pointer;
+}
+
+.creator-tag:hover {
+    color: var(--ink);
+    border-color: var(--accent);
+}
+
+.content .creator-empty {
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--line-strong);
+}
+
+@media (max-width: 600px) {
+    .creator-controls,
+    .content .creator-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

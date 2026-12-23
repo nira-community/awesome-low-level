@@ -18,6 +18,18 @@ For example, the roadmap contains the following nested entry.
 
 The list determines the section hierarchy. Files can also link to other guide sections using relative Markdown links.
 
+## Recommended creators
+
+The [creator directory](../../docs/recommended-creators.md) contains a list of YouTube channel links. To add a creator, add a link using their channel handle.
+
+```markdown
+- <https://www.youtube.com/@example>
+```
+
+The deployment workflow retrieves channel names, descriptions, keywords, tags from recent uploads, and YouTube topic categories. The website displays the retrieved information and builds its tag filter from those values.
+
+See the [deployment guide](deployment.md) for configuring automatic updates.
+
 ## Move or rename a section
 
 Update the root README link and all Markdown cross-references to the moved file. Keep the table-of-contents label if you want to preserve its existing URL hash, since hashes are generated from those labels.

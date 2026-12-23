@@ -19,4 +19,4 @@ jobs:
       - name: Run quality tests
         run: node --test tests/quality.test.mjs
       - name: Check JavaScript quality and style
-        run: npm exec --yes --package=eslint@10.17.0 -- eslint --config tests/eslint.config.mjs --max-warnings 0 www/scripts
+        run: npm exec --yes --package=eslint@10.17.0 -- eslint --config tests/eslint.config.mjs --max-warnings 0 www/scripts scripts
