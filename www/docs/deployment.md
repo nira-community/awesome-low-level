@@ -8,6 +8,8 @@ Each deployment attempt uses its own artifact name. This allows a workflow to be
 
 The deployment also versions the creator directory's JavaScript, stylesheet and generated metadata URL, so a browser loads the files from the same deployment.
 
+The workflow retrieves the repository stats and contributors using GitHub Actions' built-in token. The generated snapshots prevent public API rate limits from hiding the community panel.
+
 ```text
 www/
 ├── index.html

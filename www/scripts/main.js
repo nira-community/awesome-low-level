@@ -247,12 +247,13 @@ function renderContributors(people) {
       'width="28" height="28" loading="lazy"></a>'
     );
   });
+  const linkLabel = people.length ? "all" : "View contributors";
   links.push(
     `<a class="cm-more" href="${REPO_URL}/graphs/contributors" ` +
-      'target="_blank" rel="noopener">all →</a>',
+      `target="_blank" rel="noopener">${linkLabel} →</a>`,
   );
   dom.avatars.innerHTML = links.join("");
-  dom.contributors.hidden = !people.length;
+  dom.contributors.hidden = false;
 }
 
 function loadGitHubInfo() {
@@ -268,7 +269,7 @@ function loadGitHubInfo() {
       .catch(noop);
   }
   fetchRepoStats().then(renderStats).catch(noop);
-  fetchContributors().then(renderContributors).catch(noop);
+  fetchContributors().then(renderContributors).catch(() => renderContributors([]));
 }
 
 function indexItems(items) {

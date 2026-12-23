@@ -20,9 +20,11 @@ import {
   selectTags,
 } from "../scripts/refresh-creator-tags.mjs";
 import {
+  fetchContributors,
   fetchLastUpdated,
   fetchMarkdown,
   fetchReadme,
+  fetchRepoStats,
 } from "../www/scripts/github.js";
 import { slugify } from "../www/scripts/markdown.js";
 import { buildTocItems } from "../www/scripts/toc.js";
@@ -508,4 +510,31 @@ test("GitHub metadata rejects unsuccessful HTTP responses", async (t) => {
     async () => new Response("", { status: 503 }),
   );
   await assert.rejects(fetchLastUpdated("README.md"), /503/);
+});
+
+test("Community metadata uses deployed snapshots before public API requests", async (t) => {
+  const originalDocument = globalThis.document;
+  globalThis.document = {baseURI: "https://example.test/www/"};
+  t.after(() => {
+    if (originalDocument === undefined) delete globalThis.document;
+    else globalThis.document = originalDocument;
+  });
+  const people = [{login: "contributor", avatar_url: "https://example.test/avatar.png",
+    html_url: "https://github.com/contributor"}];
+  const stats = {stargazers_count: 3, forks_count: 2, subscribers_count: 1};
+  const requests = [];
+  const mock = t.mock.method(globalThis, "fetch", async (url) => {
+    requests.push(String(url));
+    if (String(url).endsWith("/contributors.json")) return Response.json(people);
+    return Response.json(stats);
+  });
+  assert.deepEqual(await fetchContributors(), people);
+  assert.deepEqual(await fetchRepoStats(), stats);
+  assert.deepEqual(requests, [
+    "https://example.test/www/data/contributors.json",
+    "https://example.test/www/data/repository-stats.json",
+  ]);
+  mock.mock.mockImplementation(async (url) =>
+    String(url).includes("example.test") ? new Response("", {status: 404}) : Response.json(people));
+  assert.deepEqual(await fetchContributors(), people);
 });

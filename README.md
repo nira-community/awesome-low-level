@@ -2,8 +2,6 @@
 
 A collection of resources for learning low-level programming from the ground up. Start with electronics and work toward the specialized field that interests you.
 
-Read the guide on the [wiki](https://niralowlevel.wiki/), where you can browse the recommended YouTube creators by topic. See the [website documentation](www/README.md) to learn how the wiki works.
-
 ---
 
 ## Table of Contents

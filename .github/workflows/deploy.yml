@@ -38,18 +38,35 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: node scripts/refresh-creator-tags.mjs
 
+      - name: Refresh community information
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p www/data
+          if ! gh api "repos/$GITHUB_REPOSITORY" \
+            --jq '{stargazers_count, forks_count, subscribers_count}' \
+            > www/data/repository-stats.json; then
+            rm -f www/data/repository-stats.json
+          fi
+          if ! gh api "repos/$GITHUB_REPOSITORY/contributors?per_page=12" \
+            --jq 'map({login, avatar_url, html_url})' \
+            > www/data/contributors.json; then
+            rm -f www/data/contributors.json
+          fi
+
       - name: Copy guide content
         run: |
           mkdir -p www/guide
           cp README.md www/guide/README.md
           cp -R docs www/guide/docs
 
-      - name: Version creator directory assets
+      - name: Version metadata assets
         run: |
           version="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           sed -i "s|scripts/main\.js|scripts/main.js?v=$version|" www/index.html
           sed -i "s|style/components/creators\.css|style/components/creators.css?v=$version|" www/index.html
           sed -i "s|\./creators\.js|./creators.js?v=$version|" www/scripts/main.js
+          sed -i "s|\./github\.js|./github.js?v=$version|" www/scripts/main.js
 
       - name: Upload artifact (www/ folder)
         uses: actions/upload-pages-artifact@v3

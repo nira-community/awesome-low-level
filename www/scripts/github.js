@@ -51,10 +51,24 @@ export async function fetchLastUpdated(path) {
   return latest ? new Date(latest.commit.committer.date) : null;
 }
 
+async function fetchCommunityData(file, apiPath) {
+  try {
+    const url = new URL(`data/${file}.json`, document.baseURI);
+    url.search = new URL(import.meta.url).search;
+    const response = await fetch(url, { cache: "no-cache" });
+    if (response.ok) {
+      return await response.json();
+    }
+  } catch {
+    // The local development server may not have a generated snapshot.
+  }
+  return fetchJson(apiPath);
+}
+
 export function fetchRepoStats() {
-  return fetchJson("");
+  return fetchCommunityData("repository-stats", "");
 }
 
 export function fetchContributors() {
-  return fetchJson("/contributors?per_page=12");
+  return fetchCommunityData("contributors", "/contributors?per_page=12");
 }

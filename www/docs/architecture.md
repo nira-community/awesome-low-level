@@ -27,7 +27,7 @@ The cards show up to five matched topics, while the filter includes every matche
 ## Other features
 
 - [`config.js`](../scripts/config.js) defines repository information and shared URLs.
-- [`github.js`](../scripts/github.js) also retrieves statistics, contributors, and the latest guide update date. These requests run independently from guide loading.
+- [`github.js`](../scripts/github.js) loads repository statistics and contributors from deployment snapshots, with GitHub API requests for local development when snapshots are unavailable. It also retrieves the latest guide update date. These requests run independently from guide loading.
 - [`wiki-preview.js`](../scripts/wiki-preview.js) fetches and caches Wikipedia summaries when an eligible link is hovered.
 
 To change the learning material itself, see [Adding content](content.md).
