@@ -188,13 +188,14 @@
 }
 
 .content .video-figure {
-    width: fit-content;
-    max-width: 100%;
+    width: 100%;
+    max-width: 720px;
     margin: 0 auto 18px;
     text-align: center;
 }
 
 .content .video-figure video {
+    width: 100%;
     margin-bottom: 6px;
 }
 
