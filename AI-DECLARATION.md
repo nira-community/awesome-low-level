@@ -11,6 +11,27 @@ This format is based on [AI-DECLARATION.md](https://ai-declaration.md/en/0.1.2).
 
 ## Notes
 
-- AI assisted with writing and refining documentation and checking broken links, especially in the learning guide's table of contents.
-- AI implemented selected features at the maintainer's request.
-- Most AI-generated code is thoroughly reviewed by the maintainers against the [Google JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html) and checked using test cases.
+- AI assisted with documentation, broken-link checking (especially the learning guide's table of contents) and selected feature implementations requested by the maintainers.
+- Maintainers review AI-assisted changes using the [Google JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html) as a reference and verify behavior with test cases.
+
+## Verification
+
+The [quality tests](tests/quality.test.mjs) and [ESLint configuration](tests/eslint.config.mjs) provide reproducible checks. Results from subsequent runs are available in [GitHub Actions](https://github.com/nira-community/awesome-low-level/actions/workflows/quality.yml).
+
+| Check | Initial local result |
+| --- | --- |
+| Automated tests | 11 passed |
+| JavaScript syntax | 7 modules passed |
+| Learning-guide table of contents | 65 unique pages, all present |
+| Local Markdown links | 119 destinations checked, 0 broken |
+| Website assets | 17 references checked, 0 missing |
+| ESLint 10.17.0 | 0 errors, 0 warnings |
+
+Run the same checks from the repository root.
+
+```sh
+node --test tests/quality.test.mjs
+npm exec --yes --package=eslint@10.17.0 -- eslint --config tests/eslint.config.mjs --max-warnings 0 www/scripts
+```
+
+ESLint checks a subset of the Google guide, including two-space indentation, semicolons, const/let, and whitespace. It also checks undefined and unused variables, unreachable code, and strict equality. The project uses double-quoted strings. Tests cover local links, navigation and mocked network responses. Live external URLs and end-to-end browser behavior are outside this test run.
