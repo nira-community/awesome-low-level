@@ -66,6 +66,29 @@
     overflow-wrap: anywhere;
 }
 
+.content .creator-description:not(.is-expanded) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    white-space: normal;
+}
+
+.creator-description-toggle {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: var(--fs-xs);
+    cursor: pointer;
+}
+
+.creator-description-toggle:hover {
+    text-decoration: underline;
+}
+
 .creator-tags {
     display: flex;
     flex-wrap: wrap;
@@ -77,10 +100,6 @@
     color: var(--muted);
     font-size: var(--fs-xs);
     cursor: pointer;
-}
-
-.creator-card details {
-    margin-top: auto;
 }
 
 .creator-card details[open] .creator-tags {

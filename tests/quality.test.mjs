@@ -10,6 +10,7 @@ import {
   creatorDetails,
   creatorHandle,
   freshCreatorMetadata,
+  isWikiTag,
   matchesCreator,
 } from "../www/scripts/creators.js";
 import {fetchCreator, readCreatorHandles, selectTags} from "../scripts/refresh-creator-tags.mjs";
@@ -36,6 +37,19 @@ test("Creator topics distinguish C from C++", () => {
   const creator = {name: "Example", description: "A C++ developer", topics: ["C++"]};
   assert.equal(matchesCreator(creator, "", "C++"), true);
   assert.equal(matchesCreator(creator, "", "C"), false);
+});
+
+test("Technical YouTube tags receive priority without omitting other tags", () => {
+  for (const tag of ["C++", "C", "Linux kernel", "graphics programming", "low-level"]) {
+    assert.equal(isWikiTag(tag), true);
+  }
+  for (const tag of ["cooking", "travel", "daily vlog"]) {
+    assert.equal(isWikiTag(tag), false);
+  }
+  const topics = ["C++", "travel", "Linux kernel"];
+  const creator = creatorDetails({name: "Channel", tags: topics});
+  assert.deepEqual(creator.topics, topics);
+  assert.equal(matchesCreator(creator, "", "travel"), true);
 });
 
 test("All creator links provide unique YouTube handles", () => {

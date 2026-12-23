@@ -1,4 +1,20 @@
 const MAX_METADATA_AGE = 30 * 24 * 60 * 60 * 1000;
+const VISIBLE_TAGS = 6;
+const WIKI_TAG_PATTERN = new RegExp([
+  '\\b(?:c\\+\\+|c)(?=$|[^\\w+])',
+  '\\b(?:assembly|asm|rust|zig|odin|golang|go programming)\\b',
+  '\\b(?:programming|compiler|compilers|debugging|algorithms?)\\b',
+  '\\b(?:embedded|firmware|microcontrollers?|electronics|hardware)\\b',
+  '\\b(?:graphics|gpu|opengl|vulkan|rendering|shaders?)\\b',
+  '\\b(?:linux|unix|windows|kernel|operating systems?|networking)\\b',
+  '\\b(?:security|reverse engineering|computer|memory|data structures?)\\b',
+  '\\b(?:math|mathematics|physics|simulation|audio|game (?:dev|engine))',
+  '\\blow[- ]level\\b',
+].join('|'), 'i');
+
+export function isWikiTag(tag) {
+  return WIKI_TAG_PATTERN.test(tag);
+}
 
 function normalize(value) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -113,15 +129,25 @@ export function createCreatorDirectory(root, metadata = {}) {
     }
   }
   const sortedTopics = [...topics.values()].sort((a, b) => a.localeCompare(b));
-
-  for (const topic of sortedTopics) {
-    const option = document.createElement('option');
-    option.value = normalize(topic);
-    option.textContent = topic;
-    select.append(option);
+  for (const [label, related] of [
+    ['Related to the wiki', true], ['Other YouTube tags', false],
+  ]) {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    const groupTopics = sortedTopics.filter((tag) =>
+      isWikiTag(tag) === related);
+    for (const topic of groupTopics) {
+      const option = document.createElement('option');
+      option.value = normalize(topic);
+      option.textContent = topic;
+      group.append(option);
+    }
+    if (group.children.length) {
+      select.append(group);
+    }
   }
 
-  const cards = creators.map((creator) => {
+  const cards = creators.map((creator, index) => {
     const card = document.createElement('li');
     card.className = 'creator-card';
     const link = creator.link.cloneNode(true);
@@ -131,13 +157,30 @@ export function createCreatorDirectory(root, metadata = {}) {
 
     if (creator.description) {
       const description = document.createElement('p');
+      description.className = 'creator-description';
+      description.id = `creator-description-${index}`;
       description.textContent = creator.description;
-      card.append(description);
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'creator-description-toggle';
+      more.textContent = 'Learn more';
+      more.setAttribute('aria-expanded', 'false');
+      more.setAttribute('aria-controls', description.id);
+      more.addEventListener('click', () => {
+        const expanded = description.classList.toggle('is-expanded');
+        more.setAttribute('aria-expanded', String(expanded));
+        more.textContent = expanded ? 'Show less' : 'Learn more';
+      });
+      card.append(description, more);
     }
 
+    const primary = creator.topics.filter(isWikiTag).slice(0, VISIBLE_TAGS);
+    const remaining = creator.topics.filter((tag) => !primary.includes(tag));
     const tags = document.createElement('div');
     tags.className = 'creator-tags';
-    for (const topic of creator.topics) {
+    const extraTags = document.createElement('div');
+    extraTags.className = 'creator-tags';
+    for (const topic of [...primary, ...remaining]) {
       const tag = document.createElement('button');
       tag.type = 'button';
       tag.className = 'creator-tag';
@@ -147,14 +190,16 @@ export function createCreatorDirectory(root, metadata = {}) {
         select.value = normalize(topic);
         update();
       });
-      tags.append(tag);
+      (primary.includes(topic) ? tags : extraTags).append(tag);
     }
-    if (creator.topics.length) {
+    if (primary.length) {
+      card.append(tags);
+    }
+    if (remaining.length) {
       const details = document.createElement('details');
-      details.open = creator.topics.length <= 8;
       const summary = document.createElement('summary');
-      summary.textContent = `YouTube tags (${creator.topics.length})`;
-      details.append(summary, tags);
+      summary.textContent = `More YouTube tags (${remaining.length})`;
+      details.append(summary, extraTags);
       card.append(details);
     }
     grid.append(card);
