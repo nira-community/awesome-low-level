@@ -39,6 +39,7 @@ A collection of resources for learning low-level programming from the ground up.
       - [RISC-V](docs/roadmap/3-assembly/picking-an-architecture/risc-v.md)
     - [Read What the Compiler Writes](docs/roadmap/3-assembly/read-what-the-compiler-writes.md)
   - [4. C Programming](docs/roadmap/4-c-programming.md)
+    - [Building and Debugging C Programs](docs/roadmap/build-and-debug-c.md)
   - [5. Learn Data Structures & Algorithms](docs/roadmap/5-learn-data-structures-algorithms.md)
   - [6. Build Small Projects](docs/roadmap/6-build-small-projects.md)
   - [7. Learn Modern Low-Level Languages (Optional)](docs/roadmap/7-modern-languages/README.md)

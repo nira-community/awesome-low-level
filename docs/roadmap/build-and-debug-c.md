@@ -1,0 +1,59 @@
+### Building and Debugging C Programs
+
+When you start writing C programs, get used to using a compiler and a debugger from the terminal. These tools also work behind the scenes in many IDEs. Knowing how to use them makes it much easier to figure out why a program doesn't build or behaves unexpectedly.
+
+#### From Source Code to a Program
+
+A C program goes through several stages before you can run it. The [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) handles directives such as `#include`. The compiler turns the processed source into assembly. The assembler turns assembly into an object file, and the [linker](https://en.wikipedia.org/wiki/Linker_(computing)) combines object files and any needed libraries into an executable.
+
+These commands use GCC in a Unix-like terminal. On Windows, you can follow along using WSL or a suitable GCC toolchain. Start with a small C program saved as `main.c`:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int total = 2 + 3;
+    printf("%d\n", total);
+    return 0;
+}
+```
+
+```bash
+gcc -E main.c -o main.i  # preprocess
+gcc -S main.i -o main.s  # compile to assembly
+gcc -c main.s -o main.o  # assemble to an object file
+gcc main.o -o main       # link the executable
+./main
+```
+
+You can normally build the same program with `gcc main.c -o main`. Try looking at the intermediate files to see what each stage produces, especially the assembly from [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md).
+
+The compiler can report a problem in the source code. The linker can report a missing function definition, even if the source compiles correctly. A program can also build successfully and still have a bug when you run it. Understanding which stage failed helps you look in the right place.
+
+#### Debugging Your Code
+
+Print statements are useful for simple problems. A debugger lets you pause a running program, check the values of variables, and see what the program does step by step. If a program crashes, the [call stack](https://en.wikipedia.org/wiki/Call_stack) can help you understand how it reached that point.
+
+Compile the program with debug information and start GDB:
+
+```bash
+gcc -std=c17 -Wall -Wextra -g -O0 main.c -o main
+gdb ./main
+```
+
+Inside GDB, try these commands:
+
+```text
+break main
+run
+next
+print total
+quit
+```
+
+The breakpoint pauses the program at `main`. Use `next` to step through the code until `total` has been assigned, then use `print` to inspect its value. Try changing the program, rebuilding it, and checking what happens.
+
+> After fixing a bug, try the same input again. Then try a few other cases, such as empty input, one element, or the largest value your program is meant to handle. Keeping those cases as tests helps you catch the same problem if it comes back. See [How to Stay Safe in C](../fundamentals/c/safety.md) for warnings and sanitizers.
+
+- **[GCC Command Options](https://gcc.gnu.org/onlinedocs/gcc/Invoking-GCC.html)**
+- **[Debugging with GDB](https://sourceware.org/gdb/current/onlinedocs/gdb.html/)**

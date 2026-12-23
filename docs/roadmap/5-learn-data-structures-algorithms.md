@@ -8,6 +8,8 @@ When you're comfortable with the first ones, try [stacks](https://en.wikipedia.o
 
 After each topic, solve a few small problems before moving on. Don't worry about memorizing everything. Focus on understanding why each problem works, and you'll get better at problem-solving with practice.
 
+As you learn how algorithms work, pay attention to how much time and memory they need as the input gets bigger. For example, a linear search may check every item, while a binary search repeatedly cuts a sorted range in half. Learn to describe this growth using [Big O notation](https://en.wikipedia.org/wiki/Big_O_notation). In low-level programming, memory layout matters too. Two solutions with the same time complexity can perform differently in practice. Try comparing them with the same inputs and measure the results before drawing conclusions.
+
 > DSA doesn't depend on any language, so you can learn the main ideas in any language you like. Since this roadmap is about low-level programming, though, resources that teach it in C will usually be more helpful.
 
 - **[MIT 6.006: Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/)**
