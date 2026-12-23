@@ -6,6 +6,8 @@ The workflow copies the root guide README and its `docs/` directory into `www/gu
 
 Each deployment attempt uses its own artifact name. This allows a workflow to be retried even when an earlier attempt already uploaded an artifact.
 
+The deployment also versions the creator directory's JavaScript, stylesheet and generated metadata URL, so a browser loads the files from the same deployment.
+
 ```text
 www/
 ├── index.html

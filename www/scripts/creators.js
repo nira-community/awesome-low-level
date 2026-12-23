@@ -80,7 +80,8 @@ export function freshCreatorMetadata(snapshot, now = Date.now()) {
 export async function fetchCreatorMetadata() {
   try {
     const url = new URL('data/creator-tags.json', document.baseURI);
-    const response = await fetch(url);
+    url.search = new URL(import.meta.url).search;
+    const response = await fetch(url, {cache: 'no-cache'});
     return response.ok ? freshCreatorMetadata(await response.json()) : {};
   } catch {
     return {};
@@ -177,6 +178,7 @@ export function createCreatorDirectory(root, metadata = {}) {
       thumbnail.alt = '';
       thumbnail.loading = 'lazy';
       thumbnail.decoding = 'async';
+      thumbnail.referrerPolicy = 'no-referrer';
       thumbnail.width = 48;
       thumbnail.height = 48;
       thumbnail.addEventListener('error', () => thumbnail.remove(),

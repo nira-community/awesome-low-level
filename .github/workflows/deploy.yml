@@ -44,6 +44,13 @@ jobs:
           cp README.md www/guide/README.md
           cp -R docs www/guide/docs
 
+      - name: Version creator directory assets
+        run: |
+          version="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          sed -i "s|scripts/main\.js|scripts/main.js?v=$version|" www/index.html
+          sed -i "s|style/components/creators\.css|style/components/creators.css?v=$version|" www/index.html
+          sed -i "s|\./creators\.js|./creators.js?v=$version|" www/scripts/main.js
+
       - name: Upload artifact (www/ folder)
         uses: actions/upload-pages-artifact@v3
         with:
