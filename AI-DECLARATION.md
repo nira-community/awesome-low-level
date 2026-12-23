@@ -16,7 +16,7 @@ This format is based on [AI-DECLARATION.md](https://ai-declaration.md/en/0.1.2).
 
 ## Verification
 
-The [quality tests](tests/quality.test.mjs) and [ESLint configuration](tests/eslint.config.mjs) provide reproducible checks. Results from subsequent runs are available in [GitHub Actions](https://github.com/nira-community/awesome-low-level/actions/workflows/quality.yml).
+The [quality tests](tests/quality.test.mjs) and [ESLint configuration](tests/eslint.config.mjs) provide reproducible checks. The [first CI run](https://github.com/nira-community/awesome-low-level/actions/runs/51252636989) passed. Ongoing results are available in [GitHub Actions](https://github.com/nira-community/awesome-low-level/actions/workflows/quality.yml).
 
 | Check | Initial local result |
 | --- | --- |
