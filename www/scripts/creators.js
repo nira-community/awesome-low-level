@@ -1,23 +1,57 @@
 const MAX_METADATA_AGE = 30 * 24 * 60 * 60 * 1000;
 const VISIBLE_TAGS = 5;
-const WIKI_TAG_PATTERN = new RegExp([
-  '\\b(?:c\\+\\+|c)(?=$|[^\\w+])',
-  '\\b(?:assembly|asm|rust|zig|odin|golang|go programming)\\b',
-  '\\b(?:programming|compiler|compilers|debugging|algorithms?)\\b',
-  '\\b(?:embedded|firmware|microcontrollers?|electronics|hardware)\\b',
-  '\\b(?:graphics|gpu|opengl|vulkan|rendering|shaders?)\\b',
-  '\\b(?:linux|unix|windows|kernel|operating systems?|networking)\\b',
-  '\\b(?:security|reverse engineering|computer|memory|data structures?)\\b',
-  '\\b(?:math|mathematics|physics|simulation|audio|game (?:dev|engine))',
-  '\\blow[- ]level\\b',
-].join('|'), 'i');
-
-export function isWikiTag(tag) {
-  return WIKI_TAG_PATTERN.test(tag);
-}
+// The original wiki topics, with explicit YouTube keyword aliases.
+const WIKI_TOPICS = {
+  'Audio': ['audio programming', 'digital signal processing', 'dsp'],
+  'C': ['c programming', 'c language', 'c programming language'],
+  'C++': ['cpp', 'c++ programming', 'c++ language'],
+  'Compilers': ['compiler', 'compiler design', 'compiler development'],
+  'Computer fundamentals': ['computer architecture', 'computer science',
+    'data structures', 'algorithms', 'computer hardware'],
+  'Creative coding': ['generative art', 'creative programming'],
+  'Embedded': ['embedded systems', 'embedded programming', 'firmware',
+    'microcontroller', 'microcontrollers', 'electronics'],
+  'GPU computing': ['gpu', 'compute shaders', 'cuda', 'opencl'],
+  'Game engines': ['game engine', 'game dev', 'game development',
+    'game programming'],
+  'Graphics': ['graphics programming', 'computer graphics', 'rendering',
+    'shaders', 'shader programming', 'opengl', 'vulkan', 'directx'],
+  'Math': ['mathematics', 'linear algebra', 'calculus'],
+  'Networking': ['network programming', 'computer networking',
+    'network protocols'],
+  'Operating systems': ['operating system', 'osdev', 'linux', 'unix',
+    'windows', 'windows internals', 'linux kernel', 'kernel development'],
+  'Programming languages': ['programming language', 'language design',
+    'odin', 'zig', 'go', 'golang'],
+  'Rust': ['rust programming', 'rust language'],
+  'Security': ['cybersecurity', 'computer security', 'reverse engineering',
+    'software security', 'binary exploitation'],
+  'Systems': ['systems programming', 'system programming', 'low level',
+    'low-level', 'low level programming', 'low-level programming',
+    'assembly', 'assembly language', 'memory management'],
+  'Tools': ['developer tools', 'debugging', 'debugger', 'git'],
+};
 
 function normalize(value) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+}
+
+const WIKI_TOPIC_LOOKUP = new Map(Object.entries(WIKI_TOPICS).flatMap(
+  ([topic, aliases]) => [topic, ...aliases].map((tag) =>
+    [normalize(tag), topic]),
+));
+
+export function selectWikiTopics(tags) {
+  const topics = new Set();
+  for (const tag of tags) {
+    if (typeof tag === 'string') {
+      const topic = WIKI_TOPIC_LOOKUP.get(normalize(tag.trim()));
+      if (topic) {
+        topics.add(topic);
+      }
+    }
+  }
+  return [...topics];
 }
 
 export function creatorHandle(url) {
@@ -61,8 +95,7 @@ export function creatorDetails(metadata) {
     name: metadata.name,
     description: typeof metadata.description === 'string' ?
       metadata.description : '',
-    topics: Array.isArray(metadata.tags) ?
-      metadata.tags.filter((tag) => typeof tag === 'string' && tag.trim()) : [],
+    topics: Array.isArray(metadata.tags) ? selectWikiTopics(metadata.tags) : [],
   };
 }
 
@@ -73,8 +106,8 @@ export function matchesCreator(creator, query, topic) {
     ...creator.topics,
   ].join(' '));
   const words = normalize(query).trim().split(/\s+/).filter(Boolean);
-  const matchesTopic = !topic || (isWikiTag(topic) &&
-    creator.topics.some((tag) => normalize(tag) === normalize(topic)));
+  const matchesTopic = !topic || creator.topics.some((tag) =>
+    normalize(tag) === normalize(topic));
   return matchesTopic && words.every((word) => content.includes(word));
 }
 
@@ -121,16 +154,8 @@ export function createCreatorDirectory(root, metadata = {}) {
   const count = directory.querySelector('.creator-count');
   const grid = directory.querySelector('.creator-grid');
   const empty = directory.querySelector('.creator-empty');
-  const topics = new Map();
-  const wikiTopics = creators.flatMap((creator) =>
-    creator.topics.filter(isWikiTag));
-  for (const topic of wikiTopics) {
-    const key = normalize(topic);
-    if (!topics.has(key)) {
-      topics.set(key, topic);
-    }
-  }
-  const sortedTopics = [...topics.values()].sort((a, b) => a.localeCompare(b));
+  const topics = new Set(creators.flatMap((creator) => creator.topics));
+  const sortedTopics = [...topics].sort((a, b) => a.localeCompare(b));
   for (const topic of sortedTopics) {
     const option = document.createElement('option');
     option.value = normalize(topic);
@@ -165,7 +190,7 @@ export function createCreatorDirectory(root, metadata = {}) {
       card.append(description, more);
     }
 
-    const wikiTags = creator.topics.filter(isWikiTag).slice(0, VISIBLE_TAGS);
+    const wikiTags = creator.topics.slice(0, VISIBLE_TAGS);
     const tags = document.createElement('div');
     tags.className = 'creator-tags';
     for (const topic of wikiTags) {

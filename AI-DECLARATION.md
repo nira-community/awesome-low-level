@@ -23,7 +23,7 @@ The [quality tests](tests/quality.test.mjs) and [ESLint configuration](tests/esl
 | Automated tests | 19 passed |
 | JavaScript syntax | 8 modules passed |
 | Learning-guide table of contents | 66 unique pages, all present |
-| Local Markdown links | 130 destinations checked, 0 broken |
+| Local Markdown links | 131 destinations checked, 0 broken |
 | Website assets | 18 references checked, 0 missing |
 | ESLint 10.17.0 | 0 errors, 0 warnings |
 

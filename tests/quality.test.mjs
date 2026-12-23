@@ -10,8 +10,8 @@ import {
   creatorDetails,
   creatorHandle,
   freshCreatorMetadata,
-  isWikiTag,
   matchesCreator,
+  selectWikiTopics,
 } from "../www/scripts/creators.js";
 import {fetchCreator, readCreatorHandles, selectTags} from "../scripts/refresh-creator-tags.mjs";
 import {fetchLastUpdated, fetchMarkdown, fetchReadme} from "../www/scripts/github.js";
@@ -39,19 +39,17 @@ test("Creator topics distinguish C from C++", () => {
   assert.equal(matchesCreator(creator, "", "C"), false);
 });
 
-test("Technical YouTube tags receive priority without omitting other tags", () => {
-  for (const tag of ["C++", "C", "Linux kernel", "graphics programming", "low-level"]) {
-    assert.equal(isWikiTag(tag), true);
-  }
-  for (const tag of ["cooking", "travel", "daily vlog"]) {
-    assert.equal(isWikiTag(tag), false);
-  }
-  const topics = ["C++", "travel", "Linux kernel"];
+test("Only approved wiki topics and explicit aliases are selected", () => {
+  const topics = ["C++", "travel", "Linux kernel", "graphics programming",
+    "C", " c++ PROGRAMMING ", "low-level", "travel programming", "Vulkan"];
+  assert.deepEqual(selectWikiTopics(topics), [
+    "C++", "Operating systems", "Graphics", "C", "Systems",
+  ]);
   const creator = creatorDetails({name: "Channel", tags: topics});
-  assert.deepEqual(creator.topics, topics);
+  assert.deepEqual(creator.topics, selectWikiTopics(topics));
   assert.equal(matchesCreator(creator, "", "travel"), false);
-  assert.equal(matchesCreator(creator, "travel", ""), true);
-  assert.equal(matchesCreator(creator, "", "Linux kernel"), true);
+  assert.equal(matchesCreator(creator, "travel", ""), false);
+  assert.equal(matchesCreator(creator, "", "Operating systems"), true);
 });
 
 test("All creator links provide unique YouTube handles", () => {
@@ -67,14 +65,14 @@ test("All creator links provide unique YouTube handles", () => {
   ["example"]);
 });
 
-test("YouTube tags preserve published keywords without manual categories", () => {
+test("YouTube tags are reduced to approved wiki topics during refresh", () => {
   const channel = {
     brandingSettings: {channel: {keywords: '"Graphics Programming" C++ travel'}},
     topicDetails: {topicCategories: ["https://en.wikipedia.org/wiki/Technology"]},
   };
   const videos = [{snippet: {tags: ["c++", "Vulkan", "cooking", "Rust"]}}];
   assert.deepEqual(selectTags(channel, videos), [
-    "Graphics Programming", "C++", "travel", "Vulkan", "cooking", "Rust", "Technology",
+    "Graphics", "C++", "Rust",
   ]);
 });
 
@@ -83,7 +81,7 @@ test("Creator details use YouTube names, descriptions and tags exclusively", () 
   assert.deepEqual(creatorDetails(metadata), {
     name: "Example channel",
     description: "Channel text",
-    topics: ["Systems programming"],
+    topics: ["Systems"],
   });
   assert.deepEqual(creatorDetails({name: "Example channel", tags: []}).topics, []);
   assert.equal(creatorDetails(null), null);
@@ -124,7 +122,7 @@ test("Creator refresh reads channel metadata and recent video tags", async () =>
 
   assert.deepEqual(await fetchCreator("example", "test-key", request), {
     name: "Example channel",
-    tags: ["Embedded Systems", "C", "electronics"],
+    tags: ["Embedded", "C"],
     description: "Channel description",
   });
   assert.deepEqual(requests, ["/youtube/v3/channels", "/youtube/v3/playlistItems", "/youtube/v3/videos"]);

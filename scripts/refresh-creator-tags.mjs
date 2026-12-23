@@ -1,7 +1,7 @@
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {creatorHandle} from '../www/scripts/creators.js';
+import {creatorHandle, selectWikiTopics} from '../www/scripts/creators.js';
 
 const API_BASE = 'https://www.googleapis.com/youtube/v3/';
 const MAX_UPLOADS = 12;
@@ -28,15 +28,7 @@ export function selectTags(channel, videos) {
   const videoTags = videos.flatMap((video) => video.snippet?.tags || []);
   const categories = (channel.topicDetails?.topicCategories || []).map((url) =>
     decodeURIComponent(url.split('/').at(-1)).replaceAll('_', ' '));
-  const tags = new Map();
-  for (const tag of [...keywords, ...videoTags, ...categories]) {
-    const value = tag.trim();
-    const key = value.toLowerCase();
-    if (value && !tags.has(key)) {
-      tags.set(key, value);
-    }
-  }
-  return [...tags.values()];
+  return selectWikiTopics([...keywords, ...videoTags, ...categories]);
 }
 
 async function youtubeRequest(resource, parameters, apiKey, request) {

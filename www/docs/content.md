@@ -26,7 +26,9 @@ The [creator directory](../../docs/recommended-creators.md) contains a list of Y
 - <https://www.youtube.com/@example>
 ```
 
-The deployment workflow retrieves channel names, descriptions, keywords, tags from recent uploads, and YouTube topic categories. The website shows a description preview of up to two lines with a Learn more control for the original text. Each creator card shows up to five wiki-related tags, and the tag filter includes all wiki-related tags. Text search includes all retrieved tags.
+The deployment workflow retrieves channel names, descriptions, keywords, tags from recent uploads, and YouTube topic categories. The approved topics and their recognized aliases are defined in [creators.js](../scripts/creators.js). Only exact matches to these topics or aliases are retained, and equivalent tags share one topic label.
+
+The website shows a description preview of up to two lines with a Learn more control for the original text. Each creator card shows up to five matched topics, and the tag filter includes all matched topics. Text search includes the creator's name, description, and matched topics.
 
 See the [deployment guide](deployment.md) for configuring automatic updates.
 
