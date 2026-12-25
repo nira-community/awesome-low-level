@@ -1,7 +1,11 @@
 ## Why We Made This ?
 
-We created this megathread to help complete beginners take their first step into low-level programming. It can be confusing to get started because you don't know what to learn, where to begin, or which topics matter. Most online advice assumes you already know a lot. So, we created a clear path for you to follow one step at a time.
+When we first got into low level programming as self learners, we had a hard time finding resources to learn from. Back then we used to search on YouTube, read random Reddit posts and go through some docs recommended by people online.
 
-We spent a lot of time reviewing resources and only kept the ones we think are worth your time. The people who created this guide are passionate about low-level programming and want more people to get into it. Whether you're new to the subject or just stuck on what to learn next, we hope this gives you a solid foundation and a better idea of where to go from here.
+There are some good megathreads and forums that cover these resources, but most of the ones we came across were either outdated or covered only a few areas of low level programming. Finding resources for other topics meant searching all over the internet again.
+
+We also see people on the internet asking things like "Is it worth learning C in 2026?", "How do I make my own OS?" or "I want to learn embedded, where do I start?". So we thought why not collect all these resources in a wiki and give some guidelines on what to learn and where to start.
+
+A good amount of our time went into checking which resources are still worth following before adding them here. We just like low level programming and want more people to get into it. It's already pretty difficult to learn on your own, so hopefully this wiki helps :)
 
 ---
