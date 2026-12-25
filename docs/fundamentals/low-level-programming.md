@@ -1,5 +1,6 @@
-# What is low-level programming?
+## What is Low-Level Programming ?
 
+<<<<<<< HEAD
 Okay, so what exactly is low-level programming? Programming is programming, but what does "low level" mean here? To understand that, first let's see how a program is built and run.
 
 ## How does a program run?
@@ -7,19 +8,19 @@ Okay, so what exactly is low-level programming? Programming is programming, but 
 Imagine you're creating your first Pac-Man game in Unity and have written C# scripts to move Pac-Man around. You click the play button, and the game runs. This is what you see, but what happens behind the scenes? Unity first compiles your C# scripts into something called intermediate language (IL). If you're using Mono, the IL is compiled into machine code at runtime. If you're using IL2CPP, the IL is first converted into C++ and then compiled into machine code. Unity itself is mostly written in C++.
 
 Let's say this is the C# script we wrote for Pac-Man's movement.
+=======
+<p align="center">
+  <img width="4139" alt="Untitled-2026-08-25-2028" src="https://github.com/user-attachments/assets/8c9d045b-edb1-46d5-91dd-558e0dd53737" />
+</p>
 
-```csharp
-using UnityEngine;
+The diagram shows the layers between the programmer and the hardware. At the bottom is the hardware itself, the physical circuits that execute instructions. Above that is [machine code](https://en.wikipedia.org/wiki/Machine_code), the binary encoding of the instructions defined by the CPU's instruction set architecture (ISA). Then comes assembly, a readable text form of those same instructions. Above that are the programming languages, which [compilers](https://en.wikipedia.org/wiki/Compiler) or [interpreters](https://en.wikipedia.org/wiki/Interpreter_(computing)) eventually translate down into machine code. The higher you go, the more hardware detail gets hidden behind abstractions. This makes programming easier but also takes away some of your control over what's happening underneath.
+>>>>>>> parent of da280ea (handwritten explanation)
 
-public class Pacman : MonoBehaviour
-{
-    void Update()
-    {
-        transform.Translate(Vector3.right * 5f * Time.deltaTime);
-    }
-}
-```
+[Low-level programming](https://en.wikipedia.org/wiki/Low-level_programming_language) means working closer to the machine and understanding what happens across these layers. Rather than relying heavily on abstractions, you deal more directly with [memory](https://en.wikipedia.org/wiki/Computer_memory), the [CPU](https://en.wikipedia.org/wiki/Central_processing_unit), and other hardware resources.
 
+People say it's "close to the hardware" for a reason. Assembly and C are classic examples. Modern languages like C++, Rust, Zig, and Odin are also widely used for low-level and systems work. Each has its own trade-offs between control, safety, and abstraction.
+
+<<<<<<< HEAD
 Here is what's happening in this script:
 
 - `Update()` is called by Unity every frame.
@@ -361,23 +362,32 @@ Low-level programming is essentially programming closer to the hardware with few
 Let's take the same addition function and see how it looks at different levels of abstraction.
 
 **Python:**
+=======
+> If you're new to programming, don't worry about understanding every line of code in the examples below. For now, notice that the two programs do the same thing and give you different amounts of control. You'll revisit these ideas after learning the basics.
+
+To understand what "close to the hardware" means, compare two ways of adding up numbers. In a [high-level language](https://en.wikipedia.org/wiki/High-level_programming_language), you write one line, and the language decides everything else:
+>>>>>>> parent of da280ea (handwritten explanation)
 
 ```python
-def add(a, b):
-    return a + b
+total = sum(numbers)
 ```
 
+<<<<<<< HEAD
 We don't need to explicitly specify the types of `a` and `b`. Python handles things like determining the types of the objects and performing the appropriate addition operation at runtime.
 
 **C:**
+=======
+In C, you decide where the data is stored and how it's processed. You can predict almost exactly what the CPU will do:
+>>>>>>> parent of da280ea (handwritten explanation)
 
 ```c
-int add(int a, int b)
-{
-    return a + b;
+int total = 0;
+for (size_t i = 0; i < count; i++) {
+    total += numbers[i];   // one memory read + one add per element
 }
 ```
 
+<<<<<<< HEAD
 Here we explicitly specify that both arguments and the return value are integers. The compiler can generate machine instructions for integer addition.
 
 We still don't need to specify which CPU registers should be used or which machine instructions should be generated.
@@ -431,5 +441,10 @@ For these examples, we can roughly represent their levels of abstraction like th
 This isn't a strict ranking or a compilation pipeline. Python doesn't necessarily get translated into C#, and C# doesn't necessarily get translated into C. It's just a rough representation of how much of the underlying machine is exposed to the programmer.
 
 Additionally, "high-level" and "low-level" aren't fixed categories. For example, C is considered a low-level language compared to Python, but it's a high-level language compared to assembly. It depends on what we're comparing it to.
+=======
+Neither is "better", they just give you different amounts of control. Low-level programming is about being able to work with that control when you need it.
+
+> Low-level programming is important in areas like performance, efficiency, and controlling hardware. Examples include operating systems, embedded systems, firmware, device drivers, compilers, game engines, graphics, networking, audio, and other software that requires a lot of control over memory, hardware, and how the system functions.
+>>>>>>> parent of da280ea (handwritten explanation)
 
 ---
