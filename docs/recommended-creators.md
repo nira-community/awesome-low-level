@@ -37,3 +37,4 @@ Explore creators who share videos, projects, and explanations related to low-lev
 - <https://youtube.com/@tokyospliff>
 - <https://www.youtube.com/@TravisVroman/>
 - <https://www.youtube.com/@Tsoding>
+- <https://www.youtube.com/@Computerphile>
