@@ -1,4 +1,4 @@
-## What is Low-Level Programming ?
+## What Is Low-Level Programming?
 
 <p align="center">
   <img width="4139" alt="Untitled-2026-08-25-2028" src="https://github.com/user-attachments/assets/8c9d045b-edb1-46d5-91dd-558e0dd53737" />
@@ -23,7 +23,8 @@ In C, you have more control over where the data lives and how you process it:
 ```c
 int total = 0;
 for (size_t i = 0; i < count; i++) {
-    total += numbers[i];   // one memory read + one add per element
+    total += numbers[i];
+}
 ```
 
 Both approaches have their place. Low-level programming gives you more control when you need it.

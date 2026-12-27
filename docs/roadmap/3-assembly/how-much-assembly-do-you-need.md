@@ -1,4 +1,4 @@
-### How Much Assembly Do You Need ?
+### How Much Assembly Do You Need?
 
 **Not as much as you might think**. In practice, you'll read assembly far more often than you write it. You only need to look at a few lines, understand what they do, and look up any unfamiliar instruction in the manual. Nobody remembers every instruction, and professionals keep the reference open too.
 

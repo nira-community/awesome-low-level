@@ -1,4 +1,4 @@
-### Why We Stop at Embedded
+#### Why We Stop at Embedded
 
 You can take almost any kind of software down to a low level: games, databases, cryptography routines, video codecs, even web servers. This wiki focuses on the overlap with systems programming, so that's usually what we mean when we say "low-level" here.
 

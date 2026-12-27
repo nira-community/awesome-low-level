@@ -1,4 +1,4 @@
-## How to Learn ?
+## How to Learn
 
 Learning to program can be tough. Sometimes a bug takes hours to figure out, or a concept just doesn't click. That's a normal part of learning.
 

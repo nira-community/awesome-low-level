@@ -1,4 +1,4 @@
-## Why We Made This ?
+## Why We Made This
 
 When we first got into low level programming as self learners, we had a hard time finding resources to learn from. Back then we used to search on YouTube, read random Reddit posts and go through some docs recommended by people online.
 

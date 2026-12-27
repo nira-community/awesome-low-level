@@ -5,6 +5,28 @@ const CHEVRON =
   '<path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" ' +
   'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+// The wiki's public URL hashes originally came from the README labels.
+// Keep those hashes when an existing page gets a clearer display title.
+const ORIGINAL_LABELS = new Map([
+  ["docs/about.md", "Why We Made This ?"],
+  ["docs/getting-started/README.md", "How to Refer ?"],
+  ["docs/fundamentals/low-level-programming.md", "What is Low-Level Programming ?"],
+  ["docs/learning/README.md", "How to Learn ?"],
+  ["docs/roadmap/before-you-start.md", "Let's Gooo !"],
+  ["docs/roadmap/3-assembly/how-much-assembly-do-you-need.md", "How Much Assembly Do You Need ?"],
+  ["docs/fundamentals/c/README.md", "Why Learning C is Important ?"],
+  ["docs/fundamentals/c/expectations.md", "What Does C Expect From You ?"],
+  ["docs/roadmap/7-modern-languages/README.md", "7. Learn Modern Low-Level Languages (Optional)"],
+  ["docs/roadmap/7-modern-languages/procedural-languages/README.md", "Procedural Languages"],
+  ["docs/roadmap/7-modern-languages/non-procedural-languages/README.md", "Non-Procedural Languages"],
+  ["docs/roadmap/8-specializations/README.md", "8. Pick a Specialized Field"],
+  ["docs/roadmap/8-specializations/which-field-to-pick/README.md", "Which Field to Pick ?"],
+]);
+
+export function routeIdFor(path, label, seen) {
+  return slugify(ORIGINAL_LABELS.get(path) ?? label, seen);
+}
+
 // Strips "1." numbering and trailing ?! from heading text.
 function cleanText(text) {
   return text
@@ -22,7 +44,7 @@ export function buildTocItems(list, parent = null, seen = new Set()) {
       continue;
     }
     const item = {
-      id: slugify(link.textContent, seen),
+      id: routeIdFor(path, link.textContent, seen),
       path,
       text: cleanText(link.textContent),
       children: [],

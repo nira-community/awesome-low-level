@@ -1,4 +1,4 @@
-## Why Learning C is Important ?
+### Why Learn C?
 
 If you're interested in low-level programming, [C](https://en.wikipedia.org/wiki/C_(programming_language)) is a great place to start. It's over 50 years old and still one of the most important and widely used languages in the world.
 

@@ -36,7 +36,7 @@ Add a Markdown file beneath the root `docs/` directory, give it a heading, and l
   - [1. Basic Electronics](docs/roadmap/1-basic-electronics.md)
 ```
 
-When moving files, update all cross-references. Keep the table of contents label unchanged to preserve its URL hash.
+When moving files, update all cross-references. When renaming a table of contents label, preserve the page's existing URL hash in `ORIGINAL_LABELS` in `scripts/toc.js`.
 
 ### Recommended creators
 
@@ -56,7 +56,7 @@ node scripts/refresh-creator-tags.mjs
 
 ## Deployment and API limits
 
-The GitHub Actions [workflow](../.github/workflows/deploy.yml) runs on website-related pushes to `main`, weekly, or manually from the Actions tab. It copies the learning content and media into `www/guide/`, generates metadata in `www/data/`, versions metadata assets and publishes `www/` to GitHub Pages. Generated data is not committed to Git.
+The GitHub Actions [workflow](../.github/workflows/deploy.yml) runs on website-related pushes to `main`, weekly, or manually from the Actions tab. It copies the learning content into `www/guide/`, generates metadata in `www/data/`, versions metadata assets and publishes `www/` to GitHub Pages. Generated data is not committed to Git.
 
 Enable the [YouTube Data API](https://developers.google.com/youtube/data/getting-started) and store a restricted API key in the repository's Actions secrets as `YOUTUBE_API_KEY`. The key is never sent to browsers.
 
@@ -66,4 +66,4 @@ Enable the [YouTube Data API](https://developers.google.com/youtube/data/getting
 
 ## Check changes
 
-Run `node --test tests/*.test.mjs` from the repository root for the metadata regression tests. Open the local site and check the home page, affected sections, navigation, creator search and filters, and narrow-screen layout when relevant. If metadata is missing after deployment, check the Actions log and the requests for `data/creator-tags.json`, `data/guide-history.json` and `guide/README.md` in the browser network panel.
+Run `node --test tests/*.test.mjs` from the repository root for metadata, wiki navigation, and internal-link regression tests. Open the local site and check the home page, affected sections, navigation, creator search and filters, and narrow-screen layout when relevant. If metadata is missing after deployment, check the Actions log and the requests for `data/creator-tags.json`, `data/guide-history.json` and `guide/README.md` in the browser network panel.

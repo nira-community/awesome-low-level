@@ -1,4 +1,4 @@
-### What Does C Expect From You ?
+### What Does C Expect From You?
 
 C gives you direct control over memory, so small mistakes can cause serious bugs. Common ones include [invalid memory access](https://en.wikipedia.org/wiki/Segmentation_fault), [buffer overflows](https://en.wikipedia.org/wiki/Buffer_overflow), [memory leaks](https://en.wikipedia.org/wiki/Memory_leak), [undefined behavior](https://en.wikipedia.org/wiki/Undefined_behavior), and [pointer-related bugs](https://en.wikipedia.org/wiki/Stale_pointer_bug).
 

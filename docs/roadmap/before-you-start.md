@@ -1,11 +1,7 @@
-## Let's Gooo !
+## Before You Start
 
-We're not going to build an operating system on day one. We'll start with a little electronics, cover computer fundamentals, take a first look at assembly, and work our way up to C.
+Each stage has an explanation and recommended resources. Start with one resource that suits you, then consult the others when you need a different explanation or want to go deeper. The lists aren't homework assignments.
 
-Take your time with the roadmap. Low-level programming is a broad field, and it's normal for some topics to take longer than others. Focus on understanding the fundamentals instead of rushing through them.
-
-Each section of the roadmap starts with a short explanation, followed by a list of recommended resources. The list is mostly in order of priority, so you should start with the first resource and work down the list when you want another explanation or a deeper look. Some sections put a book before the official website, while others start with the official documentation. Just follow the order that the roadmap gives.
-
-> One of the most useful skills a programmer can have is finding and understanding information on their own. Tutorials are great, but they shouldn't be your only way of learning. Get comfortable with reading documentation, researching topics, trying things in code, and figuring stuff out yourself. This will help you long after you finish this roadmap.
+Try things in code, keep notes, and get comfortable looking up unfamiliar concepts in documentation. See [How to Learn](../learning/README.md) for more advice on studying through projects.
 
 ---

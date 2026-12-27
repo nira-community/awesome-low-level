@@ -1,4 +1,4 @@
-## C vs C++ in Low-Level Programming
+### C vs C++ in Low-Level Programming
 
 Stroustrup explains that modern C and modern C++ are better seen as [sibling languages](https://www.stroustrup.com/siblings_short.pdf#:~:text=C%2B%2B%20is%20a%20descendant%20of%20K%26R%20C.,%2B%20%2B%209%208%20C%208%209) than as one being the newer version of the other. They share a common ancestor in [K&R C](https://en.wikipedia.org/wiki/The_C_Programming_Language), but they've grown in different directions since. C++ never simply adopted modern C versions like C99 or C11, which is why the two can behave quite differently even when the code looks almost identical. A classic example is `int *p = malloc(n);`, which is perfectly fine in C but an error in C++. `void *` doesn't convert to other pointer types implicitly, and you need an [explicit cast](https://en.wikipedia.org/wiki/Type_conversion):
 

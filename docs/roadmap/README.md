@@ -4,8 +4,15 @@
   <img width="300" alt="Roadmap" src="https://github.com/user-attachments/assets/b5e0a77e-4e63-4986-87d5-94a3068a0009" />
 </p>
 
-To understand how computers work, start with the first two stages. The assembly section will give you a quick overview of machine instructions and registers. You can start writing C once you understand the main ideas, even if you can't write assembly yet.
+The core roadmap covers the shared foundations of low-level programming. If you've already studied a topic, use its page as a reference rather than starting over.
 
-In the [C section](4-c-programming.md), first learn the language basics, then practice building and debugging a small program. As you go, read the pages about common mistakes and safety habits in C. Use the compiler's assembly output to see how what you learned connects to the hardware.
+1. [Basic Electronics](1-basic-electronics.md): learn how digital circuits represent and process bits.
+2. [Computer Fundamentals](2-computer-fundamentals.md): understand data representation, CPU instructions, and memory.
+3. [Assembly](3-assembly/README.md): learn to read simple machine instructions for one architecture.
+4. [C Programming](4-c-programming.md): write, build, and debug programs; learn about memory and common mistakes.
+5. [Data Structures & Algorithms](5-learn-data-structures-algorithms.md): organize data and reason about performance.
+6. [Build Small Projects](6-build-small-projects.md): put the concepts into practice.
 
-Build small projects as you go. The data structures and project sections help you put everything together, but you can start practicing well before you get there. Learning additional languages is optional. If you already know which field interests you, go straight to [picking a specialized field](8-specializations/README.md) after completing the shared foundations.
+Start writing code as soon as you can. You don't need to master assembly before learning C, or finish every data structures topic before trying a project.
+
+After the core roadmap, you can [choose a specialization](8-specializations/README.md) or explore [other languages](7-modern-languages/README.md) if you have a reason to use them.

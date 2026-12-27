@@ -1,3 +1,15 @@
 ### Low-Level Programming Fields
 
-Here's more information about each field.
+Browse the fields by the kind of software you're interested in building. Many of these areas overlap.
+
+| Field | Main focus |
+| --- | --- |
+| [Embedded Systems](1-embedded-systems.md) | Software that runs on dedicated devices |
+| [Operating Systems Development](2-operating-systems-development.md) | Kernels, system resources, and devices |
+| [Compilers & Interpreters](3-compilers-interpreters.md) | Translating and running programming languages |
+| [Network Systems Programming](4-network-systems-programming.md) | Communication between computers |
+| [Cybersecurity](5-cybersecurity.md) | Understanding and protecting computer systems |
+| [GPGPU & Parallel Computing](6-gpgpu-parallel-computing.md) | Parallel computation on GPUs |
+| [Graphics Programming](7-graphics-programming.md) | Rendering images and scenes |
+| [Game Engine Development](8-game-engine-development.md) | The software and tools that games run on |
+| [Audio Systems Programming](9-audio-systems-programming.md) | Real-time sound processing and playback |
