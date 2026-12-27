@@ -8,4 +8,6 @@ Low-level programming and systems programming often come up in the same conversa
 
 > Here's a simple way to remember it: low-level describes **how close** your code is to the hardware, and systems programming describes **what** you're building.
 
-- **[What is Systems Programming, Really ?](https://willcrichton.net/notes/systems-programming/):** A beginner-friendly article on what systems programming actually means and how it differs from low-level programming.
+**Resources**
+
+- **[What Is Systems Programming, Really?](https://willcrichton.net/notes/systems-programming/)**

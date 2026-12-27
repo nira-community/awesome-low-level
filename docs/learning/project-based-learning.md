@@ -10,9 +10,9 @@ It's tempting to put off writing a project until you've found the right course o
 
 Keep the scope small enough that you can get something working and change it as you learn. An imperfect program that you understand and can improve is a much better learning exercise than a large program whose implementation you don't understand.
 
-Once you've finished the first version, try using it in circumstances you didn't consider when you wrote it. A dynamic array might behave correctly with a few elements, but what about an empty array or one that needs to grow several times? Make a habit of testing those cases and revisiting your implementation. Smaller exercises are also useful when you want to practise a particular concept without the overhead of an entire project.
+Once you've finished the first version, try using it in circumstances you didn't consider when you wrote it. A dynamic array might behave correctly with a few elements, but what about an empty array or one that needs to grow several times? Make a habit of testing those cases and revisiting your implementation. Smaller exercises are also useful when you want to practice a particular concept without the overhead of an entire project.
 
 **Resources**
 
-- **[Exercism C Track](https://exercism.org/tracks/c/)**: short programming exercises with tests that let you practise individual concepts.
-- **[Build Small Projects](../roadmap/6-build-small-projects.md)**: project ideas and further resources for putting the roadmap into practice.
+- **[Exercism C Track](https://exercism.org/tracks/c/)**
+- **[Build Small Projects](../roadmap/6-build-small-projects.md)**

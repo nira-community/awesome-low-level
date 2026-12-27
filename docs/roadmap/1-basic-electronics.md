@@ -23,9 +23,9 @@ Before moving on, get comfortable with:
 - How gates form adders and other combinational circuits
 - The difference between combinational and sequential circuits, registers, and clocks
 
-These concepts will come up again in [computer fundamentals](2-computer-fundamentals.md), assembly, and C. You can study transistor-level circuit design in more depth later if it interests you.
+These concepts will come up again in [computer fundamentals](2-computer-fundamentals.md), assembly, and C. The early projects in Nand2Tetris cover logic gates, arithmetic, and memory, so they're a good place to start. You can study electrical circuits and transistor-level circuit design in more depth later if they interest you.
 
 **Resources**
 
-- **[Nand2Tetris](https://www.nand2tetris.org/):** start with the early projects on logic gates, arithmetic, and memory.
-- **[MIT OpenCourseWare: Circuits & Electronics](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/):** optional background for studying electrical circuits in more depth.
+- **[Nand2Tetris](https://www.nand2tetris.org/)**
+- **[MIT OpenCourseWare: Circuits & Electronics](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/)**

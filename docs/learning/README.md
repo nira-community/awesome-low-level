@@ -8,5 +8,5 @@ It also helps to return to a subject after some time has passed. You don't have 
 
 **Resources**
 
-- **[Teach Yourself Programming in Ten Years](https://www.norvig.com/21-days.html)**: Peter Norvig's article about why learning to program takes time and practice.
-- **[The Learning Scientists](https://www.learningscientists.org/downloadable-materials)**: introduces learning strategies such as spaced practice and recalling material from memory.
+- **[Teach Yourself Programming in Ten Years](https://www.norvig.com/21-days.html)**
+- **[The Learning Scientists](https://www.learningscientists.org/downloadable-materials)**

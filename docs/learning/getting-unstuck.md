@@ -8,6 +8,6 @@ There will also be times when it makes sense to ask someone else for help. When 
 
 **Resources**
 
-- **[A Debugging Manifesto](https://jvns.ca/blog/2022/12/08/a-debugging-manifesto/)**: Julia Evans's advice on approaching bugs and understanding their causes.
-- **[Debugging and Profiling](https://missing.csail.mit.edu/2026/debugging-profiling/)**: a lecture from MIT's Missing Semester covering practical debugging and performance tools.
-- **[How to Create a Minimal, Reproducible Example](https://stackoverflow.com/help/minimal-reproducible-example)**: useful advice for isolating a problem before asking for help.
+- **[A Debugging Manifesto](https://jvns.ca/blog/2022/12/08/a-debugging-manifesto/)**
+- **[Debugging and Profiling](https://missing.csail.mit.edu/2026/debugging-profiling/)**
+- **[How to Create a Minimal, Reproducible Example](https://stackoverflow.com/help/minimal-reproducible-example)**
