@@ -5,9 +5,8 @@
 }
 
 .hljs-comment,
-.hljs-quote,
-.hljs-tag {
-    color: var(--muted);
+.hljs-quote {
+    color: var(--hl-comment);
 }
 
 .hljs-comment,
@@ -18,9 +17,9 @@
 
 .hljs-keyword,
 .hljs-selector-tag,
-.hljs-literal,
 .hljs-type,
 .hljs-doctag,
+.hljs-meta,
 .hljs-tag .hljs-name {
     color: var(--hl-keyword);
 }
@@ -33,7 +32,8 @@
     color: var(--hl-string);
 }
 
-.hljs-number {
+.hljs-number,
+.hljs-literal {
     color: var(--hl-number);
 }
 
@@ -44,11 +44,14 @@
 }
 
 .hljs-attr,
-.hljs-attribute,
+.hljs-attribute {
+    color: var(--hl-attr);
+}
+
 .hljs-variable,
 .hljs-params,
 .hljs-template-variable {
-    color: var(--hl-attr);
+    color: var(--ink-soft);
 }
 
 .hljs-keyword,
@@ -62,7 +65,7 @@
 }
 
 .hljs-deletion {
-    color: #e08a8a;
+    color: var(--hl-deletion);
 }
 
 .hljs-link {

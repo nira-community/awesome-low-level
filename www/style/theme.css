@@ -11,7 +11,7 @@
     --accent: #4a9eff;
     --accent-visited: #a58bff;
     --accent-soft: #12233a;
-    --code-bg: #1f2431;
+    --code-bg: var(--bg-panel);
     --shadow: rgba(0, 0, 0, 0.6);
     --white: #ffffff;
 
@@ -31,9 +31,11 @@
     --gutter: 56px;
     --radius: 2px;
 
-    --hl-keyword: #ff5fa2;
-    --hl-string: #4dff9e;
-    --hl-number: #ffb84d;
-    --hl-func: #b98bff;
-    --hl-attr: #4dd8ff;
+    --hl-keyword: #82aaff;
+    --hl-string: #98c379;
+    --hl-number: #e5c07b;
+    --hl-func: #c5a3e8;
+    --hl-attr: #82aaff;
+    --hl-comment: #84909a;
+    --hl-deletion: #e08a8a;
 }
