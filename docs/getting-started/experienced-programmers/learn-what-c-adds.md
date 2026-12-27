@@ -1,6 +1,6 @@
 #### Learn What C Adds
 
-You may already be familiar with variables, loops, functions, conditions, and basic data structures from another language, so this code should look familiar:
+You might already be familiar with variables, loops, functions, conditions, and basic data structures from another language, so this code should look familiar:
 
 ```c
 int age = 20;
@@ -14,7 +14,7 @@ for (int i = 0; i < 5; i++) {
 }
 ```
 
-There's more to C than meets the eye, especially when it comes to low-level programming. You'll need to get comfortable with [pointers](https://en.wikipedia.org/wiki/Pointer_(computer_programming)), [memory addresses](https://en.wikipedia.org/wiki/Memory_address), and [manual memory management](https://en.wikipedia.org/wiki/Manual_memory_management).
+The unfamiliar part of C will probably be [pointers](https://en.wikipedia.org/wiki/Pointer_(computer_programming)), [memory addresses](https://en.wikipedia.org/wiki/Memory_address), and [manual memory management](https://en.wikipedia.org/wiki/Manual_memory_management).
 
 ```c
 int *ages = malloc(5 * sizeof(int));

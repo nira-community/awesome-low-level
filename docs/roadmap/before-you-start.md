@@ -1,6 +1,6 @@
 ## Let's Gooo !
 
-Now that you have a basic understanding of low-level programming, it's time to start learning. We're not going to start with building an operating system on day one. We're going to start with a little electronics, then cover the computer fundamentals, take a first look at assembly, and slowly work our way up from there.
+We're not going to build an operating system on day one. We'll start with a little electronics, cover computer fundamentals, take a first look at assembly, and work our way up to C.
 
 Take your time with the roadmap. Low-level programming is a broad field, and it's normal for some topics to take longer than others. Focus on understanding the fundamentals instead of rushing through them.
 

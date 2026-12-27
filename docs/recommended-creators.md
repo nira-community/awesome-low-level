@@ -1,6 +1,6 @@
 # Recommended Creators
 
-Explore creators who share videos, projects, and explanations related to low-level programming. Find people whose work matches what you're interested in learning.
+These creators share videos, projects, and explanations about low-level programming. Pick a few whose work interests you.
 
 - <https://youtube.com/@3blue1brown>
 - <https://www.youtube.com/@Acerola_t>

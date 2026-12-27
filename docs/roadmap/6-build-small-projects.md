@@ -1,6 +1,6 @@
 ## 6. Build Small Projects
 
-Once you feel confident about C and have some experience with data structures and algorithms, start building small projects of your own. This is where you will finally apply everything you've learned.
+Once you're comfortable with C and have tried a few data structures and algorithms, put them to work by building small projects.
 
 It's important to read about concepts, but you only really understand them when you use them. Writing your own programs forces you to make decisions, fix errors, and think about memory, data structures, design, and how your code behaves. Don't be afraid to experiment. Try different approaches, break things, fix them, and learn from it, because that's how most programmers get better.
 

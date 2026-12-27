@@ -33,7 +33,7 @@ Add a short description only when needed.
 
 ### Adding a Recommended Creator
 
-Add the YouTube channel's handle link to the [creator directory](docs/recommended-creators.md). The website retrieves the channel's information automatically and matches its tags to the wiki's topics. See [Adding content](www/docs/content.md) for the link format.
+Add the YouTube channel's handle link to the [creator directory](docs/recommended-creators.md). The website retrieves the channel's information automatically and matches its tags to the wiki's topics. See [Recommended creators](www/README.md#recommended-creators) for the link format.
 
 ### Writing a Section
 
@@ -58,9 +58,9 @@ The website builds its navigation from the root `README.md`. Update the table of
 The website's source files and developer documentation are in `www/`.
 
 1. Read the [website documentation](www/README.md) to understand the project structure.
-2. Follow the [local development guide](www/docs/local-development.md) to run the website.
+2. Follow the [website documentation](www/README.md#run-locally) to run the website.
 3. Make your changes in the relevant HTML, CSS, or JavaScript files.
-4. Test the affected feature in the browser and update the corresponding documentation in `www/docs/` when its behavior changes.
+4. Test the affected feature in the browser and update [the website documentation](www/README.md) when its behavior changes.
 
 ## Using AI
 
@@ -68,11 +68,11 @@ Write explanations yourself. You may use AI to improve grammar and clarity. Avoi
 
 ## Previewing Changes
 
-Run `python -m http.server 8000` from the repository root and open [the local website](http://localhost:8000/www/). See the [local development guide](www/docs/local-development.md) for more details.
+Run `python -m http.server 8000` from the repository root and open [the local website](http://localhost:8000/www/). See the [website documentation](www/README.md#run-locally) for more details.
 
 ## Before Opening a Pull Request
 
 - Check your links, spelling, and Markdown formatting.
-- Run the automated checks in the [local development guide](www/docs/local-development.md) when changing the website or its refresh script.
+- Run the automated checks in the [website documentation](www/README.md#check-changes) when changing the website or its refresh script.
 - Keep your changes focused.
 - Briefly explain what you changed and why.

@@ -165,18 +165,17 @@ export function creatorHandle(url) {
 }
 
 export function freshCreatorMetadata(snapshot, now = Date.now()) {
-  const age = now - Date.parse(snapshot?.fetchedAt);
   if (
-    !Number.isFinite(age) ||
-    age < 0 ||
-    age >= MAX_METADATA_AGE ||
-    !snapshot.creators ||
+    !snapshot?.creators ||
     typeof snapshot.creators !== 'object' ||
     Array.isArray(snapshot.creators)
   ) {
     return {};
   }
-  return snapshot.creators;
+  return Object.fromEntries(Object.entries(snapshot.creators).filter(([, creator]) => {
+    const age = now - Date.parse(creator?.fetchedAt || snapshot.fetchedAt);
+    return typeof creator?.name === 'string' && age >= 0 && age < MAX_METADATA_AGE;
+  }));
 }
 
 export async function fetchCreatorMetadata() {
@@ -363,6 +362,15 @@ export function createCreatorDirectory(root, metadata = {}) {
   if (creators.length < links.length) {
     const status = document.createElement('p');
     status.textContent = 'Some channels could not be loaded from YouTube.';
-    directory.append(status);
+    const fallback = document.createElement('ul');
+    const loaded = new Set(creators.map((creator) => creator.link));
+    for (const link of links) {
+      if (!loaded.has(link)) {
+        const item = document.createElement('li');
+        item.append(link.cloneNode(true));
+        fallback.append(item);
+      }
+    }
+    directory.append(status, fallback);
   }
 }

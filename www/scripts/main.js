@@ -260,17 +260,15 @@ function renderContributors(people) {
 }
 
 function loadGitHubInfo() {
-  for (const path of ["README.md", "docs"]) {
-    fetchLastUpdated(path)
-      .then((date) => {
-        if (date && (!state.updatedAt || date > state.updatedAt)) {
-          state.updatedAt = date;
-          state.historyPath = path;
-          placeUpdated();
-        }
-      })
-      .catch(noop);
-  }
+  fetchLastUpdated()
+    .then((latest) => {
+      if (latest) {
+        state.updatedAt = latest.date;
+        state.historyPath = latest.path;
+        placeUpdated();
+      }
+    })
+    .catch(noop);
   fetchRepoStats().then(renderStats).catch(noop);
   fetchContributors().then(renderContributors).catch(() => renderContributors([]));
 }

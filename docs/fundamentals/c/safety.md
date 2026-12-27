@@ -43,6 +43,6 @@ gcc -Wall -Wextra -g -fsanitize=address,undefined main.c -o main
 - **Signed integer overflow:** it's undefined behavior in C. Check the values before the operation, or use unsigned types when wraparound is what you want.
 - **Unbounded string copies:** prefer `snprintf()` over `strcpy()` and `strcat()`, because it limits how much data can be written to the buffer.
 
-Learning to avoid these issues forces you to think more deeply about how memory, data, and system resources are used. In many ways, the programming language C is a great teacher. It hides less from you than higher-level languages, and mistakes tend to have visible consequences. That can be annoying, but it helps you develop strong debugging skills and better habits.
+Working through these mistakes teaches you how memory, data, and other resources behave. C doesn't hide as much as higher-level languages do, so a bug often gives you a reason to open the debugger and figure out what's actually happening.
 
 ---

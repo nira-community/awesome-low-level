@@ -1,7 +1,7 @@
 ## 8. Pick a Specialized Field
 
-You should now have a solid base in electronics, computer fundamentals, assembly, C, data structures, and algorithms. You should also have some hands-on project experience. From here, you can start exploring the specific area of low-level programming that interests you most.
+After working through electronics, computer fundamentals, assembly, C, data structures, algorithms, and a few projects, you're ready to explore a specialization.
 
-There's no need to rush into specialization. Many beginners dive into advanced topics too quickly, before they've fully mastered the basics. This can lead to difficulties later on. Building a solid foundation first makes the specialized material much easier to understand.
+There's no need to rush. If the advanced material feels confusing, go back to the basics as needed.
 
-> The fields below are closely related. A game engine developer works on graphics and audio, a compiler developer works on operating systems, and a security researcher works on almost everything. Think of them as starting points, not boxes.
+> The fields below overlap. A game engine developer works on graphics and audio, a compiler developer works on operating systems, and a security researcher works on almost everything. Think of them as starting points, not boxes.

@@ -4,4 +4,4 @@
 - **Systems but not low-level:** A database server or a [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization) is systems software, but much of it can be written with plenty of abstraction and little hardware knowledge.
 - **Both:** A kernel, a driver, or the firmware running a device. It manages resources for other software *and* has to talk to the hardware directly.
 
-Also notice that "low-level" isn't an on/off switch, it's a spectrum. You can be low-level in the way you write one function inside an otherwise high-level program.
+"Low-level" is a spectrum. A single function in an otherwise high-level program can be written in a low-level style.

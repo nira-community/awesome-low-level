@@ -2,7 +2,7 @@
 
 **Not as much as you might think**. In practice, you'll read assembly far more often than you write it. You only need to look at a few lines, understand what they do, and look up any unfamiliar instruction in the manual. Nobody remembers every instruction, and professionals keep the reference open too.
 
-How much you need also depends on your field. In game engines, graphics, or network programming, you can get far by reading assembly only when you're debugging or trying to improve performance. In kernels, firmware, compilers, and security research, you'll deal with it much more often, whether that's reading compiler output, tracking down a crash, or writing small pieces by hand.
+How much you need also depends on your field. If you're into game engines, graphics, or network programming, you can get by with reading assembly only when you're debugging or trying to improve performance. But in kernels, firmware, compilers, and security research, you'll deal with it much more often. That could mean reading compiler output, tracking down a crash, or writing small pieces by hand.
 
 No matter what, learn enough to follow these:
 

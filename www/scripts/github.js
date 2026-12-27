@@ -1,14 +1,6 @@
-import { API_BASE, RAW_BASE, REPO } from "./config.js";
+import { RAW_BASE } from "./config.js";
 
 let contentBase;
-
-async function fetchJson(path) {
-  const response = await fetch(`${API_BASE}${path}`);
-  if (!response.ok) {
-    throw new Error(`GitHub API responded with ${response.status}`);
-  }
-  return response.json();
-}
 
 export async function fetchReadme() {
   const candidates = [
@@ -48,31 +40,29 @@ export function getContentBase() {
   return contentBase ?? RAW_BASE;
 }
 
-export async function fetchLastUpdated(path) {
-  const [latest] = await fetchJson(
-    `/commits?path=${encodeURIComponent(path)}&sha=${REPO.branch}&per_page=1`,
-  );
-  return latest ? new Date(latest.commit.committer.date) : null;
+async function fetchCommunityData(file) {
+  const url = new URL(`data/${file}.json`, document.baseURI);
+  url.search = new URL(import.meta.url).search;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Metadata is unavailable: ${file}`);
+  }
+  return response.json();
 }
 
-async function fetchCommunityData(file, apiPath) {
-  try {
-    const url = new URL(`data/${file}.json`, document.baseURI);
-    url.search = new URL(import.meta.url).search;
-    const response = await fetch(url, { cache: "no-cache" });
-    if (response.ok) {
-      return await response.json();
-    }
-  } catch {
-    // The local development server may not have a generated snapshot.
-  }
-  return fetchJson(apiPath);
+export async function fetchLastUpdated() {
+  const history = await fetchCommunityData("guide-history");
+  const entries = ["README.md", "docs"]
+    .map((path) => ({ path, date: new Date(history[path] || "") }))
+    .filter(({ date }) => Number.isFinite(date.getTime()))
+    .sort((a, b) => b.date - a.date);
+  return entries[0] ?? null;
 }
 
 export function fetchRepoStats() {
-  return fetchCommunityData("repository-stats", "");
+  return fetchCommunityData("repository-stats");
 }
 
 export function fetchContributors() {
-  return fetchCommunityData("contributors", "/contributors?per_page=12");
+  return fetchCommunityData("contributors");
 }

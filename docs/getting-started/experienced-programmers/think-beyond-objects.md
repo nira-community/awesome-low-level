@@ -1,8 +1,8 @@
 #### Think Beyond Objects
 
-Low-level programming asks you to think differently about how a program is structured. In particular, don't rely too much on [object-oriented thinking](https://en.wikipedia.org/wiki/Object-oriented_programming). Pay attention to how data is stored, how memory is managed, how [control flow](https://en.wikipedia.org/wiki/Control_flow) works, and how your program talks to the hardware underneath. Along the way, you'll encounter styles that are more [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [function-based](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) than what you're used to.
+Low-level programming often requires a different way of structuring programs. Don't rely solely on [object-oriented thinking](https://en.wikipedia.org/wiki/Object-oriented_programming). Pay attention to how data is stored, how memory is managed, how [control flow](https://en.wikipedia.org/wiki/Control_flow) works, and how your program talks to the hardware underneath. Along the way, you'll encounter styles that are more [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [function-based](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) than what you're used to.
 
-Here is the same task written in an object-oriented style in Java and a procedural style in C.
+Here's the same task written in an object-oriented style in Java and a procedural style in C.
 
 **Java:**
 ```java
@@ -43,6 +43,6 @@ int main(void) {
 
 This gives you more control over how data is stored, accessed, and changed. Instead of having many layers of abstraction, you can see exactly what gets passed around, where it lives in memory, and how the different parts of your program interact with it.
 
-> OOP is not necessarily bad or something to avoid. It's used a lot in C++, especially in game development, graphics, simulations, and large software projects. Just don't think it's the answer to every problem.
+> OOP isn't necessarily bad or something to avoid. It's used a lot in C++, especially in game development, graphics, simulations, and large software projects. Just don't think it's the answer to every problem.
 
-You don't have to start from the beginning. Focus on the computer concepts and computer fundamentals you haven't seen yet. Once you're comfortable with memory, data representation, and program flow, you can look into other programming styles and see where each one makes sense.
+You don't have to start from scratch. Just focus on the computer concepts and fundamentals you haven't seen yet. Once you're comfortable with memory, data representation, and program flow, you can check out other programming styles and see where each one makes sense.

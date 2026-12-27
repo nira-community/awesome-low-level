@@ -4,7 +4,7 @@ When you start writing C programs, get used to using a compiler and a debugger f
 
 #### From Source Code to a Program
 
-A C program goes through several stages before you can run it. The [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) handles directives such as `#include`. The compiler turns the processed source into assembly. The assembler turns assembly into an object file, and the [linker](https://en.wikipedia.org/wiki/Linker_(computing)) combines object files and any needed libraries into an executable.
+A C program goes through a few stages before you can run it. The [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) handles directives like `#include`. The compiler turns the processed source into assembly. The assembler turns assembly into an object file, and the [linker](https://en.wikipedia.org/wiki/Linker_(computing)) combines object files and any needed libraries into an executable.
 
 These commands use GCC in a Unix-like terminal. On Windows, you can follow along using WSL or a suitable GCC toolchain. Start with a small C program saved as `main.c`:
 
@@ -26,9 +26,9 @@ gcc main.o -o main       # link the executable
 ./main
 ```
 
-You can normally build the same program with `gcc main.c -o main`. Try looking at the intermediate files to see what each stage produces, especially the assembly from [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md).
+You can usually build the same program with `gcc main.c -o main`. Try checking out the intermediate files to see what each stage produces, especially the assembly from [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md).
 
-The compiler can report a problem in the source code. The linker can report a missing function definition, even if the source compiles correctly. A program can also build successfully and still have a bug when you run it. Understanding which stage failed helps you look in the right place.
+A compiler error points to a problem in the source. A linker error might mean a function definition is missing even though the source compiled. Your program might also build successfully but fail when you run it. Knowing which stage failed tells you where to look.
 
 #### Debugging Your Code
 
@@ -53,7 +53,7 @@ quit
 
 The breakpoint pauses the program at `main`. Use `next` to step through the code until `total` has been assigned, then use `print` to inspect its value. Try changing the program, rebuilding it, and checking what happens.
 
-> After fixing a bug, try the same input again. Then try a few other cases, such as empty input, one element, or the largest value your program is meant to handle. Keeping those cases as tests helps you catch the same problem if it comes back. See [How to Stay Safe in C](../fundamentals/c/safety.md) for warnings and sanitizers.
+> After you fix a bug, try the same input again. Then try a few other cases, like empty input, one element, or the largest value your program is meant to handle. Keeping those cases as tests helps you catch the same problem if it comes back. Check out [How to Stay Safe in C](../fundamentals/c/safety.md) for warnings and sanitizers.
 
 - **[GCC Command Options](https://gcc.gnu.org/onlinedocs/gcc/Invoking-GCC.html)**
 - **[Debugging with GDB](https://sourceware.org/gdb/current/onlinedocs/gdb.html/)**

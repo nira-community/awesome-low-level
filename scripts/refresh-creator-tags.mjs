@@ -1,11 +1,14 @@
-import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {appendFile, mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {creatorHandle, selectWikiTopics} from '../www/scripts/creators.js';
+import {creatorHandle, freshCreatorMetadata, selectWikiTopics} from '../www/scripts/creators.js';
 
 const API_BASE = 'https://www.googleapis.com/youtube/v3/';
 const MAX_UPLOADS = 12;
 const MAX_CONCURRENT_CHANNELS = 4;
+const DAY = 24 * 60 * 60 * 1000;
+const REFRESH_INTERVAL = 7 * DAY;
+const RETRY_INTERVAL = DAY;
 
 export function readCreatorHandles(markdown) {
   const handles = new Set();
@@ -43,7 +46,9 @@ async function youtubeRequest(resource, parameters, apiKey, request) {
     throw new Error('YouTube request failed.');
   }
   if (!response.ok) {
-    throw new Error(`YouTube returned HTTP ${response.status}.`);
+    const error = new Error(`YouTube returned HTTP ${response.status}.`);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }
@@ -94,47 +99,92 @@ export async function fetchCreator(handle, apiKey, request = fetch) {
   };
 }
 
-export async function refreshCreators(handles, apiKey, request = fetch) {
+export async function refreshSnapshot(handles, previous, apiKey, request = fetch, now = Date.now()) {
+  const cached = freshCreatorMetadata(previous, now);
   const creators = Object.create(null);
-  for (let i = 0; i < handles.length; i += MAX_CONCURRENT_CHANNELS) {
-    const batch = handles.slice(i, i + MAX_CONCURRENT_CHANNELS);
-    const results = await Promise.all(batch.map(async (handle) => {
+  const attempts = Object.create(null);
+  const timestamp = new Date(now).toISOString();
+  const pending = [];
+  for (const handle of handles) {
+    if (Object.hasOwn(cached, handle)) {
+      creators[handle] = {...cached[handle], fetchedAt: cached[handle].fetchedAt || previous.fetchedAt};
+    }
+    const attempt = previous?.attempts?.[handle];
+    const attemptAge = now - Date.parse(attempt);
+    if (Number.isFinite(attemptAge) && attemptAge >= 0) {
+      attempts[handle] = attempt;
+    }
+    const age = now - Date.parse(creators[handle]?.fetchedAt);
+    if (!(age >= 0 && age < REFRESH_INTERVAL) &&
+        !(attemptAge >= 0 && attemptAge < RETRY_INTERVAL)) {
+      pending.push(handle);
+    }
+  }
+  if (!apiKey) {
+    console.warn('YOUTUBE_API_KEY is missing; using available cached metadata.');
+    return {creators, attempts};
+  }
+  for (let i = 0; i < pending.length; i += MAX_CONCURRENT_CHANNELS) {
+    const batch = pending.slice(i, i + MAX_CONCURRENT_CHANNELS);
+    let limited = false;
+    await Promise.all(batch.map(async (handle) => {
+      attempts[handle] = timestamp;
       try {
         const creator = await fetchCreator(handle, apiKey, request);
         if (creator) {
-          return {[handle]: creator};
+          creators[handle] = {...creator, fetchedAt: timestamp};
+        } else {
+          console.warn(`Channel @${handle} was not found.`);
         }
-        console.warn(`Channel @${handle} was not found.`);
-      } catch {
-        console.warn(`Could not refresh @${handle}.`);
+      } catch (error) {
+        if (error.status === 403 || error.status === 429) {
+          limited = true;
+        }
+        console.warn(`Could not refresh @${handle}${error.status ? ` (HTTP ${error.status})` : ''}.`);
       }
-      return {};
     }));
-    Object.assign(creators, ...results);
+    if (limited) {
+      console.warn('YouTube access or quota limit reached; retrying no sooner than tomorrow.');
+      for (const handle of pending.slice(i + batch.length)) {
+        attempts[handle] = timestamp;
+      }
+      break;
+    }
   }
-  return creators;
+  // Keep the snapshot order stable regardless of API response order.
+  return {
+    creators: Object.fromEntries(handles.filter((handle) => Object.hasOwn(creators, handle))
+      .map((handle) => [handle, creators[handle]])),
+    attempts,
+  };
 }
 
 async function main() {
   const apiKey = process.env.YOUTUBE_API_KEY;
-  if (!apiKey) {
-    throw new Error('YOUTUBE_API_KEY is required to refresh creator metadata.');
-  }
   const output = new URL('../www/data/creator-tags.json', import.meta.url);
   const markdown = await readFile(
     new URL('../docs/recommended-creators.md', import.meta.url), 'utf8');
-  const creators = await refreshCreators(readCreatorHandles(markdown), apiKey);
-  if (!Object.keys(creators).length) {
-    throw new Error(
-      'No creator metadata could be retrieved. Check the API key and quota.');
+  const previousText = await readFile(output, 'utf8').catch(() => '');
+  let previous;
+  try {
+    previous = JSON.parse(previousText);
+  } catch {
+    previous = {};
   }
-  const fetchedAt = new Date().toISOString();
+  const snapshot = await refreshSnapshot(readCreatorHandles(markdown), previous, apiKey);
+  const {creators} = snapshot;
   await mkdir(new URL('./', output), {recursive: true});
-  const snapshot = JSON.stringify({fetchedAt, creators}, null, 2);
-  await writeFile(output, snapshot + '\n');
+  const nextText = JSON.stringify(snapshot, null, 2) + '\n';
+  const changed = nextText !== previousText;
+  if (changed) {
+    await writeFile(output, nextText);
+  }
+  if (process.env.GITHUB_OUTPUT) {
+    await appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
+  }
   console.log(`Loaded metadata for ${Object.keys(creators).length} channels.`);
   const unmatched = Object.entries(creators)
-    .filter(([, creator]) => !creator.tags.length)
+    .filter(([, creator]) => !creator.tags?.length)
     .map(([handle]) => `@${handle}`);
   if (unmatched.length) {
     console.log(`No matching wiki topics for ${unmatched.join(', ')}.`);

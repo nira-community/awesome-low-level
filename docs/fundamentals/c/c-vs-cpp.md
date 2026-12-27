@@ -12,10 +12,10 @@ int *p = malloc(10 * sizeof(int));
 int *p = static_cast<int *>(malloc(10 * sizeof(int)));
 ```
 
-Thinking of C and C++ as sibling languages can help you decide which one to learn. You'll often hear "learn C before C++," especially for low-level work, because C shows you much more of what happens under the hood.
+Thinking of C and C++ as siblings can help you choose between them. You'll often hear "learn C before C++," especially for low-level work, because C exposes more of the underlying details.
 
-- **C** doesn't have many language features that take care of things for you. Instead, it forces you to understand important concepts like memory, pointers, strings, and data representation. This makes it a great way to learn how programs really work.
-- **C++** offers more abstractions and tools, like [classes](https://en.wikipedia.org/wiki/Class_(computer_programming)), [templates](https://en.wikipedia.org/wiki/Template_(C++)), [RAII](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization), and the [standard library](https://en.wikipedia.org/wiki/Standard_library), which let you build bigger and more complex software without writing everything yourself. However, you can use all of it without fully understanding what's going on underneath. C++ isn't automatically high-level. You choose how much abstraction to use, and you can write code that's very close to C when you need direct control.
+- **C** doesn't have a lot of features that take care of things for you. Instead, it forces you to understand important concepts like memory, pointers, strings, and data representation. This makes it a great way to learn how programs really work.
+- **C++** provides tools like [classes](https://en.wikipedia.org/wiki/Class_(computer_programming)), [templates](https://en.wikipedia.org/wiki/Template_(C++)), [RAII](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization), and the [standard library](https://en.wikipedia.org/wiki/Standard_library) that make it easy to build larger programs without having to write everything yourself. But you can use all of that without understanding what happens underneath. C++ isn't automatically high-level; you decide how much abstraction you want to use, and you can write code close to C when you need to have more direct control.
 
 C and C++ are both powerful and widely used for low-level work, and neither is better in every situation. So, is it necessary to learn C before C++?
 
@@ -23,6 +23,6 @@ C and C++ are both powerful and widely used for low-level work, and neither is b
 
 If you're interested in learning more about C++, you can start there. You don't need to have a strong background in C first. Just make sure you understand the concepts of memory, pointers, data layout, and how programs interact with the system.
 
-Starting with C and moving to C++ later works too. Learning C first can make it easier to see what C++ abstractions are doing behind the scenes, but there's no rule about it, especially if C++ is what you really want to learn.
+You can start with C and move to C++ later on, and that works too. It's true that learning C first can help you understand what's going on behind the scenes with C++, but there's no hard and fast rule about it. If you're really set on learning C++, there's no need to change your plans.
 
 ---
