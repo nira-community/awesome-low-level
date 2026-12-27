@@ -1,6 +1,6 @@
 ### Building and Debugging C Programs
 
-When you start writing C programs, get used to using a compiler and a debugger from the terminal. These tools also work behind the scenes in many IDEs. Knowing how to use them makes it much easier to figure out why a program doesn't build or behaves unexpectedly.
+The first time a C program fails to build, it can be hard to tell whether the compiler is complaining about your code or whether something is wrong with the way you've built it. Even a program that builds without errors may behave quite differently from what you expected. Learning how to invoke a compiler and use a debugger from the terminal gives you a way to investigate each of these problems, even if you normally work in an IDE.
 
 #### From Source Code to a Program
 

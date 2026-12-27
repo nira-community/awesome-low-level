@@ -4,7 +4,7 @@
 
 [ARM](https://en.wikipedia.org/wiki/ARM_architecture_family) is used in phones, tablets, Apple Silicon Macs, Raspberry Pis, and most microcontrollers.
 
-It's a [RISC](https://en.wikipedia.org/wiki/Reduced_instruction_set_computer) design with a [load/store architecture](https://en.wikipedia.org/wiki/Load%E2%80%93store_architecture), which means arithmetic only uses registers. To move data between registers and memory, you use separate load and store instructions. [AArch64](https://en.wikipedia.org/wiki/AArch64) also uses fixed-width 32-bit instructions and has 31 general-purpose registers, making it regular and often easier for beginners to read than x86.
+ARM uses a [RISC](https://en.wikipedia.org/wiki/Reduced_instruction_set_computer) [load/store architecture](https://en.wikipedia.org/wiki/Load%E2%80%93store_architecture), in which arithmetic instructions operate on registers and immediate values instead of reading memory directly. Load and store instructions transfer data between registers and memory. The [AArch64](https://en.wikipedia.org/wiki/AArch64) architecture uses 32-bit fixed-width instructions and 31 general-purpose registers.
 
 ```asm
 // AArch64: add the value at memory address x0 to register w1

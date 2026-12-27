@@ -34,4 +34,4 @@ free(ages);
 
 > **How the code works:** `malloc()` requests `5 * sizeof(int)` bytes from the [heap](https://en.wikipedia.org/wiki/C_dynamic_memory_allocation) and returns a pointer to the start of that block, which `ages` stores. The allocated memory is uninitialized, so the first `for` loop fills it and the second one reads the values and checks the condition.
 >
-> Once you've finished using the allocated memory, `free(ages)` returns the block to the allocator. In a real program, you also need to check what `malloc()` returned before using it and avoid accessing `ages` after `free()`, as explained in [How to Stay Safe in C](../../fundamentals/c/safety.md).
+> `free(ages)` releases the allocated memory once it is no longer needed. As explained in [How to Stay Safe in C](../../fundamentals/c/safety.md), a real program must check whether `malloc()` succeeded before using the allocation and avoid accessing the freed memory afterward.

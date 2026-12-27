@@ -21,6 +21,7 @@ const ORIGINAL_LABELS = new Map([
   ["docs/roadmap/7-modern-languages/non-procedural-languages/README.md", "Non-Procedural Languages"],
   ["docs/roadmap/8-specializations/README.md", "8. Pick a Specialized Field"],
   ["docs/roadmap/8-specializations/which-field-to-pick/README.md", "Which Field to Pick ?"],
+  ["docs/roadmap/8-specializations/which-field-to-pick/following-how-close-you-want-to-be-to-hardware.md", "Following How Close You Want to Be to Hardware"],
 ]);
 
 export function routeIdFor(path, label, seen) {

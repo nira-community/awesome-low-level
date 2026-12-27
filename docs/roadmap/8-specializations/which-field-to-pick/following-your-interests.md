@@ -1,7 +1,7 @@
 #### Following Your Interests
 
-We think following your interests is the least stressful approach for beginners because you don't have to choose a specialization or master every concept before starting something fun. If a field interests you, start by building small projects and using unfamiliar concepts as opportunities to learn.
+You may have started reading about low-level programming with a particular project in mind. If so, there is no reason to put the idea aside until you've completed the entire roadmap. Try to identify a small part of the project that you can build with what you know. As it starts taking shape, the things you need to learn next will often become obvious.
 
-Your interests can change as you learn, and that's fine. You might discover another area you enjoy even more. You don't have to commit to one path from the start.
+Suppose that while writing a game engine you discover you quite enjoy writing the audio system, but not the graphics side of the engine. That's useful information, and you might prefer to spend more time on audio programming than on finishing the engine. Your first choice of project doesn't have to determine your specialization.
 
-Pick something that looks fun, keep building things, and let your interests guide you as you gain experience.
+A project can be worthwhile even if you eventually decide that the field isn't for you. You'll still have practiced the foundations and gained a better idea of what you'd like to try next.

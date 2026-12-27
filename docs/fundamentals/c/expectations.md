@@ -1,6 +1,6 @@
 ### What Does C Expect From You?
 
-C gives you direct control over memory, so small mistakes can cause serious bugs. Common ones include [invalid memory access](https://en.wikipedia.org/wiki/Segmentation_fault), [buffer overflows](https://en.wikipedia.org/wiki/Buffer_overflow), [memory leaks](https://en.wikipedia.org/wiki/Memory_leak), [undefined behavior](https://en.wikipedia.org/wiki/Undefined_behavior), and [pointer-related bugs](https://en.wikipedia.org/wiki/Stale_pointer_bug).
+One of the things you'll learn from C is how to be careful with the resources your program uses. C gives you direct control over memory, but that also means you're responsible for keeping track of it. A small mistake can lead to [invalid memory access](https://en.wikipedia.org/wiki/Segmentation_fault), [buffer overflows](https://en.wikipedia.org/wiki/Buffer_overflow), [memory leaks](https://en.wikipedia.org/wiki/Memory_leak), [undefined behavior](https://en.wikipedia.org/wiki/Undefined_behavior), and [pointer-related bugs](https://en.wikipedia.org/wiki/Stale_pointer_bug).
 
 An out-of-bounds array access is a simple example of how these bugs can easily arise:
 

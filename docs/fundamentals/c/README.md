@@ -6,11 +6,11 @@ Here are a few reasons why C is still important:
 
 - **C runs almost everywhere.** You'll find it in tiny [microcontrollers](https://en.wikipedia.org/wiki/Microcontroller), embedded devices, desktop apps, servers, and operating systems.
 
-- **C is efficient and lightweight.** It closely matches what the machine actually does and has a tiny runtime, with no [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)) and no hidden allocations. This makes it easy to predict roughly what code the compiler will generate and how much memory your program uses. That's exactly what you want in resource-constrained systems.
+- **C has low runtime overhead.** It doesn't require a [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)), and dynamic memory allocation is typically explicit. Since you decide when to allocate and release memory, it's easier to reason about how much memory your program needs and what work it performs. That kind of control is especially useful when resources are limited or performance matters.
 
-- **C has a simple, stable [ABI](https://en.wikipedia.org/wiki/Application_binary_interface).** An ABI (Application Binary Interface) is a set of rules for how compiled code calls other code. These rules govern how arguments are passed and where return values are sent.
+- **C has a widely supported [ABI](https://en.wikipedia.org/wiki/Application_binary_interface).** An application binary interface (ABI) specifies how compiled code interacts on a particular platform, including calling conventions, argument passing, return values, and data layout.
 
-  Because most other languages can call into C libraries, many libraries and system interfaces, including the [system calls](https://en.wikipedia.org/wiki/System_call) of most operating systems, are exposed as C APIs.
+  Many languages can call C libraries through the platform's C ABI. This is also why operating systems commonly provide C library wrappers for [system calls](https://en.wikipedia.org/wiki/System_call): software written in different languages can access system services through a familiar interface.
 
 - **C is flexible.** It doesn't enforce a particular programming style, so you can structure your code to suit the problem.
 

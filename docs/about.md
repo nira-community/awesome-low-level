@@ -6,4 +6,4 @@ We found some good megathreads and forums, but most were outdated or only covere
 
 We also see people on the internet asking things like "Is it worth learning C in 2026?", "How do I make my own OS?" or "I want to learn embedded, where do I start?". So we thought why not collect all these resources in a wiki and give some guidelines on what to learn and where to start.
 
-Before adding resources here, we spent a good amount of time checking which ones were still worth following. Learning low-level programming on your own can be difficult, so we hope this wiki makes it easier for more people to get started :)
+We spent quite a bit of time going through the resources and checking which ones were still worth following. We enjoy low-level programming and would love to see more people get into it. Learning it on your own is difficult enough already, so hopefully this wiki makes the process a little easier for you :)

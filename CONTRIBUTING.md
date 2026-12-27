@@ -37,9 +37,10 @@ Add the YouTube channel's handle link to the [creator directory](docs/recommende
 
 ### Writing a Section
 
-- Explain what the topic is, why it matters, and what people should learn.
-- Use simple English and write in your own words.
-- Keep related ideas together in short paragraphs. Start a new paragraph when the topic changes, and use a list when several concepts are easier to scan individually.
+- Write as you would explain the subject to another programmer. Start with the problem or question when it helps the reader, then explain the concept in that context.
+- Write in clear, natural English. Keep standard technical terminology and briefly explain unfamiliar concepts rather than replacing them with vague wording.
+- Give reasons for recommendations, including relevant limitations or trade-offs. Use concrete examples of how concepts are used in real programs. Keep useful technical details rather than shortening an explanation for its own sake.
+- Prefer connected, conversational paragraphs for explanations. Keep each thought connected to the previous one, and preserve the original explanation's flow when editing. Start a new paragraph when the idea changes, and reserve lists for genuinely separate items such as resources, steps, or comparisons.
 - Separate examples, notes, and resource lists with a blank line. Use **Resources** above a standalone resource list; avoid adding trailing horizontal rules to individual pages.
 - Use `>` blockquotes for extra notes.
 - Link important technical terms to Wikipedia on their first mention in the section.

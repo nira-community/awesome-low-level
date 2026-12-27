@@ -1,7 +1,7 @@
 ### Choosing a Field
 
-Not sure which specialization is right for you? Start with a language you enjoy, the kind of software you'd like to build, or how close to the hardware you want to work. You can change direction later.
+Choosing a field when you're new to low-level programming can be difficult, particularly since the fields share a number of concepts and often use the same languages. Instead of thinking of the choice as a commitment to a particular career or set of tools, consider what kind of problems you'd enjoy spending time on. There are a few different ways to approach that question.
 
-- [By language](following-the-language-you-like.md): explore fields where your favorite language is commonly used.
-- [By proximity to hardware](following-how-close-you-want-to-be-to-hardware.md): decide how much you want to work with electronics and hardware details.
-- [By interest](following-your-interests.md): start with a project that sounds interesting and learn what you need along the way.
+- [Programming languages](following-the-language-you-like.md): explore fields where the languages you enjoy are commonly used.
+- [Working directly with hardware](following-how-close-you-want-to-be-to-hardware.md): consider whether you'd prefer working with hardware registers and peripherals or developing software using operating system interfaces.
+- [Projects and interests](following-your-interests.md): explore a field by building a small project that interests you.

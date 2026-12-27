@@ -1,7 +1,7 @@
 ### Using AI Tools
 
-AI can be a useful learning tool as long as it isn't used as a shortcut. Try solving a problem on your own before asking for help. Working through the difficulty can be frustrating, but that's where much of the learning happens.
+Suppose you've been trying to understand why a program fails when it runs. An AI tool can often suggest an explanation, but it may also give you a replacement program that appears to work without telling you much about the original problem. If you're learning, try to establish what is failing before asking for help so that you have something to check its answer against.
 
-It's great for explaining concepts, understanding error messages, pointing out flaws in your reasoning, or guiding you toward a solution. You can also use it like Google for syntax, [API](https://en.wikipedia.org/wiki/API) details, documentation, and quick explanations.
+AI tools can be quite useful for explaining concepts, interpreting error messages, pointing out possible mistakes in your reasoning, or helping you find relevant documentation. They can also answer questions about syntax or an [API](https://en.wikipedia.org/wiki/API). Treat those answers as starting points rather than documentation in their own right, particularly when the answer depends on a language standard or a particular machine.
 
-Rather than asking AI to write the entire program or solve a problem from start to finish, use it to help you grasp the difficult steps. Getting an answer isn't the same as understanding how to reach it.
+If a tool suggests a fix, work out why it should fix the problem and test that it actually does. You can even ask for a hint rather than the solution. What you want to take away from the exercise is the ability to recognize and diagnose a similar problem the next time it occurs, not simply a piece of code that gets you past it.

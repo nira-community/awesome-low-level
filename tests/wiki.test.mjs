@@ -60,6 +60,7 @@ test("renamed sections keep their original public URL hashes", () => {
     "docs/roadmap/7-modern-languages/non-procedural-languages/README.md": "non-procedural-languages",
     "docs/roadmap/8-specializations/README.md": "8-pick-a-specialized-field",
     "docs/roadmap/8-specializations/which-field-to-pick/README.md": "which-field-to-pick-",
+    "docs/roadmap/8-specializations/which-field-to-pick/following-how-close-you-want-to-be-to-hardware.md": "following-how-close-you-want-to-be-to-hardware",
   };
   const seen = new Set();
   for (const { path, label } of pages) {

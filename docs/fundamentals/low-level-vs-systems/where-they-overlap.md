@@ -1,7 +1,7 @@
 #### Where They Overlap
 
-- **Low-level but not systems:** Tuning a rendering loop by hand to improve cache usage is low-level programming, but the program is a game or a visualization, not software that other programs depend on.
-- **Systems but not low-level:** A database server or a [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization) is systems software, but much of it can be written with plenty of abstraction and little hardware knowledge.
-- **Both:** A kernel, a driver, or the firmware running a device. It manages resources for other software *and* has to talk to the hardware directly.
+Consider a game with a rendering loop that spends too much time waiting on memory. If you rearrange its data to make better use of the CPU cache, you're doing low-level work even though the game isn't itself a piece of systems software.
+Now consider a database server or a [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization). Both provide services that other software uses, but much of their code can be written without directly dealing with machine instructions or hardware registers. That is systems programming even when an individual part of the program is written at a higher level of abstraction.
+A kernel, device driver, or firmware that controls a device is a good example of where the two meet. Such software may manage resources on behalf of other programs while also interacting directly with the hardware.
 
-These examples show why low-level programming exists on a spectrum: a single function within an otherwise high-level program can be written in a low-level style.
+It is quite possible, then, to write a few low-level routines in an otherwise high-level program. You don't need to choose one label for the entire project.

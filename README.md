@@ -60,7 +60,7 @@ New to the subject? Start with Getting Started and follow the core roadmap. If y
 - [Specializations](docs/roadmap/8-specializations/README.md)
   - [Choosing a Field](docs/roadmap/8-specializations/which-field-to-pick/README.md)
     - [Following the Language You Like](docs/roadmap/8-specializations/which-field-to-pick/following-the-language-you-like.md)
-    - [Following How Close You Want to Be to Hardware](docs/roadmap/8-specializations/which-field-to-pick/following-how-close-you-want-to-be-to-hardware.md)
+    - [Working Directly with Hardware](docs/roadmap/8-specializations/which-field-to-pick/following-how-close-you-want-to-be-to-hardware.md)
     - [Following Your Interests](docs/roadmap/8-specializations/which-field-to-pick/following-your-interests.md)
   - [Low-Level Programming Fields](docs/roadmap/8-specializations/low-level-programming-fields/README.md)
     - [1. Embedded Systems](docs/roadmap/8-specializations/low-level-programming-fields/1-embedded-systems.md)

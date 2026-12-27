@@ -1,10 +1,10 @@
 #### 3. Compilers & Interpreters
 
-When you build a compiler or interpreter, you're writing the tool that turns a program's source code into something the computer can run. In doing so, you'll see what happens between writing a program and executing it.
+If you have ever wondered how an expression such as `a + b` becomes instructions the processor can execute, compiler development is the area to look at. A compiler translates source code into another representation, such as machine code or bytecode. An interpreter executes the program through a runtime, sometimes using an intermediate representation. Both are concerned with how the syntax and semantics of a language are implemented, but they approach execution in different ways.
 
-You'll usually use C++, Rust, C, or OCaml. Be prepared to work through [lexers](https://en.wikipedia.org/wiki/Lexical_analysis), [parsers](https://en.wikipedia.org/wiki/Parsing), [syntax trees](https://en.wikipedia.org/wiki/Abstract_syntax_tree), [type checking](https://en.wikipedia.org/wiki/Type_system), optimization, and [code generation](https://en.wikipedia.org/wiki/Code_generation_(compiler)). [LLVM](https://en.wikipedia.org/wiki/LLVM) will probably be helpful in some of these areas.
+You'll usually use C++, Rust, C, or OCaml. To understand how source code becomes an executable program, start with [lexers](https://en.wikipedia.org/wiki/Lexical_analysis) and [parsers](https://en.wikipedia.org/wiki/Parsing), which turn the text of a program into a structured representation such as [syntax trees](https://en.wikipedia.org/wiki/Abstract_syntax_tree). From there, topics such as [type checking](https://en.wikipedia.org/wiki/Type_system), optimization, and [code generation](https://en.wikipedia.org/wiki/Code_generation_(compiler)) become easier to understand. [LLVM](https://en.wikipedia.org/wiki/LLVM) can be helpful when exploring how compilers represent, optimize, and generate code.
 
-> Code generation targets assembly directly, so being able to read it helps a lot here.
+> Because native code generation involves the target architecture's instruction set and registers, being able to read assembly is particularly helpful when inspecting compiler output.
 
 **Resources**
 

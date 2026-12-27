@@ -2,7 +2,7 @@
 
 Since C doesn't protect you from undefined behavior, you'll need to develop good programming habits and learn to use the right tools. Here are a few ways to do that.
 
-**1. Don't hardcode sizes, and keep the length with the data.** Calculate the number of elements once and use `<`, not `<=`. Use `size_t` for indexes, since it can't go negative.
+**1. Keep track of array bounds.** Calculate the number of elements from the array itself when possible, and use `<`, not `<=`, when iterating over zero-based indexes. `size_t` is the standard unsigned type for object sizes, and is commonly used for array indexes.
 
 ```c
 int numbers[3] = {10, 20, 30};
@@ -13,7 +13,7 @@ for (size_t i = 0; i < count; i++) {
 }
 ```
 
-> `sizeof(numbers) / sizeof(numbers[0])` only works on a real array. Once an array is passed to a function, it becomes a plain pointer, and its size is lost. `sizeof` would give you the size of the pointer instead. That's why functions that take arrays should also take a length parameter.
+> `sizeof(numbers) / sizeof(numbers[0])` works when `numbers` is an array whose size is known in that scope. When you pass an array to a function as an ordinary array parameter, the parameter is adjusted to a pointer, and `sizeof` no longer gives the array size. Pass the length separately.
 
 **2. Check before you access.** When an index comes from somewhere you don't control (user input, a file, the network), make sure it's valid first.
 
@@ -27,7 +27,7 @@ int get_item(const int *arr, size_t len, size_t index, int *out) {
 }
 ```
 
-**3. Let the compiler and tools catch what you miss.** Enable warnings and run your tests with sanitizers. They add checks while the program runs and report the exact line where an out-of-bounds access or other undefined behavior happens.
+**3. Use compiler warnings and runtime checks.** Enable warnings and run tests with sanitizers, which instrument the program to detect many memory errors and forms of undefined behavior during execution.
 
 ```bash
 gcc -Wall -Wextra -g -fsanitize=address,undefined main.c -o main
@@ -40,9 +40,9 @@ gcc -Wall -Wextra -g -fsanitize=address,undefined main.c -o main
 **4. Avoid the other common sources of undefined behavior.**
 
 - **Uninitialized variables:** always give variables a value before reading them (`int x = 0;`).
-- **Use after free:** set the pointer to `NULL` after freeing it (`free(p); p = NULL;`), so a mistake becomes a clean crash instead of silent corruption.
+- **Use after free:** don't access an allocation after releasing it. Assigning `NULL` to the pointer (`free(p); p = NULL;`) can prevent accidental reuse of that variable, but does not invalidate other pointers to the same allocation.
 - **Unchecked allocation:** always check the result of `malloc()` for `NULL`.
 - **Signed integer overflow:** it's undefined behavior in C. Check the values before the operation, or use unsigned types when wraparound is what you want.
-- **Unbounded string copies:** prefer `snprintf()` over `strcpy()` and `strcat()`, because it limits how much data can be written to the buffer.
+- **Unbounded string copies:** prefer bounded operations such as `snprintf()` over `strcpy()` and `strcat()`, supply the actual destination buffer size, and check for truncation.
 
 Working through these mistakes is a useful way to learn how memory, data, and other resources behave. Since C hides less than many higher-level languages, debugging often helps you understand what's actually happening.

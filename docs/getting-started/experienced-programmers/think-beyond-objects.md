@@ -1,8 +1,8 @@
 #### Think Beyond Objects
 
-Low-level programming often requires a different way of structuring programs. Don't rely solely on [object-oriented thinking](https://en.wikipedia.org/wiki/Object-oriented_programming). Pay attention to how data is stored, how memory is managed, how [control flow](https://en.wikipedia.org/wiki/Control_flow) works, and how your program talks to the hardware underneath.
+Low-level programming involves decisions about data layout, memory management, [control flow](https://en.wikipedia.org/wiki/Control_flow), and the cost of abstractions. [Object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) is one way to structure programs, but other approaches may provide more direct control over those details.
 
-As you pay more attention to these details, you'll encounter styles that are more [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [function-based](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) than what you're used to.
+Depending on the problem, you may use [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [functional](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) programming techniques instead.
 
 Here's the same task written in an object-oriented style in Java and a procedural style in C.
 
@@ -47,7 +47,7 @@ int main(void) {
 >
 > Notice that `take_damage` receives `&player`, the address of the struct. C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value), so without the pointer, the function would only get a copy, and the original `health` would stay untouched.
 
-Explicitly passing the address provides a clearer view of how data is accessed and changed. With fewer layers of abstraction, you can see what's being passed around, where it lives in memory, and how different parts of your program use it.
+Explicitly passing a pointer allows a function to modify the original structure without copying it. Separating data and operations is also useful when reasoning about memory layout and data access. You can see what data the function receives and whether it modifies the original object or works on a separate copy. When you're writing larger programs, that distinction can become important to both correctness and performance.
 
 > OOP isn't necessarily bad or something to avoid. It's used a lot in C++, especially in game development, graphics, simulations, and large software projects. Just don't think it's the answer to every problem.
 

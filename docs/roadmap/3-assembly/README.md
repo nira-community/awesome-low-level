@@ -1,8 +1,8 @@
 ## 3. Assembly
 
-Now that you know how a CPU fetches and executes instructions, the next question is how it actually gets told what to do. The answer is [Assembly](https://en.wikipedia.org/wiki/Assembly_language).
+In the computer fundamentals section, we looked at how a CPU fetches and executes instructions. What does one of those instructions actually look like? Rather than trying to read its binary encoding, we usually represent it as [assembly language](https://en.wikipedia.org/wiki/Assembly_language), which uses readable names for the operations defined by a particular processor architecture.
 
-To understand assembly, start with the instruction set architecture (ISA). The ISA defines the instructions, registers, and memory rules that software can use on a particular CPU family. Assembly is a readable text version of these instructions and sits one layer above machine code in the earlier diagram.
+The instruction set architecture (ISA) tells you which instructions, registers, and memory-access rules software can rely on. An assembly mnemonic names an instruction in that ISA; the assembler produces the corresponding machine code for the CPU to execute.
 
 While most assembly instructions correspond directly to machine instructions, an assembler also provides additional features, such as labels, directives, macros, and sometimes pseudo-instructions that expand into real instructions.
 
@@ -22,6 +22,6 @@ add:
     ret                    ; return to the caller
 ```
 
-> **Reading it:** On Linux, the [System V calling convention](https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI) passes the first two integer arguments in `rdi` and `rsi`, and the return value goes back in `eax`.
+> **Reading it:** Notice that the assembly doesn't contain the names `a` and `b`. The compiler knows where to find those arguments because on x86-64 Linux the [System V calling convention](https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI) passes the first two integer arguments in the appropriate parts of `rdi` and `rsi`, with an `int` return value in `eax`.
 >
-> `lea` is normally used to compute addresses, but compilers also use it as a cheap way to add two registers. One line of C became two instructions, and no function-call machinery is left except the `ret`.
+> `lea` computes an effective address without accessing memory; here the compiler uses it to add the two arguments. The `ret` instruction returns control to the caller, and this small function doesn't need a stack frame.
