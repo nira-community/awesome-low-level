@@ -26,6 +26,6 @@ add:
 >
 > `lea` computes an effective address without accessing memory; here the compiler uses it to add the two arguments. The `ret` instruction returns control to the caller, and this small function doesn't need a stack frame.
 
-**General Resources**
+**Resources**
 
-- **[Modern Microprocessors: A 90-Minute Guide](https://www.lighterra.com/papers/modernmicroprocessors/)**: an introduction to processor microarchitecture, including pipelining, branch prediction, out-of-order execution, and caches. These concepts are useful regardless of which instruction set you choose to learn.
+- **[Modern Microprocessors: A 90-Minute Guide](https://www.lighterra.com/papers/modernmicroprocessors/)**
