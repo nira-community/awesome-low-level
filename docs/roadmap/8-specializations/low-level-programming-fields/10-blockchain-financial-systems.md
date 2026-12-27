@@ -6,9 +6,7 @@ C++, Rust, and Go are common languages in this field. You'll encounter peer-to-p
 
 **Resources**
 
-- **[NIST Blockchain Technology Overview](https://csrc.nist.gov/pubs/ir/8202/final)**
-- **[PostgreSQL Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)**
-- **[Atomic Commit in SQLite](https://www.sqlite.org/atomiccommit.html)**
+To be added soon.
 
 **Communities**
 

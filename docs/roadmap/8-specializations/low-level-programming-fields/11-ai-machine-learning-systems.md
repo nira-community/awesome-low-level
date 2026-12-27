@@ -6,10 +6,7 @@ C and C++ are common in native runtimes, while CUDA, HIP, and Triton are used fo
 
 **Resources**
 
-- **[PyTorch Compiler](https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler.html)**
-- **[Triton Documentation](https://triton-lang.org/main/)**
-- **[ONNX Runtime Performance](https://onnxruntime.ai/docs/performance/)**
-- **[MLIR](https://mlir.llvm.org/)**
+To be added soon.
 
 **Communities**
 
