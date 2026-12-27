@@ -25,3 +25,7 @@ add:
 > **Reading it:** Notice that the assembly doesn't contain the names `a` and `b`. The compiler knows where to find those arguments because on x86-64 Linux the [System V calling convention](https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI) passes the first two integer arguments in the appropriate parts of `rdi` and `rsi`, with an `int` return value in `eax`.
 >
 > `lea` computes an effective address without accessing memory; here the compiler uses it to add the two arguments. The `ret` instruction returns control to the caller, and this small function doesn't need a stack frame.
+
+**General Resources**
+
+- **[Modern Microprocessors: A 90-Minute Guide](https://www.lighterra.com/papers/modernmicroprocessors/)**: an introduction to processor microarchitecture, including pipelining, branch prediction, out-of-order execution, and caches. These concepts are useful regardless of which instruction set you choose to learn.

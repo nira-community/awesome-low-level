@@ -31,6 +31,7 @@ New to the subject? Start with Getting Started and follow the core roadmap. If y
   - [1. Basic Electronics](docs/roadmap/1-basic-electronics.md)
   - [2. Computer Fundamentals](docs/roadmap/2-computer-fundamentals.md)
   - [3. Assembly](docs/roadmap/3-assembly/README.md)
+    - [Why Is Assembly Knowledge Important?](docs/roadmap/3-assembly/why-assembly-knowledge-is-important.md)
     - [How Much Assembly Do You Need?](docs/roadmap/3-assembly/how-much-assembly-do-you-need.md)
     - [Picking an Architecture](docs/roadmap/3-assembly/picking-an-architecture/README.md)
       - [x86-64](docs/roadmap/3-assembly/picking-an-architecture/x86-64.md)
