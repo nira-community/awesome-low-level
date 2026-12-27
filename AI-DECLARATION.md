@@ -7,8 +7,8 @@ processes:
   documentation: assist
 ---
 
-This format is based on [AI-DECLARATION.md](https://ai-declaration.md/en/0.1.2).
+This declaration follows the format described in [AI-DECLARATION.md](https://ai-declaration.md/en/0.1.2).
 
 ## Notes
 
-- AI assisted with documentation, broken-link checking (especially the learning guide's table of contents) and selected feature implementations requested by the maintainers.
+AI has been used to help improve the project's documentation and check for broken links, particularly in the learning guide's table of contents. It has also assisted with the implementation of selected features at the request of the maintainers.
