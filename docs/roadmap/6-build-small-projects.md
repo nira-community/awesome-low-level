@@ -2,15 +2,17 @@
 
 Once you're comfortable with C and have tried a few data structures and algorithms, put them to work by building small projects.
 
-It's important to read about concepts, but you only really understand them when you use them. Writing your own programs forces you to make decisions, fix errors, and think about memory, data structures, design, and how your code behaves. Don't be afraid to experiment. Try different approaches, break things, fix them, and learn from it, because that's how most programmers get better.
+While reading about concepts is useful, building your own programs helps you understand them by forcing you to make decisions about memory, data structures, design, and how your code behaves.
+
+Projects also allow you to experiment by trying different approaches, breaking things, fixing them, and learning from your mistakes.
 
 Here are a few small things you can build before moving on to larger projects. Start with one feature and add more once it works. Keep each project small enough that you can explain what happens from input to output.
 
-- **Hex viewer**. Read a file and print its bytes in hexadecimal. You'll practice working with files, understanding how bytes are represented, and formatting output.
-- **Dynamic array**. Build an array that grows when it runs out of space. You'll practice allocating memory, resizing the array, copying data, and freeing memory.
-- **Word counter**. Read a text file and count how often each word appears. You'll practice working with strings, hash tables, and handling empty or unusual inputs.
+- **Hex viewer:** Read a file and print its bytes in hexadecimal. You'll practice working with files, understanding how bytes are represented, and formatting output.
+- **Dynamic array:** Build an array that grows when it runs out of space. You'll practice allocating memory, resizing the array, copying data, and freeing memory.
+- **Word counter:** Read a text file and count how often each word appears. You'll practice working with strings, hash tables, and handling empty or unusual inputs.
 
-If you're not sure what to build, here are a few ideas that fit this plan well:
+**Resources**
 
 - **[Project Based Tutorials in C](https://github.com/nCally/Project-Based-Tutorials-in-C)**
 - **[Build Your Own X](https://github.com/codecrafters-io/build-your-own-x)**

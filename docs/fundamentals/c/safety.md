@@ -1,6 +1,6 @@
 ### How to Stay Safe in C
 
-C doesn't protect you from undefined behavior. You have to protect yourself with your habits and tools. Here are the most common ones.
+Since C doesn't protect you from undefined behavior, you'll need to develop good programming habits and learn to use the right tools. Here are a few ways to do that.
 
 **1. Don't hardcode sizes, and keep the length with the data.** Calculate the number of elements once and use `<`, not `<=`. Use `size_t` for indexes, since it can't go negative.
 
@@ -33,7 +33,9 @@ int get_item(const int *arr, size_t len, size_t index, int *out) {
 gcc -Wall -Wextra -g -fsanitize=address,undefined main.c -o main
 ```
 
-> [`-fsanitize=address`](https://en.wikipedia.org/wiki/AddressSanitizer) catches problems with out-of-bounds reads and writes, use-after-free errors, and memory leaks. `-fsanitize=undefined` catches issues like [signed integer overflow](https://en.wikipedia.org/wiki/Integer_overflow) and bad shifts. Valgrind is another good option. Keep in mind that these tools can slow down your program, so it's best to use them during development and testing, not in the final build.
+> [`-fsanitize=address`](https://en.wikipedia.org/wiki/AddressSanitizer) catches problems with out-of-bounds reads and writes, use-after-free errors, and memory leaks. `-fsanitize=undefined` catches issues like [signed integer overflow](https://en.wikipedia.org/wiki/Integer_overflow) and bad shifts. Valgrind is another good option.
+>
+> Keep in mind that these tools can slow down your program, so it's best to use them during development and testing, not in the final build.
 
 **4. Avoid the other common sources of undefined behavior.**
 
@@ -43,6 +45,4 @@ gcc -Wall -Wextra -g -fsanitize=address,undefined main.c -o main
 - **Signed integer overflow:** it's undefined behavior in C. Check the values before the operation, or use unsigned types when wraparound is what you want.
 - **Unbounded string copies:** prefer `snprintf()` over `strcpy()` and `strcat()`, because it limits how much data can be written to the buffer.
 
-Working through these mistakes teaches you how memory, data, and other resources behave. C doesn't hide as much as higher-level languages do, so a bug often gives you a reason to open the debugger and figure out what's actually happening.
-
----
+Working through these mistakes is a useful way to learn how memory, data, and other resources behave. Since C hides less than many higher-level languages, debugging often helps you understand what's actually happening.

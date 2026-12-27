@@ -1,6 +1,6 @@
 ### Picking an Architecture
 
-Assembly is not portable. Every ISA has its own instructions, registers, and conventions. Even on the same ISA, the calling convention can change between operating systems (System V on Linux versus Microsoft x64 on Windows, for example). It's easier to learn one at a time instead of trying to learn them all at once. The core ideas carry over, making the second one much easier.
+Assembly is not portable. Every ISA has its own instructions, registers, and conventions. Even on the same ISA, the calling convention can change between operating systems (System V on Linux versus Microsoft x64 on Windows, for example). Since the details differ, it's best to learn one architecture at a time. The core ideas carry over, so the next one is easier to understand.
 
 If you're not sure which one to pick, here's a quick guide:
 

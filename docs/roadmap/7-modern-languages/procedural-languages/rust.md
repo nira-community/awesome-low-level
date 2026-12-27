@@ -4,6 +4,8 @@
 
 [Rust](https://en.wikipedia.org/wiki/Rust_(programming_language)) is designed for systems programming. Its ownership and borrowing rules are checked at compile time, providing [memory safety](https://en.wikipedia.org/wiki/Memory_safety) and [data-race freedom](https://en.wikipedia.org/wiki/Race_condition#Data_race) without a garbage collector.
 
+**Resources**
+
 - **[The Rust Programming Language](https://doc.rust-lang.org/book/)**
 - **[Rustlings](https://github.com/rust-lang/rustlings)**
 - **[Exercism Rust Track](https://exercism.org/tracks/rust)**

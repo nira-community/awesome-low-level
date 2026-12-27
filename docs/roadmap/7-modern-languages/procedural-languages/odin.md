@@ -4,6 +4,8 @@
 
 Odin is a systems programming language focused on simplicity and data-oriented design. It uses manual memory management with explicit allocators, and it includes built-in [vector and matrix types](https://en.wikipedia.org/wiki/Linear_algebra), which makes it popular for games and graphics work.
 
+**Resources**
+
 - **[Odin Overview](https://odin-lang.org/docs/overview/)**
 - **[Odin Demo Program](https://github.com/odin-lang/Odin/blob/master/examples/demo/demo.odin)**
 - **[Understanding the Odin Programming Language](https://odinbook.com/)**

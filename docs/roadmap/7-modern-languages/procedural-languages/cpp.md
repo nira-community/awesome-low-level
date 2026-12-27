@@ -6,6 +6,8 @@
 
 > C++ is always changing, so many old tutorials, books, and videos teach methods that are no longer used or older versions of the language. If you're just starting out, stick to modern C++, meaning standards like C++17, C++20, and C++23, since that's how the language is actually used now.
 
+**Resources**
+
 - **[LearnCpp](https://www.learncpp.com/)**
 - **[Programming: Principles and Practice Using C++](https://www.amazon.com/dp/0138308683)**
 - **[A Tour of C++](https://www.amazon.com/dp/0136816487)**

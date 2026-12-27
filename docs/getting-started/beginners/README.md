@@ -1,8 +1,8 @@
 ### If You're New to Programming
 
-If you've never programmed before, start with the basics. You don't need a computer science (CS) background to work on low-level programming.
+You don't need a computer science (CS) background to learn low-level programming. If you're new to programming, start with the basics and work at your own pace.
 
-Go at your own pace. Here's the order we suggest:
+Here's the order we suggest:
 
 1. [Start with the basics](1-start-with-basics.md) if you've never written a program.
 2. [Build your computer science foundation](2-build-your-computer-science-foundation.md) once you're comfortable with the basics.

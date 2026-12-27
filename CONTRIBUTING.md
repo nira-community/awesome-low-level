@@ -39,6 +39,8 @@ Add the YouTube channel's handle link to the [creator directory](docs/recommende
 
 - Explain what the topic is, why it matters, and what people should learn.
 - Use simple English and write in your own words.
+- Keep related ideas together in short paragraphs. Start a new paragraph when the topic changes, and use a list when several concepts are easier to scan individually.
+- Separate examples, notes, and resource lists with a blank line. Use **Resources** above a standalone resource list; avoid adding trailing horizontal rules to individual pages.
 - Use `>` blockquotes for extra notes.
 - Link important technical terms to Wikipedia on their first mention in the section.
 - Follow the existing heading levels and formatting.

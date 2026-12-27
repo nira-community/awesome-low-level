@@ -1,10 +1,13 @@
 #### Think Beyond Objects
 
-Low-level programming often requires a different way of structuring programs. Don't rely solely on [object-oriented thinking](https://en.wikipedia.org/wiki/Object-oriented_programming). Pay attention to how data is stored, how memory is managed, how [control flow](https://en.wikipedia.org/wiki/Control_flow) works, and how your program talks to the hardware underneath. Along the way, you'll encounter styles that are more [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [function-based](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) than what you're used to.
+Low-level programming often requires a different way of structuring programs. Don't rely solely on [object-oriented thinking](https://en.wikipedia.org/wiki/Object-oriented_programming). Pay attention to how data is stored, how memory is managed, how [control flow](https://en.wikipedia.org/wiki/Control_flow) works, and how your program talks to the hardware underneath.
+
+As you pay more attention to these details, you'll encounter styles that are more [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [function-based](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) than what you're used to.
 
 Here's the same task written in an object-oriented style in Java and a procedural style in C.
 
 **Java:**
+
 ```java
 class Player {
     int health;
@@ -21,6 +24,7 @@ player.takeDamage(20);
 ```
 
 **C:**
+
 ```c
 struct Player {
     int health;
@@ -39,9 +43,11 @@ int main(void) {
 }
 ```
 
-> **Why is C written this way ?** C doesn't have any classes or methods. A [`struct`](https://en.wikipedia.org/wiki/Struct_(C_programming_language)) groups data, and behavior lives in plain functions that are kept separate from that data. Notice that `take_damage` receives `&player`, the address of the struct. C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value), so without the pointer, the function would only get a copy, and the original `health` would stay untouched.
+> **Why is C written this way?** C doesn't have any classes or methods. A [`struct`](https://en.wikipedia.org/wiki/Struct_(C_programming_language)) groups data, and behavior lives in plain functions that are kept separate from that data.
+>
+> Notice that `take_damage` receives `&player`, the address of the struct. C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value), so without the pointer, the function would only get a copy, and the original `health` would stay untouched.
 
-This gives you more control over how data is stored, accessed, and changed. Instead of having many layers of abstraction, you can see exactly what gets passed around, where it lives in memory, and how the different parts of your program interact with it.
+Explicitly passing the address provides a clearer view of how data is accessed and changed. With fewer layers of abstraction, you can see what's being passed around, where it lives in memory, and how different parts of your program use it.
 
 > OOP isn't necessarily bad or something to avoid. It's used a lot in C++, especially in game development, graphics, simulations, and large software projects. Just don't think it's the answer to every problem.
 

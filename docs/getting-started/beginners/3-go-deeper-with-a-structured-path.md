@@ -1,10 +1,10 @@
 #### 3. Go Deeper with a Structured Path
 
-After taking CS50, you can choose topics based on what you want to do. If you want a complete, structured way to study on your own, OSSU is a great option. It's a full computer science curriculum that covers programming, math, computer systems, theory, and more.
+After CS50, you can choose which topics to study based on your interests. If you prefer a structured approach, OSSU offers a complete computer science curriculum that covers programming, mathematics, computer systems, theory, and more.
 
 - **[Open Source Society University (OSSU)](https://github.com/ossu/computer-science)**
 
-These are a good place to start, but there are other options. Here are a few more that may interest you, depending on what you want to learn.
+**Other resources**
 
 - **[Beej's Guide to Learning Computer Science](https://beej.us/guide/bglcs/)**
 - **[CSdiy](https://csdiy.wiki/en/)**

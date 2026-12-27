@@ -6,4 +6,6 @@
 
 > Jai is still in closed beta, and its compiler isn't publicly available yet. A public release is expected in 2027.
 
+**Resources**
+
 - **[All about Jai](https://jaiprogramming.com/)**

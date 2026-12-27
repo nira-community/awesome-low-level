@@ -6,11 +6,11 @@ You'll usually use programming languages like C, C++, Python, and Rust. You'll a
 
 > To do reverse engineering and binary exploitation, you need to know how to read assembly.
 
+**Resources**
+
 - **[Pwn College](https://pwn.college/)**
 - **[SEED Labs](https://seedsecuritylabs.org/)**
 - **[ROP Emporium](https://ropemporium.com/)**
 - **[OpenSecurityTraining2](https://opensecuritytraining.info/)**
 - **[Awesome Infosec](https://github.com/onlurking/awesome-infosec)**
 - **[Awesome List](https://github.com/0xor0ne/awesome-list)**
-
----

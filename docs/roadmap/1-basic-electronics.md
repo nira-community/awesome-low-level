@@ -1,6 +1,6 @@
 ## 1. Basic Electronics
 
-You don't need an electrical engineering background to learn low-level programming. Start with enough digital electronics to understand how a computer represents information, performs calculations, and stores results.
+While an electrical engineering background isn't necessary to learn low-level programming, understanding the basics of digital electronics can help you grasp how a computer represents information, performs calculations, and stores results.
 
 **From electrical signals to bits.** [Voltage](https://en.wikipedia.org/wiki/Voltage) and [current](https://en.wikipedia.org/wiki/Electric_current) describe electrical behavior. Digital circuits interpret low and high voltage ranges as binary `0` and `1`. Transistors can act as controlled switches, and combinations of transistors form [logic gates](https://en.wikipedia.org/wiki/Logic_gate) such as NAND, AND, and XOR.
 
@@ -25,7 +25,7 @@ Before moving on, get comfortable with:
 
 These concepts will come up again in [computer fundamentals](2-computer-fundamentals.md), assembly, and C. You can study transistor-level circuit design in more depth later if it interests you.
 
-### Resources
+**Resources**
 
 - **[Nand2Tetris](https://www.nand2tetris.org/):** start with the early projects on logic gates, arithmetic, and memory.
 - **[MIT OpenCourseWare: Circuits & Electronics](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/):** optional background for studying electrical circuits in more depth.

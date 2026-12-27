@@ -28,7 +28,7 @@ gcc main.o -o main       # link the executable
 
 You can usually build the same program with `gcc main.c -o main`. Try checking out the intermediate files to see what each stage produces, especially the assembly from [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md).
 
-A compiler error points to a problem in the source. A linker error might mean a function definition is missing even though the source compiled. Your program might also build successfully but fail when you run it. Knowing which stage failed tells you where to look.
+Knowing which stage failed can help you identify the problem. A compiler error indicates an issue in the source code, while a linker error may mean a function definition is missing, even if the source code compiled successfully. If the program builds successfully but fails when you run it, investigate what happens at runtime.
 
 #### Debugging Your Code
 
@@ -54,6 +54,8 @@ quit
 The breakpoint pauses the program at `main`. Use `next` to step through the code until `total` has been assigned, then use `print` to inspect its value. Try changing the program, rebuilding it, and checking what happens.
 
 > After you fix a bug, try the same input again. Then try a few other cases, like empty input, one element, or the largest value your program is meant to handle. Keeping those cases as tests helps you catch the same problem if it comes back. Check out [How to Stay Safe in C](../fundamentals/c/safety.md) for warnings and sanitizers.
+
+**Resources**
 
 - **[GCC Command Options](https://gcc.gnu.org/onlinedocs/gcc/Invoking-GCC.html)**
 - **[Debugging with GDB](https://sourceware.org/gdb/current/onlinedocs/gdb.html/)**
