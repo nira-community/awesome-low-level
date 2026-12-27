@@ -72,6 +72,8 @@ New to the subject? Start with Getting Started and follow the core roadmap. If y
     - [7. Graphics Programming](docs/roadmap/8-specializations/low-level-programming-fields/7-graphics-programming.md)
     - [8. Game Engine Development](docs/roadmap/8-specializations/low-level-programming-fields/8-game-engine-development.md)
     - [9. Audio Systems Programming](docs/roadmap/8-specializations/low-level-programming-fields/9-audio-systems-programming.md)
+    - [10. Blockchain Systems Programming](docs/roadmap/8-specializations/low-level-programming-fields/10-blockchain-financial-systems.md)
+    - [11. AI Systems Programming](docs/roadmap/8-specializations/low-level-programming-fields/11-ai-machine-learning-systems.md)
 - [Recommended Creators](docs/recommended-creators.md)
 - [Why We Made This](docs/about.md)
 - [License](LICENSE)

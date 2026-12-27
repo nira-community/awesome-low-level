@@ -13,3 +13,5 @@ Browse the fields by the kind of software you're interested in building. Many of
 | [Graphics Programming](7-graphics-programming.md) | Rendering images and scenes |
 | [Game Engine Development](8-game-engine-development.md) | The software and tools that games run on |
 | [Audio Systems Programming](9-audio-systems-programming.md) | Real-time sound processing and playback |
+| [Blockchain Systems Programming](10-blockchain-financial-systems.md) | Distributed ledgers, networking, and cryptography |
+| [AI Systems Programming](11-ai-machine-learning-systems.md) | Efficient execution of machine learning models on CPUs and accelerators |
