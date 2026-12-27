@@ -23,6 +23,8 @@ New to the subject? Start with Getting Started and follow the core roadmap. If y
     - [Why We Stop at Embedded](docs/fundamentals/low-level-vs-systems/why-we-stop-at-embedded.md)
 - [How to Learn](docs/learning/README.md)
   - [Project-Based Learning](docs/learning/project-based-learning.md)
+  - [Reading Documentation and Source Code](docs/learning/reading-documentation-and-source-code.md)
+  - [Getting Unstuck](docs/learning/getting-unstuck.md)
   - [Using AI Tools](docs/learning/using-ai-tools.md)
 - [Roadmap](docs/roadmap/README.md)
   - [Before You Start](docs/roadmap/before-you-start.md)
