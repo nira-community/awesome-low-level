@@ -175,6 +175,55 @@
     line-height: 1.55;
 }
 
+.content .code-block {
+    margin: 0 0 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--code-bg);
+    min-width: 0;
+}
+
+.content .code-block pre {
+    margin: 0;
+    border: 0;
+}
+
+.content .code-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.content .code-copy {
+    min-width: 74px;
+    padding: 3px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.content .code-copy:hover,
+.content .code-copy:focus-visible {
+    background: var(--bg-raised);
+    border-color: var(--line-strong);
+    color: var(--accent);
+}
+
+.content .code-copy-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .content img {
     max-width: 100%;
     height: auto;

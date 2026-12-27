@@ -1,4 +1,5 @@
 import { HISTORY_URL, REPO, REPO_URL } from "./config.js";
+import { addCodeCopyButtons } from "./code-copy.js";
 import { createCreatorDirectory, fetchCreatorMetadata } from "./creators.js";
 import { escapeHtml, isHeading } from "./dom-utils.js";
 import {
@@ -90,6 +91,7 @@ function placeUpdated() {
 
 function showNodes(nodes) {
   dom.content.replaceChildren(...nodes.map((node) => node.cloneNode(true)));
+  addCodeCopyButtons(dom.content);
   placeUpdated();
 }
 
