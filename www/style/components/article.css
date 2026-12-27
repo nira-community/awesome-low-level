@@ -176,6 +176,7 @@
 }
 
 .content .code-block {
+    position: relative;
     margin: 0 0 18px;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
@@ -184,28 +185,29 @@
 }
 
 .content .code-block pre {
-    margin: 0;
+    margin: 0 44px 0 0;
     border: 0;
 }
 
-.content .code-toolbar {
-    display: flex;
-    justify-content: flex-end;
-    padding: 4px 8px;
-    border-bottom: 1px solid var(--line);
-}
-
 .content .code-copy {
-    min-width: 74px;
-    padding: 3px 10px;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
     border: 1px solid transparent;
     border-radius: var(--radius);
-    background: transparent;
+    background: var(--code-bg);
     color: var(--muted);
-    font: inherit;
-    font-size: var(--fs-xs);
-    line-height: 1.4;
     cursor: pointer;
+}
+
+.content .code-copy svg {
+    width: 18px;
+    height: 18px;
 }
 
 .content .code-copy:hover,
@@ -213,6 +215,14 @@
     background: var(--bg-raised);
     border-color: var(--line-strong);
     color: var(--accent);
+}
+
+.content .code-copy[data-state="copied"] {
+    color: var(--hl-string);
+}
+
+.content .code-copy[data-state="failed"] {
+    color: var(--hl-deletion);
 }
 
 .content .code-copy-status {
