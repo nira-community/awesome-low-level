@@ -14,3 +14,8 @@ You'll usually use programming languages like C, C++, Python, and Rust. You'll a
 - **[OpenSecurityTraining2](https://opensecuritytraining.info/)**
 - **[Awesome Infosec](https://github.com/onlurking/awesome-infosec)**
 - **[Awesome List](https://github.com/0xor0ne/awesome-list)**
+
+**Communities**
+
+- **[OWASP Chapters](https://owasp.org/chapters)**
+- **[OpenSSF Community](https://openssf.org/getinvolved/)**

@@ -10,3 +10,9 @@ C and C++ are common, and Rust is gaining ground. You'll encounter chips such as
 
 - **[Awesome Embedded](https://github.com/nhivp/Awesome-Embedded)**
 - **[Awesome Embedded Linux](https://github.com/fkromer/awesome-embedded-linux)**
+
+**Communities**
+
+- **[r/embedded](https://www.reddit.com/r/embedded/)**
+- **[Embedded Engineering (Discord)](https://discord.com/servers/embedded-engineering-amulius-694859291680702495)**
+- **[Zephyr Project Community](https://docs.zephyrproject.org/latest/project/communication.html)**

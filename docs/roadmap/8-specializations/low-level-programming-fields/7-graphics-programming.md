@@ -7,3 +7,10 @@ C++ is common, alongside APIs such as [Vulkan](https://en.wikipedia.org/wiki/Vul
 **Resources**
 
 - **[Awesome Graphics Programming](https://gist.github.com/notnotrobby/ceef71527b4f15869133ba7b397912e9)**
+
+**Communities**
+
+- **[r/GraphicsProgramming](https://www.reddit.com/r/GraphicsProgramming/)**
+- **[Graphics Programming (Discord)](https://discord.com/servers/graphics-programming-318590007881236480)**
+- **[Khronos Forums](https://community.khronos.org/categories)**
+- **[GameDev.net Graphics and GPU Programming](https://gamedev.net/forums/forum/5/)**

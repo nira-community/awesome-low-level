@@ -10,3 +10,9 @@ C, C++, Rust, and Go are common languages in this field. Start with [sockets](ht
 - **[Awesome Computer Networking](https://github.com/nyquist/awesome-networking)**
 - **[Awesome Network Programmability](https://github.com/cisco-ie/awesome-network-programmability)**
 - **[Awesome Game Networking](https://github.com/rumaniel/Awesome-Game-Networking)**
+
+**Communities**
+
+- **[Network Programming (Stack Overflow)](https://stackoverflow.com/tags/network-programming/info)**
+- **[Wireshark Q&A](https://ask.wireshark.org/)**
+- **[IETF Discussion Lists](https://www.ietf.org/participate/lists/discussion/)**

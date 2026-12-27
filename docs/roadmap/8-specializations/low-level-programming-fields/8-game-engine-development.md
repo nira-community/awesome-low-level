@@ -8,3 +8,9 @@ C++ is common; some engines use C# or Rust, with Lua for scripting. Topics inclu
 
 - **[Awesome Game Engine Dev](https://github.com/stevinz/awesome-game-engine-dev)**
 - **[Awesome Game Engines](https://github.com/ChessMax/awesome-game-engines)**
+
+**Communities**
+
+- **[r/gameenginedevs](https://www.reddit.com/r/gameenginedevs/)**
+- **[GameDev.net Engines and Middleware](https://gamedev.net/forums/forum/10/)**
+- **[Godot Engine Contributors](https://godotengine.org/community/)**

@@ -9,3 +9,9 @@ On the system side, you'll use audio APIs like [ALSA](https://en.wikipedia.org/w
 **Resources**
 
 - **[Awesome Audio DSP](https://github.com/BillyDM/Awesome-Audio-DSP)**
+
+**Communities**
+
+- **[JUCE Forum](https://forum.juce.com/)**
+- **[KVR DSP and Plugin Development Forum](https://www.kvraudio.com/forum/viewforum.php?f=33)**
+- **[Signal Processing Stack Exchange](https://dsp.stackexchange.com/)**

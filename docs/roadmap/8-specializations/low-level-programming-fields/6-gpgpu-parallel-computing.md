@@ -9,3 +9,9 @@ Common tools include [CUDA](https://en.wikipedia.org/wiki/CUDA), [OpenCL](https:
 - **[Awesome GPGPU](https://github.com/jslee02/awesome-gpgpu)**
 - **[Before GPU Engineering](https://before-gpu-engineering.github.io/BEFORE-GPU-ENGINEERING/toc.html)**
 - **[Awesome GPU](https://github.com/Jokeren/Awesome-GPU)**
+
+**Communities**
+
+- **[r/CUDA](https://www.reddit.com/r/CUDA/)**
+- **[NVIDIA CUDA Developer Forums](https://forums.developer.nvidia.com/c/accelerated-computing/cuda/206)**
+- **[Khronos OpenCL Forum](https://community.khronos.org/c/opencl/14)**

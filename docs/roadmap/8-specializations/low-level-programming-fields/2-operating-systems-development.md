@@ -11,3 +11,9 @@ C, Rust, and some assembly are common choices for this kind of work. The subject
 - **[OSDev Wiki](https://osdev.wiki/wiki/)**
 - **[Rust OSDev](https://rust-osdev.com/)**
 - **[Awesome OS Dev](https://github.com/devse-org/awesome-osdev)**
+
+**Communities**
+
+- **[r/osdev](https://www.reddit.com/r/osdev/)**
+- **[OSDev Forum](https://forum.osdev.org/)**
+- **[OSDev (Discord)](https://discord.gg/osdev)**

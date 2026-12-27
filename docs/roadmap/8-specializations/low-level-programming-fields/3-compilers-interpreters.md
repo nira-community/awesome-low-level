@@ -9,3 +9,9 @@ You'll usually use C++, Rust, C, or OCaml. To understand how source code becomes
 **Resources**
 
 - **[Awesome Compilers](https://github.com/aalhour/awesome-compilers)**
+
+**Communities**
+
+- **[r/Compilers](https://www.reddit.com/r/Compilers/)**
+- **[r/ProgrammingLanguages](https://www.reddit.com/r/ProgrammingLanguages/)**
+- **[LLVM Discussion Forums](https://discourse.llvm.org/)**
