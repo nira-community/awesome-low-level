@@ -1,7 +1,7 @@
 # Roadmap
 
 <p align="center">
-  <img width="1800" alt="Roadmap" src="https://github.com/user-attachments/assets/76086772-e6d2-4733-b34b-ce4d366cee13" />
+  <img width="1800" alt="Roadmap" src="https://github.com/user-attachments/assets/543e7044-78fb-4ebe-9957-87444f1d8be1" />
 </p>
 
 There are a number of fundamentals that apply to most areas of low-level programming, which is what the first part of the roadmap deals with. In [Basic Electronics](1-basic-electronics.md) we look at how digital circuits are able to represent bits and perform operations using them. [Computer Fundamentals](2-computer-fundamentals.md) goes into how data is represented on a computer and how the CPU works with that data. You can then start looking at [Assembly](3-assembly/README.md), where you will get some idea of what the instructions being executed by the CPU look like. There is no need to learn the entire instruction set at this stage.
