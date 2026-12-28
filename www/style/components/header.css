@@ -43,6 +43,31 @@
     white-space: nowrap;
 }
 
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.language-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+}
+
+.language-control select {
+    font: inherit;
+    font-size: var(--fs-xs);
+    color: var(--ink);
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 5px 7px;
+    cursor: pointer;
+}
+
 .source-link::before {
     content: "↗ ";
     color: var(--muted);

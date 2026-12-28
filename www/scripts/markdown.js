@@ -121,6 +121,12 @@ export function parseReadme(markdown, contentBase) {
   return { source, contents };
 }
 
+export function parseHome(markdown, contentBase) {
+  const source = renderMarkdown(markdown);
+  prepareLinks(source, "README.md", new Map(), contentBase);
+  return source;
+}
+
 export function parseSection(markdown, item, routesByPath, contentBase) {
   const source = renderMarkdown(markdown);
   const heading = source.querySelector(HEADING_SELECTOR);

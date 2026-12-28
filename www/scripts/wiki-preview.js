@@ -4,7 +4,7 @@ const SHOW_DELAY = 300;
 const HIDE_DELAY = 200;
 const SUMMARY_API = "https://en.wikipedia.org/api/rest_v1/page/summary/";
 
-export function createWikiPreview(container) {
+export function createWikiPreview(container, t = (text) => text) {
   const cache = new Map();
   const previewEl = document.createElement("div");
   previewEl.className = "wiki-preview";
@@ -55,7 +55,7 @@ export function createWikiPreview(container) {
       position(anchor);
       return;
     }
-    previewEl.innerHTML = '<p class="wiki-preview-status">Loading…</p>';
+    previewEl.innerHTML = `<p class="wiki-preview-status">${escapeHtml(t("Loading…"))}</p>`;
     position(anchor);
 
     try {
@@ -72,7 +72,7 @@ export function createWikiPreview(container) {
     } catch {
       if (activeLink === anchor) {
         previewEl.innerHTML =
-          '<p class="wiki-preview-status">No preview available.</p>';
+          `<p class="wiki-preview-status">${escapeHtml(t("No preview available."))}</p>`;
         position(anchor);
       }
     }

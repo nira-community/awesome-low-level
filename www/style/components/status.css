@@ -19,3 +19,9 @@
 .error button:hover {
     border-color: var(--accent);
 }
+.translation-notice {
+    border-left: 2px solid var(--accent);
+    padding: 8px 12px;
+    color: var(--muted);
+    background: var(--bg-panel);
+}

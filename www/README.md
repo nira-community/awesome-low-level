@@ -44,6 +44,14 @@ To add a page to the wiki, create a Markdown file somewhere under the root `docs
 
 If you move a file, remember to update both its entry in the table of contents and any other pages that link to it. Renaming a navigation label also requires some care: the website uses these labels to derive its URL hashes. To keep old links working, preserve the original label in `ORIGINAL_LABELS` in `scripts/toc.js`.
 
+### Translations
+
+English is the source of truth. Translated Markdown lives under `docs/translations/<language>/` with the same paths relative to `docs/`. Each locale also contains a `home.md` and a `labels.json` mapping canonical Markdown paths to localized navigation labels. The English README continues to define the navigation structure and stable URL hashes.
+
+The header language selector uses `?lang=ta` for Tamil, preserving the current page's hash. English remains the default. Internal navigation stays in the selected language. The translated pages are static, so no translation service or API key is needed to visit the site. A missing translated section falls back to English with a visible notice.
+
+When updating the English guide, update its corresponding translation and navigation label as needed. Keep code, link destinations, and source resource titles intact. Run the test suite to check coverage of all canonical pages. The deployment workflow already copies the entire `docs/` folder, including translations.
+
 ### Recommended creators
 
 The recommended creators section is populated from the YouTube handles listed in [recommended-creators.md](../docs/recommended-creators.md). To add a channel, you only need to add its handle in the following format:

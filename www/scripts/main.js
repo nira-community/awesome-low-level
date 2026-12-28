@@ -4,15 +4,20 @@ import { createCreatorDirectory, fetchCreatorMetadata } from "./creators.js";
 import { escapeHtml, isHeading } from "./dom-utils.js";
 import {
   fetchContributors,
+  fetchGuideJson,
   fetchLastUpdated,
   fetchMarkdown,
   fetchReadme,
   fetchRepoStats,
   getContentBase,
 } from "./github.js";
-import { parseReadme, parseSection } from "./markdown.js";
+import { parseHome, parseReadme, parseSection } from "./markdown.js";
 import { buildTocItems, createToc } from "./toc.js";
 import { createWikiPreview } from "./wiki-preview.js";
+import { getLanguage, languageUrl, translatedPath, translateUi } from "./i18n.js";
+
+const language = getLanguage(window.location.href);
+const t = (text) => translateUi(language, text);
 
 function getElement(id) {
   return document.getElementById(id);
@@ -31,6 +36,7 @@ const dom = {
   stats: getElement("cmStats"),
   contributors: getElement("cmContribs"),
   avatars: getElement("cmAvatars"),
+  languageSelect: getElement("languageSelect"),
 };
 
 const state = {
@@ -45,17 +51,26 @@ const state = {
   historyPath: "README.md",
 };
 
-const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "long" });
-const numberFormat = new Intl.NumberFormat(undefined, { notation: "compact" });
-const wikiPreview = createWikiPreview(dom.content);
+const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: "long" });
+const numberFormat = new Intl.NumberFormat(language, { notation: "compact" });
+const wikiPreview = createWikiPreview(dom.content, t);
 const noop = () => {};
 
 function loadSection(item) {
   if (!state.sectionCache.has(item.path)) {
-    const pending = fetchMarkdown(item.path)
-      .then((markdown) =>
-        parseSection(markdown, item, state.routesByPath, getContentBase()),
-      )
+    const parse = (markdown) => parseSection(markdown, item, state.routesByPath, getContentBase());
+    const pending = fetchMarkdown(translatedPath(item.path, language))
+      .then(parse)
+      .catch(async (error) => {
+        if (language === "en") throw error;
+        const section = parse(await fetchMarkdown(item.path));
+        for (const node of section.children) node.lang = "en";
+        const notice = document.createElement("p");
+        notice.className = "translation-notice";
+        notice.textContent = t("Translation unavailable. Showing the English version.");
+        section.firstElementChild.after(notice);
+        return section;
+      })
       .catch((error) => {
         state.sectionCache.delete(item.path);
         throw error;
@@ -83,21 +98,21 @@ function placeUpdated() {
   const meta = document.createElement("p");
   meta.className = "meta";
   meta.innerHTML =
-    `Last updated ${dateFormat.format(state.updatedAt)}` +
-    ` · <a href="${HISTORY_URL}${state.historyPath}" target="_blank" rel="noopener">history</a>`;
+    `${t("Last updated")} ${dateFormat.format(state.updatedAt)}` +
+    ` · <a href="${HISTORY_URL}${state.historyPath}" target="_blank" rel="noopener">${t("history")}</a>`;
 
   first.after(meta);
 }
 
 function showNodes(nodes) {
   dom.content.replaceChildren(...nodes.map((node) => node.cloneNode(true)));
-  addCodeCopyButtons(dom.content);
+  addCodeCopyButtons(dom.content, t);
   placeUpdated();
 }
 
 function setTocOpen(open) {
   dom.tocBox.classList.toggle("collapsed", !open);
-  dom.tocHide.textContent = open ? "hide" : "show";
+  dom.tocHide.textContent = t(open ? "hide" : "show");
   dom.tocHide.setAttribute("aria-expanded", open);
 }
 
@@ -154,7 +169,7 @@ async function renderSection(item, version) {
   }
 
   dom.crumbs.innerHTML = [
-    '<a href="#">Contents</a>',
+    `<a href="#">${t("Contents")}</a>`,
     ...trail.map(
       (parent) => `<a href="#${parent.id}">${escapeHtml(parent.text)}</a>`,
     ),
@@ -169,12 +184,12 @@ async function renderSection(item, version) {
   const prev = prevOf(item);
   const next = nextOf(item);
   dom.pager.innerHTML =
-    pagerLink("pager-prev", "← Previous", prev) +
-    pagerLink("pager-next", "Next →", next);
+    pagerLink("pager-prev", `← ${t("Previous")}`, prev) +
+    pagerLink("pager-next", `${t("Next")} →`, next);
   dom.pager.hidden = !prev && !next;
 
   window.scrollTo(0, 0);
-  dom.content.innerHTML = '<p class="status">Loading section…</p>';
+  dom.content.innerHTML = `<p class="status">${t("Loading section.")}</p>`;
   try {
     const [nodes, creatorMetadata] = await Promise.all([
       getSectionNodes(item),
@@ -187,7 +202,7 @@ async function renderSection(item, version) {
     }
     showNodes(nodes);
     if (creatorMetadata) {
-      createCreatorDirectory(dom.content, creatorMetadata);
+      createCreatorDirectory(dom.content, creatorMetadata, t, language);
     }
     const title = dom.content.firstElementChild;
     title.classList.add("view-title");
@@ -195,7 +210,7 @@ async function renderSection(item, version) {
     title.focus({ preventScroll: true });
   } catch (error) {
     if (version === state.routeVersion) {
-      renderError("Couldn't load this section right now.", error, route);
+      renderError(t("Couldn't load this section right now."), error, route);
     }
   }
 }
@@ -234,7 +249,7 @@ function renderStats(repo) {
   dom.stats.innerHTML = stats
     .map(
       ([count, label]) =>
-        `<span><b>${numberFormat.format(count)}</b> ${label}</span>`,
+        `<span><b>${numberFormat.format(count)}</b> ${t(label)}</span>`,
     )
     .join("");
   dom.stats.hidden = false;
@@ -252,7 +267,7 @@ function renderContributors(people) {
       'width="28" height="28" loading="lazy"></a>'
     );
   });
-  const linkLabel = people.length ? "all" : "View contributors";
+  const linkLabel = t(people.length ? "all" : "View contributors");
   links.push(
     `<a class="cm-more" href="${REPO_URL}/graphs/contributors" ` +
       `target="_blank" rel="noopener">${linkLabel} →</a>`,
@@ -283,20 +298,28 @@ function indexItems(items) {
   });
 }
 
-function render(markdown) {
+function render(markdown, localizedHome, labels = {}) {
   const { source, contents } = parseReadme(markdown, getContentBase());
   const items = buildTocItems(contents);
   if (!items.length) {
     throw new Error("The README has no guide pages.");
   }
-  state.source = source;
+  state.source = localizedHome ? parseHome(localizedHome, getContentBase()) : source;
+  const localizeItems = (entries) => {
+    for (const item of entries) {
+      if (typeof labels[item.path] === "string") item.text = labels[item.path];
+      localizeItems(item.children);
+    }
+  };
+  localizeItems(items);
   state.itemsById.clear();
   indexItems(items);
 
   dom.tocBox.hidden = false;
   state.toc = createToc(items, (expanded) => {
-    dom.tocExpandAll.textContent = expanded ? "collapse all" : "expand all";
-  });
+    dom.tocExpandAll.dataset.expanded = String(expanded);
+    dom.tocExpandAll.textContent = t(expanded ? "collapse all" : "expand all");
+  }, language);
   dom.tocExpandAll.hidden = !state.toc.hasBranches;
   dom.toc.replaceChildren(state.toc.el);
 
@@ -305,9 +328,22 @@ function render(markdown) {
 
 async function loadReadme() {
   try {
-    render(await fetchReadme());
+    const markdown = await fetchReadme();
+    if (language === "en") return render(markdown);
+    const [home, labels] = await Promise.all([
+      fetchMarkdown(translatedPath("README.md", language)).catch(() => null),
+      fetchGuideJson(`docs/translations/${language}/labels.json`).catch(() => ({})),
+    ]);
+    render(markdown, home, labels);
+    if (!home) {
+      const notice = document.createElement("p");
+      notice.className = "translation-notice";
+      notice.textContent = t("Translation unavailable. Showing the English version.");
+      state.source.firstElementChild.after(notice);
+      if (!state.lastRoute) renderHome();
+    }
   } catch (error) {
-    renderError("Couldn't load the guide right now.", error, loadReadme);
+    renderError(t("Couldn't load the guide right now."), error, loadReadme);
   }
 }
 
@@ -315,20 +351,38 @@ function renderError(message, error, retry) {
   dom.content.innerHTML =
     `<p class="error">${escapeHtml(message)}<br>` +
     `<small>${escapeHtml(error.message)}</small><br>` +
-    '<button type="button" id="retry">Try again</button></p>';
+    `<button type="button" id="retry">${t("Try again")}</button></p>`;
   getElement("retry").addEventListener("click", retry, { once: true });
 }
 
 function init() {
   window.history.scrollRestoration = "manual";
   document.title = REPO.name;
+  document.documentElement.lang = language;
+  dom.languageSelect.value = language;
+  dom.languageSelect.addEventListener("change", () => {
+    window.location.assign(languageUrl(window.location.href, dom.languageSelect.value));
+  });
+  if (language !== "en") {
+    for (const selector of [".source-link", "#tocBox .box-title", "#tocExpandAll", "#tocHide", "#community .box-title", ".cm-primary", ".cm-label", ".cm-links a"]) {
+      document.querySelectorAll(selector).forEach((node) => { node.textContent = t(node.textContent.trim()); });
+    }
+    dom.content.querySelector(".status").textContent = t("Loading guide.");
+    document.querySelector(".cm-actions .cm-btn:not(.cm-primary)").textContent = t("Star on GitHub");
+    dom.tocBox.setAttribute("aria-label", t("Contents"));
+    dom.community.setAttribute("aria-label", t("Community"));
+    dom.languageSelect.setAttribute("aria-label", "Wiki language / விக்கி மொழி");
+    dom.crumbs.setAttribute("aria-label", t("Breadcrumb"));
+    dom.pager.setAttribute("aria-label", t("Section navigation"));
+    document.querySelector(".footer-inner p").innerHTML = 'இந்த project <strong>CC0 1.0 Universal</strong> license-ல் வெளியிடப்பட்டுள்ளது. சட்டப்படி சாத்தியமான இடங்களில் இதன் content public domain-ல் உள்ளது.';
+  }
 
   dom.tocHide.addEventListener("click", () => {
     setTocOpen(dom.tocBox.classList.contains("collapsed"));
   });
 
   dom.tocExpandAll.addEventListener("click", () => {
-    const open = dom.tocExpandAll.textContent === "expand all";
+    const open = dom.tocExpandAll.dataset.expanded !== "true";
     state.toc.expandAll(open);
   });
 

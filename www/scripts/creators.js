@@ -219,7 +219,7 @@ export function matchesCreator(creator, query, topic) {
   return matchesTopic && words.every((word) => content.includes(word));
 }
 
-function createCreatorCard(creator, index, onTopicSelect) {
+function createCreatorCard(creator, index, onTopicSelect, t, language) {
   const card = document.createElement('li');
   card.className = 'creator-card';
   const link = creator.link.cloneNode(true);
@@ -250,13 +250,13 @@ function createCreatorCard(creator, index, onTopicSelect) {
     const more = document.createElement('button');
     more.type = 'button';
     more.className = 'creator-description-toggle';
-    more.textContent = 'Learn more';
+    more.textContent = t('Learn more');
     more.setAttribute('aria-expanded', 'false');
     more.setAttribute('aria-controls', description.id);
     more.addEventListener('click', () => {
       const expanded = description.classList.toggle('is-expanded');
       more.setAttribute('aria-expanded', String(expanded));
-      more.textContent = expanded ? 'Show less' : 'Learn more';
+      more.textContent = t(expanded ? 'Show less' : 'Learn more');
     });
     card.append(description, more);
   }
@@ -269,7 +269,7 @@ function createCreatorCard(creator, index, onTopicSelect) {
     tag.type = 'button';
     tag.className = 'creator-tag';
     tag.textContent = topic;
-    tag.setAttribute('aria-label', `Filter by ${topic}`);
+    tag.setAttribute('aria-label', language === 'ta' ? `${topic} மூலம் filter பண்ணுங்க` : `Filter by ${topic}`);
     tag.addEventListener('click', () => {
       onTopicSelect(topic);
     });
@@ -281,7 +281,7 @@ function createCreatorCard(creator, index, onTopicSelect) {
   return card;
 }
 
-export function createCreatorDirectory(root, metadata = {}) {
+export function createCreatorDirectory(root, metadata = {}, t = (text) => text, language = 'en') {
   const list = root.querySelector('ul');
   const links = Array.from(list?.querySelectorAll('li > a') || []);
   if (!links.length) {
@@ -297,7 +297,7 @@ export function createCreatorDirectory(root, metadata = {}) {
   });
   if (!creators.length) {
     const status = document.createElement('p');
-    status.textContent = 'YouTube creator information is unavailable.';
+    status.textContent = t('YouTube creator information is unavailable.');
     list.before(status);
     return;
   }
@@ -307,17 +307,17 @@ export function createCreatorDirectory(root, metadata = {}) {
   directory.innerHTML = `
     <div class="creator-controls">
       <label>
-        Search creators
-        <input type="search" placeholder="Name or topic" autocomplete="off">
+        ${t('Search creators')}
+        <input type="search" placeholder="${t('Name or topic')}" autocomplete="off">
       </label>
       <label>
-        Filter by wiki tag
-        <select><option value="">All wiki tags</option></select>
+        ${t('Filter by wiki tag')}
+        <select><option value="">${t('All wiki tags')}</option></select>
       </label>
     </div>
     <p class="creator-count" role="status"></p>
     <ul class="creator-grid"></ul>
-    <p class="creator-empty" hidden>No creators match your search.</p>
+    <p class="creator-empty" hidden>${t('No creators match your search.')}</p>
   `;
 
   const search = directory.querySelector('input');
@@ -338,7 +338,7 @@ export function createCreatorDirectory(root, metadata = {}) {
     createCreatorCard(creator, index, (topic) => {
       select.value = normalize(topic);
       update();
-    }),
+    }, t, language),
   );
   grid.append(...cards);
 
@@ -351,7 +351,7 @@ export function createCreatorDirectory(root, metadata = {}) {
         visible++;
       }
     }
-    count.textContent = `Showing ${visible} of ${creators.length} creators`;
+    count.textContent = language === 'ta' ? `${creators.length} creators-ல் ${visible} பேர் காட்டப்படுகிறாங்க` : `Showing ${visible} of ${creators.length} creators`;
     empty.hidden = visible !== 0;
   }
 
@@ -361,7 +361,7 @@ export function createCreatorDirectory(root, metadata = {}) {
   list.replaceWith(directory);
   if (creators.length < links.length) {
     const status = document.createElement('p');
-    status.textContent = 'Some channels could not be loaded from YouTube.';
+    status.textContent = t('Some channels could not be loaded from YouTube.');
     const fallback = document.createElement('ul');
     const loaded = new Set(creators.map((creator) => creator.link));
     for (const link of links) {

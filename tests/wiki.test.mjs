@@ -22,6 +22,7 @@ test("every wiki page appears exactly once in the README navigation", () => {
   const actual = pages.map(({ path }) => path).sort();
   const expected = markdownFiles(join(root, "docs"))
     .map((path) => relative(root, path).replaceAll("\\", "/"))
+    .filter((path) => !path.startsWith("docs/translations/"))
     .sort();
   assert.deepEqual(actual, expected);
 

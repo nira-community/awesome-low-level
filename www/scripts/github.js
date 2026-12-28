@@ -36,6 +36,12 @@ export function fetchMarkdown(path) {
   return fetchMarkdownFrom(contentBase, path);
 }
 
+export async function fetchGuideJson(path) {
+  const response = await fetch(new URL(path, contentBase), { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
+  return response.json();
+}
+
 export function getContentBase() {
   return contentBase ?? RAW_BASE;
 }

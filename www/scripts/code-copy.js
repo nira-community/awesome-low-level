@@ -38,7 +38,7 @@ export async function copyCode(text, clipboard = globalThis.navigator?.clipboard
   }
 }
 
-export function addCodeCopyButtons(root) {
+export function addCodeCopyButtons(root, t = (text) => text) {
   const doc = root.ownerDocument;
   for (const code of root.querySelectorAll("pre > code")) {
     const pre = code.parentElement;
@@ -50,8 +50,8 @@ export function addCodeCopyButtons(root) {
     const button = doc.createElement("button");
     button.type = "button";
     button.className = "code-copy";
-    button.setAttribute("aria-label", "Copy code");
-    setCopyState(button, "copy", "Copy code");
+    button.setAttribute("aria-label", t("Copy code"));
+    setCopyState(button, "copy", t("Copy code"));
 
     const status = doc.createElement("span");
     status.className = "code-copy-status";
@@ -66,15 +66,15 @@ export function addCodeCopyButtons(root) {
       status.textContent = "";
       try {
         await copyCode(code.textContent);
-        setCopyState(button, "copied", "Copied!");
-        status.textContent = "Code copied to clipboard.";
+        setCopyState(button, "copied", t("Copied!"));
+        status.textContent = t("Code copied to clipboard.");
       } catch {
-        setCopyState(button, "failed", "Copy failed. Try again.");
-        status.textContent = "Could not copy code. Select the code to copy it manually.";
+        setCopyState(button, "failed", t("Copy failed. Try again."));
+        status.textContent = t("Could not copy code. Select the code to copy it manually.");
       } finally {
         pending = false;
         resetTimer = setTimeout(() => {
-          setCopyState(button, "copy", "Copy code");
+          setCopyState(button, "copy", t("Copy code"));
           status.textContent = "";
         }, 2500);
       }

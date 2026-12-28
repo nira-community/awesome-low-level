@@ -69,7 +69,7 @@ function setExpanded(node, open) {
   node.lastElementChild.hidden = !open;
 }
 
-function buildList(items, registry, branches) {
+function buildList(items, registry, branches, language) {
   const list = document.createElement("ul");
 
   items.forEach((item) => {
@@ -88,10 +88,10 @@ function buildList(items, registry, branches) {
       toggle.type = "button";
       toggle.className = "toc-toggle";
       toggle.innerHTML = CHEVRON;
-      toggle.setAttribute("aria-label", `Toggle ${item.text} subsections`);
+      toggle.setAttribute("aria-label", language === "ta" ? `${item.text} துணைப் பக்கங்கள்` : `Toggle ${item.text} subsections`);
       node.querySelector(".toc-spacer").replaceWith(toggle);
 
-      const sub = buildList(item.children, registry, branches);
+      const sub = buildList(item.children, registry, branches, language);
       sub.className = "toc-children";
       node.classList.add("has-children");
       node.append(sub);
@@ -105,10 +105,10 @@ function buildList(items, registry, branches) {
   return list;
 }
 
-export function createToc(items, onExpansionChange) {
+export function createToc(items, onExpansionChange, language = "en") {
   const registry = new Map();
   const branches = [];
-  const el = buildList(items, registry, branches);
+  const el = buildList(items, registry, branches, language);
   let currentEntry = null;
   let highlighted = [];
 
