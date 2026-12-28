@@ -1,9 +1,9 @@
 #### இரண்டும் எங்கு ஒன்றிணைகின்றன?
 
-Game-இல் rendering loop memory-இல் இருந்து data வருவதற்காக அதிக நேரம் காத்திருக்கிறது என வைத்துக்கொள்வோம். Data எப்படி அமைந்துள்ளது என்று மாற்றி CPU cache-இல் அதிக data கிடைக்க வைக்க முயற்சி செய்யலாம். Game itself systems software இல்லை; ஆனால் இந்த optimization low-level programming தான்.
+ஒரு game-இன் rendering loop-இல் CPU data வருவதற்காக அதிக நேரம் காத்திருக்கிறது என வைத்துக்கொள்வோம். Data-வை memory-இல் வேறு விதமாக அமைத்தால் CPU cache-இலிருந்து அதிகமான data-வைப் பெற முடியும். Game பொதுவாக systems software என வகைப்படுத்தப்படுவதில்லை. ஆனால் அதில் நாம் செய்யும் இந்த optimization low-level programming ஆகும்.
 
-Database server அல்லது [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization)-ஐ எடுத்துக்கொள்ளுங்கள். மற்ற software பயன்படுத்த services கொடுப்பது இவற்றின் வேலை. CPU instructions, hardware registers-ஐ நேரடியாகக் கையாளாமல் நிறைய பகுதிகள் எழுத முடியும்; ஆனாலும் அந்த பகுதிகள் ஒரு system-இன் பகுதிகளாக தான் உருவாக்கப்படுகிறது.
+மாறாக database server அல்லது [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization) மற்ற software பயன்படுத்தக்கூடிய services-ஐ வழங்குகின்றன. அவற்றின் code பெரும்பாலும் hardware registers அல்லது CPU instructions-ஐ நேரடியாகக் கையாளாமல் இருக்கலாம். இருந்தாலும் மற்ற software சார்ந்திருக்கும் system-ஐ உருவாக்குவதால் இது systems programming ஆகும்.
 
-Kernel, device driver, device-ஐ control செய்யும் firmware-இல் இந்த இரண்டு துறைகளும் சந்திக்கிறது. Hardware-உடன் நேரடியாக interact செய்யும் அதே software மற்ற programs-க்காக resources-ஐ manage செய்யலாம்.
+Kernel, device driver அல்லது ஒரு சாதனத்தைக் கட்டுப்படுத்தும் firmware ஆகியவற்றில் இந்த இரண்டு துறைகளும் சந்திக்கின்றன. இவை hardware-உடன் நேரடியாக வேலை செய்வதோடு மற்ற programs-க்குத் தேவையான resources-ஐயும் நிர்வகிக்கலாம்.
 
-அதனால் high-level program-க்கு நடுவில் சில low-level routines இருப்பது சாதாரணம். முழு project-க்கும் ஒரே label கொடுக்க வேண்டியதில்லை.
+எனவே ஒரு high-level program-இன் குறிப்பிட்ட பகுதிகளில் மட்டும் low-level code எழுதுவதும் இயல்பானது. முழு project-ஐயும் இந்த இரண்டு வகைகளில் ஏதாவது ஒன்றில் சேர்க்க வேண்டியதில்லை.

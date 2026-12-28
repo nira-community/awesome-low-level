@@ -1,12 +1,12 @@
 ### C programs-ஐ build & debug செய்வது
 
-C program எழுதும்போது பொதுவாக இரண்டு வகையான சிக்கல் வரும். Build ஆகும் போதே ஒரு தவறு வரலாம்; executable கிடைக்காது. இல்லையெனில் build success, ஆனால் run செய்யும்போது எதிர்பார்த்தபடி program வேலை செய்யாது. IDE பயன்படுத்திப் பழகியிருந்தாலும் terminal-இல் compiler, debugger-ஐ நேரடியாகப் பயன்படுத்தத் தெரிந்திருந்தால் இரண்டையும் புரிந்துகொள்ள உதவும்.
+C program வேலை செய்யாதபோது இரண்டு விதமான நிலைகள் ஏற்படலாம். Build-இல் தவறு ஏற்பட்டு executable கிடைக்காமல் போகலாம். அல்லது executable கிடைத்தாலும் அதை இயக்கும்போது எதிர்பார்த்தபடி வேலை செய்யாமல் இருக்கலாம். IDE பயன்படுத்தினாலும் terminal-இல் compiler மற்றும் debugger-ஐ நேரடியாகப் பயன்படுத்தத் தெரிந்துகொள்வது இந்த இரண்டு பிரச்சினைகளையும் புரிந்துகொள்ள உதவும்.
 
-#### Source Code-இல் இருந்து Program வரை
+#### Source code-இலிருந்து executable வரை
 
-C program build செய்யும்போது நேரடியாக executable கிடைப்பதில்லை; நடுவில் சில stages இருக்கிறது. முதலில் [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) `#include` போன்ற directives-ஐ process செய்யும். அதன் பிறகு compiler source-இல் இருந்து assembly generate செய்யும். Assembler அதை object file-ஆக மாற்றும். கடைசியாக [linker](https://en.wikipedia.org/wiki/Linker_(computing)) object files, required libraries-ஐ சேர்த்து executable உருவாக்கும்.
+C source code நேரடியாக executable-ஆக மாறுவதில்லை. முதலில் [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) `#include` போன்ற directives-ஐச் செயல்படுத்துகிறது. பின்னர் compiler அந்த code-ஐ assembly-ஆக மாற்றுகிறது. Assembler assembly-ஐ object file-ஆக மாற்றுகிறது. இறுதியில் [linker](https://en.wikipedia.org/wiki/Linker_(computing)) தேவையான object files மற்றும் libraries-ஐ இணைத்து executable உருவாக்குகிறது.
 
-கீழே GCC commands Unix-like terminal-க்கானவை. Windows-இல் WSL அல்லது பொருத்தமான GCC toolchain பயன்படுத்தலாம். `main.c`-இல் சிறிய C program save செய்து தொடங்குங்கள்:
+கீழே உள்ள GCC commands Unix-like terminal-க்கானவை. Windows-இல் WSL அல்லது பொருத்தமான GCC toolchain பயன்படுத்தலாம். முதலில் சிறிய C program-ஐ `main.c` என்ற file-இல் சேமியுங்கள்:
 
 ```c
 #include <stdio.h>
@@ -26,22 +26,22 @@ gcc main.o -o main       # link the executable
 ./main
 ```
 
-பொதுவாக `gcc main.c -o main` மூலம் இதே program-ஐ build செய்யலாம். ஆனால் தனித்தனி stages என்ன generate செய்கிறது என்று intermediate files-ஐ பார்த்துப் புரிந்துகொள்ளலாம். குறிப்பாக [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md)-இல் இருந்த assembly பற்றி பாருங்கள்.
+பொதுவாக `gcc main.c -o main` என்ற ஒரே command மூலம் இதே program-ஐ build செய்யலாம். தனித்தனி stages உருவாக்கும் files-ஐப் பார்த்தால் ஒவ்வொரு கட்டத்திலும் என்ன நடக்கிறது என்று தெரியும். குறிப்பாக [Compiler உருவாக்கும் assembly-ஐப் படிப்பது](3-assembly/read-what-the-compiler-writes.md) பகுதியில் உள்ள assembly-ஐப் பாருங்கள்.
 
-Error எந்த stage-இல் வருகிறது என்று தெரிந்தால் எதைப் பார்க்க வேண்டும் என்று புரியும். Function declare செய்து code-இல் call செய்தால் compiler-க்கு அந்த call compile செய்யத் தேவையான info இருக்கலாம். ஆனால் linker அந்த function-இன் உண்மையான definition object file அல்லது library-இல் கண்டுபிடிக்க வேண்டும். கிடைக்காவிட்டால் source compile ஆனாலும் linker error வரும். Build success ஆகி program தவறாக behave செய்கிறது என்றால் execution நேரத்தில் என்ன நடக்கிறது என்று பார்க்க வேண்டும்.
+Error எந்த stage-இல் ஏற்பட்டது என்று தெரிந்தால் எங்கு தேட வேண்டும் என்று புரியும். உதாரணமாக ஒரு function-ஐ declare செய்து call செய்துள்ளீர்கள் என்றால் compiler அந்த call-ஐ compile செய்ய போதுமான தகவல் பெற்றிருக்கலாம். ஆனால் function-இன் உண்மையான definition object file அல்லது library-இல் உள்ளதா என்று linker கண்டறிய வேண்டும். அது கிடைக்காவிட்டால் source compile ஆனாலும் linker error வரும். Build வெற்றியடைந்தும் output தவறாக இருந்தால் program இயங்கும்போது என்ன நடக்கிறது என்று ஆய்வு செய்ய வேண்டும்.
 
-#### Code-ஐ Debug செய்வது
+#### Code-ஐ debug செய்வது
 
-Code-இல் பல இடத்தில் values print செய்து program என்ன செய்கிறது என்று பார்க்கலாம். ஆனால் சிக்கல் complex ஆகும்போது நிறைய print statements சேர்க்காம ஒரு குறிப்பிட்ட instruction அல்லது source line-இல் program pause செய்துவிட்டு state inspect செய்ய வேண்டும் என்று தோன்றலாம். Debugger இதற்கு உதவும். [call stack](https://en.wikipedia.org/wiki/Call_stack)-ம் பார்க்கலாம்; program crash ஆன function வரை எந்த calls வழியாக வந்தது என்று கண்டுபிடிக்கலாம்.
+Program என்ன செய்கிறது என்று கண்டறிய பல இடங்களில் values print செய்யலாம். ஆனால் பெரிய பிரச்சினையைக் கண்டறிய ஒவ்வொரு இடத்திலும் print statement எழுதுவதைவிட குறிப்பிட்ட instruction அல்லது source line-இல் program-ஐ நிறுத்தி அதன் state-ஐ ஆய்வு செய்வது உதவும். Debugger இதைச் செய்ய அனுமதிக்கிறது. [call stack](https://en.wikipedia.org/wiki/Call_stack) மூலம் எந்த function calls வழியாக program crash ஆன இடத்திற்கு வந்தது என்பதை அறியலாம்.
 
-Debug information-உடன் program-ஐ compile செய்து GDB தொடங்குங்கள்:
+Debug information சேர்த்து program-ஐ compile செய்து GDB தொடங்குங்கள்:
 
 ```bash
 gcc -std=c17 -Wall -Wextra -g -O0 main.c -o main
 gdb ./main
 ```
 
-GDB-க்குள்ள இந்த commands முயற்சி செய்யுங்கள்:
+GDB-இல் பின்வரும் commands பயன்படுத்திப் பாருங்கள்:
 
 ```text
 break main
@@ -51,9 +51,9 @@ print total
 quit
 ```
 
-Breakpoint காரணமாக `main`-இல் GDB நிறுத்தும். `next` மூலம் ஒவ்வொரு statement-ஆக execute செய்து `total` assignment முடிந்ததும் `print` மூலம் variable value inspect செய்யலாம். Calculation-ஐ மாற்றி rebuild செய்து இதே steps திரும்பிப் பாருங்கள்.
+Breakpoint காரணமாக GDB `main`-இல் program-ஐ நிறுத்தும். `next` மூலம் ஒவ்வொரு statement-ஆக இயக்கி `total`-க்கு மதிப்பு கொடுக்கும் statement முடியும் வரை செல்லுங்கள். `print` மூலம் variable-இன் மதிப்பைப் பாருங்கள். Calculation-ஐ மாற்றி rebuild செய்து இதே முறையில் சோதியுங்கள்.
 
-> Bug fix செய்ததும் அதே input மீண்டும் test செய்யுங்கள். Empty input, ஒரு element மட்டும், program handle செய்ய வேண்டிய largest value போன்ற cases-ஐயும் test செய்யுங்கள். அந்த cases-ஐ tests-ஆக வைத்துக்கொண்டால் அதே bug மீண்டும் வந்தாலும் கண்டுபிடிக்கலாம். Warnings, sanitizers பற்றி [How to Stay Safe in C](../fundamentals/c/safety.md)-இல் இருக்கிறது.
+> Bug சரிசெய்த பிறகு அதே input-ஐ மீண்டும் சோதியுங்கள். Empty input, ஒரு element மட்டும், program கையாள வேண்டிய அதிகபட்ச value போன்ற cases-ஐயும் சோதியுங்கள். அவற்றை tests-ஆக வைத்திருந்தால் அதே தவறு மீண்டும் ஏற்பட்டால் கண்டுபிடிக்கலாம். Warnings மற்றும் sanitizers பற்றி [C-இல் பாதுகாப்பாக code எழுதுவது எப்படி?](../fundamentals/c/safety.md) பகுதியில் படிக்கலாம்.
 
 **Resources**
 

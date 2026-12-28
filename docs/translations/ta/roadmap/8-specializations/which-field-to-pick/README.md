@@ -1,7 +1,7 @@
 ### எந்தத் துறையைத் தேர்வு செய்வது?
 
-Low-level programming புதியவராக இருந்தால் எந்தத் துறைக்கு செல்ல வேண்டும் என்று முடிவு செய்வது கடினம்தான். பல துறைகள் ஒரே languages, கருத்துகள் பயன்படுத்துவதால் நிறைய similarities தெரியும். இந்த stage-இல் ஒரு துறையை மட்டும் தேர்வு செய்ய வேண்டிய அவசியமில்லை. என்ன explore செய்யலாம் என்று யோசிக்க இந்த விஷயங்களைப் பாருங்கள்:
+Low-level programming-க்கு புதியவராக இருந்தால் எந்தத் துறையைத் தேர்வு செய்வது என்று தெரியாமல் இருக்கலாம். காரணம் பல துறைகளில் ஒரே languages மற்றும் concepts பயன்படுகின்றன. ஆரம்பத்திலேயே ஒரு துறையை முடிவு செய்ய வேண்டியதில்லை. கீழே உள்ள விஷயங்களைச் சிந்தித்துப் பாருங்கள்:
 
-- [Programming languages](following-the-language-you-like.md): உங்களுக்குப் பிடித்த language அதிகம் பயன்படும் துறைகள்.
-- [Working directly with hardware](following-how-close-you-want-to-be-to-hardware.md): hardware registers, peripherals-உடன் வேலை பிடிக்கிறதா, இல்லை OS interfaces பயன்படுத்தி software எழுதுவது பிடிக்கிறதா?
-- [Projects and interests](following-your-interests.md): பிடித்த துறையில் சிறிய project செய்து பாருங்கள்.
+- [Programming மொழிகள்](following-the-language-you-like.md): உங்களுக்குப் பிடித்த மொழியில் பொதுவாக என்ன software எழுதுகிறார்கள் என்று பாருங்கள்.
+- [Hardware-உடன் நேரடியாக வேலை செய்வது](following-how-close-you-want-to-be-to-hardware.md): hardware registers மற்றும் peripherals-ஐ நேரடியாகக் கையாள விரும்புகிறீர்களா அல்லது OS interfaces மூலம் software உருவாக்க விரும்புகிறீர்களா?
+- [Projects மற்றும் ஆர்வங்கள்](following-your-interests.md): ஆர்வமுள்ள துறையில் சிறிய project ஒன்றை உருவாக்கிப் பாருங்கள்.

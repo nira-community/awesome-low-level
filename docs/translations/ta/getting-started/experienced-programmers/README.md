@@ -1,12 +1,12 @@
 ### ஏற்கனவே program எழுதத் தெரிந்திருந்தால்
 
-நீங்கள் CS, IT, EEE அல்லது இன்னொரு technical துறையில் படிப்பவராக இருக்கலாம். இல்லையெனில் சொந்தமாக Python, Java, C# போன்ற languages கற்றுக்கொண்டு applications எழுதியிருக்கலாம்.
+நீங்கள் Computer Science, IT, EEE போன்ற துறைகளில் படிப்பவராக இருக்கலாம். அல்லது சொந்தமாக Python, Java, C# போன்ற மொழிகளைக் கற்று applications எழுதியிருக்கலாம்.
 
-எந்த பின்னணியாக இருந்தாலும் variables, loops, functions அனைத்தையும் முதலில் இருந்து மீண்டும் படிக்க வேண்டியதில்லை. ஒரு சிக்கலை பிரித்து code-ஆக எழுதும் திறன் ஏற்கனவே உங்களிடம் இருக்கிறது.
+உங்களுடைய பின்னணி எதுவாக இருந்தாலும் ஏற்கனவே தெரிந்த variables, loops, functions போன்றவற்றை முதலில் இருந்து மீண்டும் கற்றுக்கொள்ள வேண்டியதில்லை. ஒரு பிரச்சினையைப் பிரித்து code மூலம் தீர்ப்பது உங்களுக்குத் தெரிந்திருப்பதே நல்ல தொடக்கம்.
 
-இதுவரை பயன்படுத்திய language பல விவரங்களை உங்களுக்காக handle செய்திருக்கலாம். C-இல் control structures பழக்கமாக இருக்கும்; ஆனால் function-க்கு address அனுப்புவது ஏன், பயன்படுத்திய memory-ஐ ஏன் free செய்ய வேண்டும் போன்ற புதிய கேள்விகள் வரும். அந்த வித்தியாசங்களுக்கு நேரம் கொடுங்கள்.
+ஆனால் இதுவரை பயன்படுத்திய மொழி memory தொடர்பான பல வேலைகளை உங்களுக்காகச் செய்திருக்கலாம். C-இல் loop மற்றும் condition புரிந்தாலும் function-க்கு ஏன் ஒரு address அனுப்ப வேண்டும், வேலை முடிந்ததும் memory-ஐ ஏன் விடுவிக்க வேண்டும் போன்றவை புதிதாக இருக்கலாம். இந்த வேறுபாடுகளைக் கற்பதில் கவனம் செலுத்துங்கள்.
 
-- [Learn what C adds](learn-what-c-adds.md): pointers, addresses, manual memory management.
-- [Think beyond objects](think-beyond-objects.md): data, behavior-ஐ தனித்தனியாக யோசிப்பது; data memory-இல் எப்படி இருக்கிறது என்று கவனிப்பது.
+- [C-இல் கூடுதலாக என்ன கிடைக்கிறது?](learn-what-c-adds.md): pointers, memory addresses, manual memory management.
+- [Objects-ஐத் தாண்டி யோசிப்பது](think-beyond-objects.md): data-வும் அதைக் கையாளும் operations-உம் தனித்தனியாக இருப்பதன் நன்மை, data memory-இல் அமைந்திருக்கும் முறை.
 
-அதன் பிறகு [roadmap](../../roadmap/README.md)-இல் உங்களுக்கு தெரியாத hardware, computer fundamentals தலைப்புகளை படிக்கலாம்.
+பின்னர் [roadmap](../../roadmap/README.md) மூலம் இன்னும் படிக்காத hardware மற்றும் computer fundamentals தலைப்புகளைத் தெரிந்துகொள்ளலாம்.

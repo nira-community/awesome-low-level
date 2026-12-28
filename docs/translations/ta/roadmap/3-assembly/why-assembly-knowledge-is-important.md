@@ -1,13 +1,13 @@
 ### Assembly தெரிந்திருப்பது ஏன் முக்கியம்?
 
-C போன்ற compiled language-இல் machine instructions generate செய்யும் வேலையை compiler-அருகில் விடுகிறோம். Source-இல் ஒரு operation-ஐ எப்படி எழுதினோமோ அப்படியே instructions generate ஆகும் என்று இல்லை. Assembly படிக்கத் தெரிந்தால் operation எப்படி implement ஆகியுள்ளது, function arguments எப்படி செல்கிறது, எப்போது memory access ஆகிறது என்பதைக் காணலாம்.
+C போன்ற compiled language-இல் நாம் எழுதும் code-ஐ compiler machine instructions-ஆக மாற்றுகிறது. Code-இல் ஒரு operation எப்படி எழுதப்பட்டுள்ளது என்பதை மட்டும் வைத்து machine அதையே அந்த முறையில் செய்யும் என்று கூற முடியாது. Assembly படிக்கத் தெரிந்தால் operation உண்மையில் எவ்வாறு நடைபெறுகிறது, functions-க்கு values எப்படி அனுப்பப்படுகின்றன, memory எப்போது அணுகப்படுகிறது என்பதைக் காண முடியும்.
 
-Performance-இல் இது நன்றாக தெரிய வரும். [this Stack Overflow discussion](https://stackoverflow.com/questions/11227809/why-is-conditional-processing-of-a-sorted-array-faster-than-of-an-unsorted-array)-இல் sorted array process செய்வது unsorted array-வை விட மிகவும் வேகமாக இருந்தது. இரண்டிலும் ஒரே values, கிட்டத்தட்ட ஒரே task தான். அப்போது நேரத்தில் ஏன் வித்தியாசம் வருகிறது?
+Performance-ஐப் புரிந்துகொள்வதற்கு [இந்த Stack Overflow விவாதம்](https://stackoverflow.com/questions/11227809/why-is-conditional-processing-of-a-sorted-array-faster-than-of-an-unsorted-array) ஒரு நல்ல உதாரணம். அதில் வரிசைப்படுத்தப்பட்ட array-ஐ process செய்வது வரிசைப்படுத்தப்படாத array-ஐவிட மிகவும் வேகமாக இருந்தது. இரண்டு arrays-இலும் ஒரே values உள்ளன; program செய்யும் வேலையும் ஒன்றே. அப்படியானால் வேகத்தில் ஏன் வித்தியாசம் ஏற்படுகிறது?
 
-அதற்கு முக்கியக் காரணங்களில் ஒன்று [branch prediction](https://en.wikipedia.org/wiki/Branch_predictor). CPU ஒரு branch எந்தப் பக்கம் செல்லும் என்று predict செய்து result வரும் வரை காத்திருக்காமல் instructions execute செய்ய ஆரம்பிக்கலாம். Prediction தவறானால் அந்த வேலையில் ஒரு பகுதியை discard செய்ய வேண்டி வரும்.
+இதற்கான முக்கிய காரணங்களில் ஒன்று [branch prediction](https://en.wikipedia.org/wiki/Branch_predictor). ஒரு branch-இன் நிபந்தனை உண்மையா பொய்யா என்று முடிவு கிடைக்கும் வரை காத்திருக்காமல், CPU எந்தப் பாதையில் program செல்லும் என்று கணித்து instructions இயக்கத் தொடங்கலாம். அந்தக் கணிப்பு தவறாக இருந்தால் ஏற்கனவே செய்த சில வேலைகளைத் தவிர்த்துவிட்டு சரியான பாதையில் தொடர வேண்டும்.
 
-Compiler optimization செய்தால் data-dependent branch-ஏ generate ஆன assembly-இல் இல்லாமல் போகலாம். C source மட்டும் பார்த்து என்ன நடந்திருக்கும் என்று ஊகிப்பதை விட assembly, computer architecture தெரிந்துகொண்டால் உண்மையான output-ஐ investigate செய்யலாம்.
+Compiler optimization காரணமாக data-வைச் சார்ந்த branch அந்த assembly-இல் இல்லாமலேயே போகலாம். எனவே C source-ஐ மட்டும் பார்த்து performance பற்றி முடிவு செய்வதைவிட assembly மற்றும் computer architecture தெரிந்திருந்தால் உண்மையில் என்ன நடக்கிறது என்று கண்டறிய முடியும்.
 
-Debugging-இலும் assembly பயன்படும். Program crash ஆனால் invalid memory address-ஐ access செய்யும் instruction-இல் வந்து நிற்கலாம். அந்த instruction என்ன செய்கிறது என்று தெரிந்தால் original code-இல் எங்கு தவறு நடந்திருக்கும் என்று கண்டுபிடிக்க உதவும்.
+Debugging-க்கும் assembly உதவும். Program crash ஆகும்போது செல்லுபடியாகாத memory address-ஐ அணுகும் instruction ஒன்றைக் காணலாம். அந்த instruction எதைச் செய்ய முயல்கிறது என்று புரிந்தால் தவறான address எங்கிருந்து வந்தது என்று source code-இல் தேட எளிதாகும்.
 
-Assembly-இல் பெரிய programs எழுதத் தெரிந்திருக்க வேண்டியதில்லை. Low-level programming-இல் பல வேலைகளுக்கு [read what the compiler generates](read-what-the-compiler-writes.md), instructions என்ன செய்கிறது என்று புரிந்துகொள்வதே பயனுள்ள skill.
+Assembly-இல் முழு programs எழுதத் திறமை பெற்றிருக்க வேண்டும் என்ற கட்டாயமில்லை. பல low-level வேலைகளில் [read what the compiler generates](read-what-the-compiler-writes.md) மற்றும் instructions என்ன செய்கின்றன என்று புரிந்துகொள்ளும் திறனே பயனுள்ளதாக இருக்கும்.

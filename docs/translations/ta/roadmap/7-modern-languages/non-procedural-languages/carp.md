@@ -1,6 +1,6 @@
 #### Carp
 
-Carp, games போன்ற performance முக்கியமான applications-ஐ மனதில் வைத்து design செய்யப்பட்ட ஒரு [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)). Lisp-இன் functional style-ஐயும் Rust-இல் இருந்து memory management யோசனைகளையும் சேர்த்துள்ளது. Program resources-ஐ கையாளுவதற்கு இது ஒரு வேறு விதமான approach.
+Carp என்பது games போன்ற performance முக்கியமான applications-க்காக வடிவமைக்கப்பட்ட [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)). Lisp-இன் functional programming முறையையும் Rust-இலிருந்து பெறப்பட்ட memory management கருத்துகளையும் இணைக்கிறது. இதனால் program பயன்படுத்தும் resources-ஐக் கையாளும் வேறொரு முறையை அறியலாம்.
 
 **Resources**
 

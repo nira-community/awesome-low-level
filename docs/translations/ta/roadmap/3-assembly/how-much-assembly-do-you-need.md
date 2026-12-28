@@ -1,15 +1,15 @@
 ### எவ்வளவு Assembly தெரிய வேண்டும்?
 
-Architecture reference manual திறந்தால் ஏராளமான instructions இருக்கும். அனைத்தையும் மனப்பாடம் செய்ய வேண்டியதில்லை. Low-level programming-இல் நாம் பார்க்கும் assembly-இல் பெரும்பகுதி compiler generate செய்தது தான். Registers, memory values எப்படி மாறுகிறது என்று பின்பற்றத் தெரிந்தால் போதும்; புதிதாக instruction வந்தால் reference manual-இல் பார்த்துப் புரிந்துகொள்ளலாம்.
+Architecture reference manual ஒன்றைத் திறந்தால் பல நூறு instructions இருக்கலாம். அனைத்தையும் மனப்பாடம் செய்ய வேண்டியதில்லை. பொதுவாக நாம் படிக்கும் assembly-ஐ compiler உருவாக்கியிருக்கும். Registers மற்றும் memory-இல் உள்ள values ஒவ்வொரு instruction-க்குப் பிறகும் எப்படி மாறுகின்றன என்பதைப் புரிந்துகொள்ள வேண்டும். தெரியாத instruction வந்தால் manual-இல் அதன் விளக்கத்தைக் கண்டுபிடிக்கத் தெரிந்தால் போதும்.
 
-அதற்கு மேல தேவைப்படும் assembly உங்கள் துறையைப் பொறுத்தது. Graphics, game engine, network server-இல் குறிப்பிட்ட bug debug செய்யவோ performance பார்க்கவோ assembly தேவைப்படலாம். Kernel, firmware எழுதும்போது processor-specific instructions தேவைப்படும். Compiler, security துறைகளில் generate ஆகும் instructions-ஏ ஆர்வமான விஷயமாக இருக்கலாம்.
+இதற்கு மேல் எவ்வளவு assembly தேவை என்பது நீங்கள் வேலை செய்யும் துறையைப் பொறுத்தது. Game engine, graphics, network server உருவாக்குபவருக்கு performance ஆய்வு செய்யும்போது அல்லது bug கண்டறியும்போது assembly தேவைப்படலாம். Kernel அல்லது firmware-இல் குறிப்பிட்ட processor வழங்கும் instructions-ஐ நேரடியாகப் பயன்படுத்த வேண்டியிருக்கலாம். Compiler மற்றும் security தொடர்பான வேலைகளில் machine instructions-ஐயே ஆய்வு செய்ய வேண்டியிருக்கும்.
 
-எந்தத் துறையாக இருந்தாலும் இந்த அளவுக்கு assembly படிக்க தெரிந்திருக்கட்டும்:
+எந்தத் துறைக்குச் சென்றாலும் இவற்றைப் படித்துப் புரிந்துகொள்ளுங்கள்:
 
-- Registers எதற்கு பயன்படுகிறது
-- Data move செய்வது (memory-இல் இருந்து load, store)
-- Basic arithmetic, logic instructions
-- Comparisons, jumps (`if`, loops எப்படி நடக்கிறது)
-- [stack](https://en.wikipedia.org/wiki/Call_stack), functions எப்படி call, return ஆகிறது
+- Registers எதற்குப் பயன்படுகின்றன
+- Data-வை memory-இலிருந்து load செய்வது, memory-இல் store செய்வது
+- அடிப்படை arithmetic மற்றும் logic instructions
+- Comparisons, jumps மூலம் `if` மற்றும் loops எவ்வாறு செயல்படுகின்றன
+- [stack](https://en.wikipedia.org/wiki/Call_stack), function அழைக்கப்படுவதும் அதிலிருந்து திரும்புவதும் எப்படி நடைபெறுகின்றன
 
-இவை அனைத்தும் தெரிந்தால் compiler generate செய்யும் code படிக்கவும் [debugger](https://en.wikipedia.org/wiki/Debugger)-இல் step செய்யவும் crash புரிந்துகொள்ளவும் உதவும். Boot code, interrupt handlers, tight performance routines போன்ற சில இடங்களில் கையால் assembly எழுத வேண்டியிருக்கும். தேவைப்படும்போது அதைக் கற்றுக்கொள்ளலாம்.
+இந்த அறிவு compiler output-ஐப் படிக்கவும் [debugger](https://en.wikipedia.org/wiki/Debugger)-இல் code-ஐ ஒவ்வொரு instruction-ஆகப் பார்த்து crash-இன் காரணத்தைப் புரிந்துகொள்ளவும் போதுமானது. Boot code, interrupt handlers, அதிக வேகம் தேவைப்படும் சிறிய routines போன்ற சில இடங்களில்தான் assembly-ஐக் கையால் எழுத வேண்டியிருக்கும். அந்தத் தேவை வரும்போது மேலும் கற்கலாம்.

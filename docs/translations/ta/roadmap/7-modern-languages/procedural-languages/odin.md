@@ -2,7 +2,7 @@
 
 <img width="150" alt="odin" src="https://github.com/user-attachments/assets/0d3d6347-2da6-4545-9a8c-391259d70d93" />
 
-Odin simplicity, data-oriented design-க்கு முக்கியத்துவம் கொடுக்கும் systems language. Memory management manual. Allocation தேவைப்படும் code-க்கு allocator அனுப்பி எந்த allocator பயன்படுத்த வேண்டும் என்று control செய்யலாம். Built-in [vector and matrix types](https://en.wikipedia.org/wiki/Linear_algebra) இருக்கிறது; games, graphics applications செய்யும்போது இது பயனுள்ளது.
+Odin என்பது எளிமை மற்றும் data-oriented design-ஐ மையமாகக் கொண்ட systems programming language. Memory-ஐ programmer நிர்வகிக்கிறார். Memory allocate செய்ய வேண்டிய function-க்கு எந்த allocator பயன்படுத்த வேண்டும் என்பதை அனுப்பலாம். மேலும் built-in [vector and matrix types](https://en.wikipedia.org/wiki/Linear_algebra) உள்ளதால் games மற்றும் graphics applications-இல் கணக்கீடுகளை எழுத வசதியாக இருக்கலாம்.
 
 **Resources**
 

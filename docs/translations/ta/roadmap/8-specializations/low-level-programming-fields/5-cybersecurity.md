@@ -1,10 +1,10 @@
 #### 5. Cybersecurity
 
-Computer systems-இல் weakness எங்கு வரலாம், எப்படி பாதுகாக்கலாம் என்பதுதான் cybersecurity. Low-level பக்கம் நமக்கு முக்கியமாக இருக்கிறது compile ஆன பிறகு software உண்மையில் எப்படி behave செய்கிறது என்பதைப் புரிந்துகொள்வது. [reverse engineering](https://en.wikipedia.org/wiki/Reverse_engineering), [binary exploitation](https://en.wikipedia.org/wiki/Exploit_(computer_security)), [malware analysis](https://en.wikipedia.org/wiki/Malware_analysis) தொடர்புள்ள areas.
+Cybersecurity என்பது computer systems-இல் பலவீனங்கள் எப்படி ஏற்படுகின்றன, அவற்றிலிருந்து எப்படிப் பாதுகாப்பது என்பதைப் பற்றிய துறை. Low-level பக்கத்தில் compile செய்யப்பட்ட software உண்மையில் எப்படி நடந்துகொள்கிறது என்பதைப் புரிந்துகொள்வது முக்கியம். [reverse engineering](https://en.wikipedia.org/wiki/Reverse_engineering), [binary exploitation](https://en.wikipedia.org/wiki/Exploit_(computer_security)), [malware analysis](https://en.wikipedia.org/wiki/Malware_analysis) ஆகியவை இதனுடன் தொடர்புடைய துறைகள்.
 
-C, C++, Python, Rust பயன்படுத்துவார்கள். Linux, Windows internals தெரிந்திருப்பதும் உதவும். Ghidra, IDA Pro, Wireshark, Burp Suite போன்ற tools இந்தத் துறையில் பயன்படும்.
+C, C++, Python, Rust ஆகிய மொழிகளும் Linux, Windows internals பற்றிய அறிவும் இந்தத் துறையில் பயன்படும். Ghidra, IDA Pro, Wireshark, Burp Suite போன்றவை பொதுவாகப் பயன்படுத்தப்படும் tools.
 
-> Reverse engineering, binary exploitation புரிந்துகொள்ள assembly படிக்கத் தெரிந்திருக்க வேண்டும்.
+> Reverse engineering மற்றும் binary exploitation தொடர்பான கருத்துகளைப் புரிந்துகொள்ள assembly படிக்கத் தெரிந்திருக்க வேண்டும்.
 
 **Resources**
 

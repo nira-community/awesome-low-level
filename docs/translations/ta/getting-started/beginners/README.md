@@ -1,11 +1,11 @@
 ### Programming-க்கு புதியவராக இருந்தால்
 
-Low-level programming ஆரம்பிக்க Computer Science பின்னணி இருக்க வேண்டிய அவசியமில்லை. ஆனால் இதுவரை programming செய்யாதவர்களுக்கு முதலில் ஒரு சிக்கலை எப்படிக் code-இல் express செய்வது என்று தெரிய வேண்டும். இல்லையெனில் பின்னர் வரும் கருத்துகள் புரியக் கடினமாக இருக்கும். அடிப்படைகள் படிக்கும்போதே சிறிய programs எழுதிப் பாருங்கள்.
+Low-level programming கற்க Computer Science (CS) படித்திருக்க வேண்டியதில்லை. ஆனால் இதுவரை code எழுதாதவராக இருந்தால் முதலில் ஒரு பிரச்சினையை எப்படிப் program மூலம் தீர்ப்பது என்பதைக் கற்க வேண்டும். அதன் பிறகே memory, CPU போன்றவற்றைப் பற்றிய சிக்கலான தலைப்புகளை நன்றாகப் புரிந்துகொள்ள முடியும். எனவே அடிப்படைகளைப் படிக்கும்போதே சிறிய programs எழுதிப் பாருங்கள்.
 
-இந்த வரிசையில் ஆரம்பிக்கலாம்:
+இந்த வரிசையில் படிக்கலாம்:
 
-1. இதுவரை code எழுதியதில்லை என்றால் [Start with the basics](1-start-with-basics.md)-இல் தொடங்குங்கள்.
-2. அடிப்படைகள் தெரிந்ததும் [Build your computer science foundation](2-build-your-computer-science-foundation.md)-ஐ பாருங்கள்.
-3. Computer science இன்னும் ஆழமாகப் படிக்க வேண்டுமென்றால் [Explore a structured path](3-go-deeper-with-a-structured-path.md)-ஐப் பின்பற்றலாம்.
+1. இதுவரை program எழுதாதவர்களுக்கு: [அடிப்படைகளிலிருந்து தொடங்குங்கள்](1-start-with-basics.md).
+2. Programming அடிப்படைகள் புரிந்த பிறகு: [Computer Science அடிப்படைகளைக் கற்றுக்கொள்ளுங்கள்](2-build-your-computer-science-foundation.md).
+3. Computer science பற்றி மேலும் ஆழமாகக் கற்க விரும்பினால்: [திட்டமிட்ட முறையில் மேலும் படியுங்கள்](3-go-deeper-with-a-structured-path.md).
 
-சிறிய programs நீங்களே எழுத முடிந்தால் [low-level roadmap](../../roadmap/README.md)-க்கு போகலாம். முழு CS curriculum-உம் முடித்திருக்க வேண்டியதில்லை.
+நீங்களாகவே சிறிய programs எழுத முடிந்த பிறகு [low-level roadmap](../../roadmap/README.md)-ஐத் தொடங்கலாம். முழு computer science பாடத்திட்டத்தையும் முடிக்கும் வரை காத்திருக்க வேண்டியதில்லை.

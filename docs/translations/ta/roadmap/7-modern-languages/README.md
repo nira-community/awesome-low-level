@@ -1,8 +1,8 @@
 ## மற்ற languages (optional)
 
-C-இல் ஒரு சிக்கலை solve செய்யப் பழகிய பிறகு அதையே வேறு languages எப்படி அணுகுகிறது என்று பார்க்க ஆர்வம் வரலாம். ஆனால் roadmap-இல் இங்கு வந்துவிட்டீர்கள் என்று இன்னொரு language கற்றுக்கொள்ள வேண்டும் என்று கட்டாயம் இல்லை. C-இலேயே தொடரலாம். Project-க்கு ஒரு குறிப்பிட்ட feature தேவைப்படலாம் அல்லது சிக்கலை வேறு விதமாக express செய்ய விரும்பலாம்; அப்போது ஒரு புதிய language பார்க்கலாம்.
+C-இல் கற்றுக்கொண்ட கருத்துகளை மற்ற மொழிகள் எப்படி அணுகுகின்றன என்று பார்க்கலாம். ஆனால் roadmap-இன் இந்தப் பகுதிக்கு வந்துவிட்டீர்கள் என்பதற்காக மற்றொரு மொழியைக் கற்க வேண்டியதில்லை. C உங்களுடைய project-க்குப் பொருத்தமாக இருந்தால் அதிலேயே தொடரலாம். சில projects-க்கு வேறு மொழி வழங்கும் வசதி தேவைப்படலாம் அல்லது பிரச்சினையை வேறு முறையில் எழுத விரும்பலாம். அப்போது இப்பகுதி பயன்படும்.
 
-- [General-purpose systems languages](procedural-languages/README.md): games, tools, system services போன்ற software எழுத உதவும் languages.
-- [Functional and stack-based languages](non-procedural-languages/README.md): programming-ஐ வேறு விதமாக அணுகும் languages.
+- [General-purpose systems languages](procedural-languages/README.md): games, tools, system services போன்ற software உருவாக்கப் பயன்படும் மொழிகள்.
+- [Functional and stack-based languages](non-procedural-languages/README.md): programming-ஐ வேறு முறையில் அணுகும் மொழிகள்.
 
-என்ன போன்ற software எழுத வேண்டும் என்று ஏற்கனவே தெரிந்திருந்தால் நேரடியாக [specializations](../8-specializations/README.md)-க்கு செல்லுங்கள். Field descriptions பார்த்து அதற்கு எந்த languages பொருந்தும் என்று முடிவு செய்யலாம்.
+எந்த வகையான software உருவாக்க விரும்புகிறீர்கள் என்பது தெரிந்திருந்தால் நேரடியாக [specializations](../8-specializations/README.md) பகுதிக்குச் செல்லலாம். ஒவ்வொரு துறைக்கும் எந்த மொழிகள் பொருந்துகின்றன என்பதை அங்கு அறியலாம்.
