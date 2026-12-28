@@ -1,7 +1,7 @@
 # Roadmap
 
 <p align="center">
-  <img width="300" alt="Roadmap" src="https://github.com/user-attachments/assets/b5e0a77e-4e63-4986-87d5-94a3068a0009" />
+  <img width="1800" alt="Roadmap" src="https://github.com/user-attachments/assets/543e7044-78fb-4ebe-9957-87444f1d8be1" />
 </p>
 
 Low-level programming-இல் எந்தத் துறையைத் தேர்ந்தெடுத்தாலும், சில அடிப்படைகள் எப்போதும் தேவைப்படும். இந்த roadmap-இன் முதல் பகுதி அந்த அடிப்படைகளுக்கானதுதான். முதலில் [Basic Electronics](1-basic-electronics.md)-இல், digital circuits bits-ஐ எப்படி represent செய்கின்றன, அவற்றில் operations எப்படி நடக்கின்றன என்று பார்க்கலாம். அடுத்து [Computer Fundamentals](2-computer-fundamentals.md)-இல், computer data-வை எப்படி represent செய்கிறது, CPU அதை வைத்து எப்படி வேலை செய்கிறது என்பதைப் புரிந்துகொள்ளலாம். அதன்பிறகு [Assembly](3-assembly/README.md)-இல், CPU இயக்கும் instructions-ஐப் பார்க்கலாம். முழு instruction set-ஐயும் இப்போதே மனப்பாடம் செய்யத் தேவையில்லை.
