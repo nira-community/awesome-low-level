@@ -1,10 +1,10 @@
 ## 1. Basic Electronics
 
-Hardware-உடன் நெருக்கமாக வேலை செய்யும் software எழுதப் போவதால், hardware எப்படிச் செயல்படுகிறது என்பதை ஓரளவு தெரிந்துகொள்வது உதவும். சொந்தமாக processor வடிவமைக்கும் அளவுக்கு electrical engineering படிக்க வேண்டியதில்லை. Bits-ஐ electronic components எப்படி represent செய்கின்றன, அவற்றில் operations எப்படிச் செய்யப்படுகின்றன, அதன் முடிவுகளை எப்படிச் சேமிக்க முடிகிறது என்பதே இப்பகுதியின் நோக்கம்.
+Hardware-உடன் நெருக்கமாக வேலை செய்யும் software எழுதப் போகிறீர்கள் — அதனால் hardware உள்ளே எப்படி இயங்குகிறது என்பதை ஓரளவு தெரிந்துகொண்டால் போதும். சொந்தமாக processor வடிவமைக்கும் அளவுக்கு electrical engineering படிக்கத் தேவையில்லை. Bits-ஐ electronic components எப்படி represent செய்கின்றன, அவற்றில் operations எப்படி நடக்கின்றன, முடிவுகளை எப்படிச் சேமிக்க முடிகிறது — இதை மட்டும் புரிந்துகொண்டால் போதும்.
 
-Digital circuits-ஐப் படிக்கும்போது [Voltage](https://en.wikipedia.org/wiki/Voltage), [current](https://en.wikipedia.org/wiki/Electric_current) ஆகிய சொற்களைச் சந்திப்பீர்கள். Voltage என்பது இரண்டு இடங்களுக்கு இடையிலான electric potential difference. Current என்பது electric charge-இன் ஓட்டம். Digital circuit குறிப்பிட்ட voltage ranges-ஐ `0`, `1` எனப் பொருள்கொள்கிறது. Transistor-களை electrical signal மூலம் இயக்கப்படும் switches போலப் பயன்படுத்தலாம். அவற்றை வெவ்வேறு முறையில் இணைத்தால் NAND, AND, XOR போன்ற [logic gates](https://en.wikipedia.org/wiki/Logic_gate) உருவாகின்றன. ஒவ்வொரு gate-இன் output அதன் inputs-ஐப் பொறுத்தது.
+Digital circuits படிக்கும்போது [Voltage](https://en.wikipedia.org/wiki/Voltage), [current](https://en.wikipedia.org/wiki/Electric_current) என்ற இரண்டு சொற்களை அடிக்கடி பார்ப்பீர்கள். Voltage என்றால் இரண்டு புள்ளிகளுக்கு இடையிலான electric potential difference; current என்றால் electric charge பாய்வது. குறிப்பிட்ட voltage ranges-ஐ digital circuit `0`, `1` என்று எடுத்துக்கொள்கிறது. Transistors-ஐ electrical signal மூலம் இயக்கப்படும் switches போலப் பயன்படுத்தலாம். அவற்றை வெவ்வேறு விதமாக இணைத்தால்தான் NAND, AND, XOR போன்ற [logic gates](https://en.wikipedia.org/wiki/Logic_gate) உருவாகின்றன. ஒவ்வொரு gate-இன் output-உம் அதற்கு வரும் inputs-ஐப் பொறுத்தே இருக்கும்.
 
-ஒரு logic gate தனியாகச் சிறிய operation மட்டுமே செய்யக்கூடியது. ஆனால் பல gates-ஐ இணைத்து பயனுள்ள கணக்கீடுகளைச் செய்ய முடியும். உதாரணமாக four-bit adder இரண்டு binary எண்களைக் கூட்டுகிறது. ஒரு bit position-இல் கூட்டலால் carry ஏற்பட்டால் அது அடுத்த position-க்கு அனுப்பப்படுகிறது:
+தனியாக ஒரு logic gate சின்ன வேலைதான் செய்யும். ஆனால் பல gates-ஐ இணைத்தால் பயனுள்ள கணக்கீடுகளைச் செய்யலாம். உதாரணமாக, four-bit adder இரண்டு binary எண்களைக் கூட்டுகிறது. ஒரு bit position-இல் கூட்டும்போது carry வந்தால், அது அடுத்த position-க்குப் போய்விடும்:
 
 ```text
   0010  (2)
@@ -13,17 +13,17 @@ Digital circuits-ஐப் படிக்கும்போது [Voltage](htt
   0101  (5)
 ```
 
-இது [combinational circuit](https://en.wikipedia.org/wiki/Combinational_logic) வகையைச் சேர்ந்தது. அதாவது இப்போது கொடுக்கப்பட்ட inputs மட்டுமே output-ஐத் தீர்மானிக்கின்றன. CPU-இன் [arithmetic logic unit](https://en.wikipedia.org/wiki/Arithmetic_logic_unit) (ALU) இத்தகைய circuits மூலம் arithmetic மற்றும் logical operations செய்கிறது. ஒரு கணக்கீட்டின் result அடுத்த கணக்கீட்டிற்குத் தேவைப்பட்டால், அந்த result-ஐச் சேமிக்கவும் ஒரு இடம் தேவை.
+இது ஒரு [combinational circuit](https://en.wikipedia.org/wiki/Combinational_logic) — அதாவது இப்போது கொடுக்கிற inputs மட்டுமே output-ஐ முடிவு செய்யும். CPU-இன் [arithmetic logic unit](https://en.wikipedia.org/wiki/Arithmetic_logic_unit) (ALU) இந்த மாதிரியான circuits-ஐ வைத்துத்தான் arithmetic மற்றும் logical operations செய்கிறது. ஒரு கணக்கீட்டின் result அடுத்த கணக்கீட்டிற்குத் தேவைப்பட்டால், அதைச் சேமித்து வைக்கவும் ஒரு இடம் வேண்டும்.
 
-அதற்குப் பயன்படுவது [sequential circuits](https://en.wikipedia.org/wiki/Sequential_logic). இவை தங்களுடைய முந்தைய நிலையை, அதாவது state-ஐச் சேமிக்கக்கூடியவை. ஒரு [flip-flop](https://en.wikipedia.org/wiki/Flip-flop_(electronics)) ஒரு bit-ஐ வைத்திருக்க முடியும்; பல flip-flops-ஐ இணைத்தால் பல bits சேமிக்கும் register உருவாகும். [clock signal](https://en.wikipedia.org/wiki/Clock_signal)-இன் ஒரு edge வரும்போது register ALU-வின் result-ஐச் சேமிக்கலாம். பின்னர் அடுத்த operation அந்த value-ஐ register-இலிருந்து பெற முடியும். இப்படித்தான் ஒரு கணக்கீட்டின் result மற்றொரு கணக்கீட்டில் பயன்படுத்தப்படுகிறது.
+அதற்குத்தான் [sequential circuits](https://en.wikipedia.org/wiki/Sequential_logic) பயன்படுகின்றன. இவற்றால் முந்தைய நிலையை — அதாவது state-ஐ — சேமித்து வைக்க முடியும். ஒரு [flip-flop](https://en.wikipedia.org/wiki/Flip-flop_(electronics)) ஒரு bit-ஐ வைத்திருக்கும்; பல flip-flops-ஐச் சேர்த்தால் பல bits சேமிக்கும் register கிடைக்கும். [clock signal](https://en.wikipedia.org/wiki/Clock_signal)-இன் ஒரு edge வரும்போது, ALU-வின் result-ஐ register சேமித்து வைத்துக்கொள்ளலாம். பிறகு அடுத்த operation அந்த value-வை register-இலிருந்து எடுத்துப் பயன்படுத்தும். இப்படித்தான் ஒரு கணக்கீட்டின் result அடுத்ததில் பயன்படுகிறது.
 
-அடுத்த பகுதிக்குச் செல்வதற்கு முன் பின்வருவனவற்றைப் புரிந்துகொள்ளுங்கள்:
+அடுத்த பகுதிக்குப் போவதற்கு முன் இந்த விஷயங்களைத் தெளிவாகப் புரிந்துகொள்ளுங்கள்:
 
-- Binary எண்கள், அடிப்படை logic gates
+- Binary எண்கள் மற்றும் அடிப்படை logic gates
 - Gates-ஐ இணைத்து adder போன்ற combinational circuits உருவாக்குவது
-- Combinational மற்றும் sequential circuits இடையிலான வேறுபாடு, registers மற்றும் clocks
+- Combinational மற்றும் sequential circuits-க்கு இடையிலான வேறுபாடு, registers, clocks
 
-இந்தக் கருத்துகள் [computer fundamentals](2-computer-fundamentals.md), assembly, C ஆகியவற்றைப் படிக்கும்போது மீண்டும் வரும். Nand2Tetris-இன் ஆரம்ப projects மூலம் logic gates, arithmetic, memory ஆகியவற்றைப் புரிந்துகொள்ளலாம். ஆர்வம் இருந்தால் பின்னர் electrical circuits மற்றும் transistor-level design பற்றி மேலும் படிக்கலாம்.
+இந்தக் கருத்துகள் [computer fundamentals](2-computer-fundamentals.md), assembly, C படிக்கும்போது மீண்டும் மீண்டும் வரும். Nand2Tetris-இன் ஆரம்ப projects செய்தால் logic gates, arithmetic, memory எல்லாம் எளிதாகப் புரியும். ஆர்வம் இருந்தால் பின்னால் electrical circuits, transistor-level design பற்றியும் ஆழமாகப் படிக்கலாம்.
 
 **Resources**
 
