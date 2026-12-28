@@ -1,0 +1,107 @@
+/* Image expand control and viewport-sized preview */
+.content .image-preview-anchor {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    max-width: 100%;
+    vertical-align: top;
+}
+
+.content .image-preview-anchor > :is(img, a, picture) {
+    max-width: 100%;
+}
+
+.content .image-preview-anchor img {
+    display: block;
+}
+
+.image-expand,
+.image-preview-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg-panel);
+    color: var(--ink-soft);
+    cursor: pointer;
+}
+
+.image-expand {
+    margin-top: 6px;
+}
+
+.image-expand:hover,
+.image-preview-close:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.image-expand svg,
+.image-preview-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.image-preview {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.image-preview[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+html:has(.image-preview[open]) {
+    overflow: hidden;
+}
+
+.image-preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-panel);
+}
+
+.image-preview-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: var(--fs-s);
+}
+
+.image-preview-close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+}
+
+.image-preview-stage {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px;
+    overflow: auto;
+}
+
+.image-preview-stage img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+}

@@ -14,6 +14,7 @@ import {
 import { parseHome, parseReadme, parseSection } from "./markdown.js";
 import { buildTocItems, createToc } from "./toc.js";
 import { createWikiPreview } from "./wiki-preview.js";
+import { createImagePreview } from "./image-preview.js";
 import { getLanguage, languageUrl, translatedPath, translateUi } from "./i18n.js";
 
 const language = getLanguage(window.location.href);
@@ -54,6 +55,7 @@ const state = {
 const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: "long" });
 const numberFormat = new Intl.NumberFormat(language, { notation: "compact" });
 const wikiPreview = createWikiPreview(dom.content, t);
+const imagePreview = createImagePreview(dom.content, t);
 const noop = () => {};
 
 function loadSection(item) {
@@ -107,6 +109,7 @@ function placeUpdated() {
 function showNodes(nodes) {
   dom.content.replaceChildren(...nodes.map((node) => node.cloneNode(true)));
   addCodeCopyButtons(dom.content, t);
+  imagePreview.enhance();
   placeUpdated();
 }
 
@@ -229,6 +232,7 @@ function route() {
     return;
   }
   wikiPreview.hide();
+  imagePreview.close();
 
   const version = ++state.routeVersion;
   const item = state.itemsById.get(getRouteId());

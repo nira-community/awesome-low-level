@@ -20,6 +20,9 @@ export function translatedPath(path, language) {
 }
 
 const tamil = {
+  "Image preview": "படத்தின் முன்னோட்டம்",
+  "View image full screen": "படத்தை முழுத் திரையில் பார்க்க",
+  "Close image preview": "படத்தின் முன்னோட்டத்தை மூடவும்",
   "Contents": "உள்ளடக்கம்",
   "Breadcrumb": "பக்கத்தின் பாதை",
   "Section navigation": "பக்க வழிகாட்டி",
@@ -65,6 +68,9 @@ const tamil = {
 };
 
 const hindi = {
+  "Image preview": "चित्र का पूर्वावलोकन",
+  "View image full screen": "चित्र को पूरी स्क्रीन पर देखें",
+  "Close image preview": "चित्र का पूर्वावलोकन बंद करें",
   "Contents": "विषय सूची",
   "Breadcrumb": "पृष्ठ का पथ",
   "Section navigation": "पृष्ठ नेविगेशन",
