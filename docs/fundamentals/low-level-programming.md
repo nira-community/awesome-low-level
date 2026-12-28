@@ -1,7 +1,7 @@
 ## What Is Low-Level Programming?
 
 <p align="center">
-  <img width="4139" alt="Untitled-2026-08-25-2028" src="https://github.com/user-attachments/assets/8c9d045b-edb1-46d5-91dd-558e0dd53737" />
+  <img width="1800" alt="Stack" src="https://github.com/user-attachments/assets/16045354-e2ce-41f2-9e03-4bac5e952580" />
 </p>
 
 When you create a program, the CPU does not see your functions, loops and variables in the form in which you've written them. What it receives are instructions which it can execute. The diagram above illustrates the path from the actual hardware to the languages we use to program.
