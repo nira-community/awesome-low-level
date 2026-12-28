@@ -1,8 +1,8 @@
 ## Why We Made This
 
-When we first got into low-level programming as self-taught programmers, we had a hard time finding resources to learn from. Back then we used to search on YouTube, read random Reddit posts, and go through some docs recommended by people online.
+When we first got into low-level programming, we were learning on our own and didn't really know where to look for good resources. We spent a lot of time watching YouTube videos, reading Reddit posts, and going through documentation that people recommended online.
 
-We found some good megathreads and forums, but most were outdated or only covered a few areas of low-level programming. Whenever we wanted to learn about a new topic, we had to search the internet again.
+There were some good megathreads and forums, but a lot of them were either outdated or only covered a few areas. Whenever we wanted to learn something new, we more or less had to start looking again.
 
 We also see people on the internet asking things like "Is it worth learning C in 2026?", "How do I make my own OS?", or "I want to learn embedded, where do I start?" So we thought, why not collect all these resources in a wiki and give some guidelines on what to learn and where to start?
 

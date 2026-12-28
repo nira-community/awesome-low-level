@@ -2,7 +2,7 @@
 
 <img width="200" alt="Golang" src="https://github.com/user-attachments/assets/1c78d6d8-2e94-4362-8eaa-a77140415d78" />
 
-[Go](https://en.wikipedia.org/wiki/Go_(programming_language)) was developed at Google with simplicity and fast builds in mind. One particularly useful part of the language for systems and network programming is its support for [concurrency](https://en.wikipedia.org/wiki/Concurrent_computing): [goroutines](https://en.wikipedia.org/wiki/Go_(programming_language)#Concurrency:_goroutines_and_channels) let multiple tasks proceed concurrently, while channels provide a way for those tasks to communicate. Go also has a garbage-collected runtime.
+[Go](https://en.wikipedia.org/wiki/Go_(programming_language)) was developed at Google with an emphasis on simplicity and quick compilation. Its support for [concurrency](https://en.wikipedia.org/wiki/Concurrent_computing) is particularly useful when working on servers and other network software. [Goroutines](https://en.wikipedia.org/wiki/Go_(programming_language)#Concurrency:_goroutines_and_channels) allow tasks to proceed concurrently, and channels give those tasks a way to communicate with each other. The language also has a garbage-collected runtime.
 
 > Compared with some of the other languages here, Go gives you less low-level control because it uses a garbage collector. Even so, it's widely used to build systems such as servers, cloud infrastructure, and networking tools. That's why it's included in this guide.
 

@@ -1,12 +1,12 @@
 ## 3. Assembly
 
-In the computer fundamentals section, we looked at how a CPU fetches and executes instructions. What does one of those instructions actually look like? Rather than trying to read its binary encoding, we usually represent it as [assembly language](https://en.wikipedia.org/wiki/Assembly_language), which uses readable names for the operations defined by a particular processor architecture.
+In the computer fundamentals section we looked at how the CPU fetches and executes instructions. Normally when working with these instructions we use [assembly language](https://en.wikipedia.org/wiki/Assembly_language), as having a readable name for each operation is much more convenient than working with the binary encodings directly. The instructions available depend on the processor architecture you're targeting.
 
-The instruction set architecture (ISA) tells you which instructions, registers, and memory-access rules software can rely on. An assembly mnemonic names an instruction in that ISA; the assembler produces the corresponding machine code for the CPU to execute.
+The instruction set architecture (ISA) defines the instructions, registers and rules for accessing memory that software can make use of. In assembly we refer to an instruction using its mnemonic, and an assembler translates it into the machine code that the CPU can execute.
 
 While most assembly instructions correspond directly to machine instructions, an assembler also provides additional features, such as labels, directives, macros, and sometimes pseudo-instructions that expand into real instructions.
 
-For now, just focus on getting a handle on how the instructions work with registers, memory, and control flow. You don't have to write whole programs in assembly yet. When you get to the C section, you'll use the compiler's assembly output to connect these ideas to the programs you write.
+At this stage, just try getting familiar with registers and the instructions used to work with memory and control flow. There isn't much need to write whole programs in assembly yet. Later on, when you're learning C, you'll be able to look at the assembly your compiler produces and relate it to the code you've written.
 
 Here's a small C function and the x86-64 assembly (Intel syntax) that [GCC](https://en.wikipedia.org/wiki/GNU_Compiler_Collection) produces for it with optimization turned on:
 

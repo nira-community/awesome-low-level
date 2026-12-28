@@ -1,6 +1,6 @@
 #### Forth
 
-Forth is a stack-based programming language, which means that operations pass values through a data stack rather than relying on the usual function-call syntax. This gives it a different way of expressing programs compared with languages like C. Its compact design makes it useful in embedded systems and direct hardware control, where simplicity and efficient use of resources can matter.
+Forth is a stack-based language, so rather than passing arguments around using ordinary function-call syntax as you would in C, operations take values from and place them onto a data stack. Its fairly compact design makes it useful for embedded programming and direct hardware control, particularly in cases where resources are limited.
 
 **Resources**
 

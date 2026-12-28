@@ -1,7 +1,7 @@
 #### Following Your Interests
 
-You may have started reading about low-level programming with a particular project in mind. If so, there is no reason to put the idea aside until you've completed the entire roadmap. Try to identify a small part of the project that you can build with what you know. As it starts taking shape, the things you need to learn next will often become obvious.
+If you've come into low-level programming wanting to build something in particular, you don't have to wait until you've completed the roadmap to start on it. See if there is a small part of the project you can implement with what you know so far. You'll probably find a few things you need to learn along the way.
 
-Suppose that while writing a game engine you discover you quite enjoy writing the audio system, but not the graphics side of the engine. That's useful information, and you might prefer to spend more time on audio programming than on finishing the engine. Your first choice of project doesn't have to determine your specialization.
+You might be writing a game engine, for instance, and find that you particularly enjoy working on the audio side but aren't quite as interested in graphics. In that case, it makes sense to spend more of your time exploring audio programming rather than committing yourself to finishing the entire engine.
 
-A project can be worthwhile even if you eventually decide that the field isn't for you. You'll still have practiced the foundations and gained a better idea of what you'd like to try next.
+Even if you decide a field isn't really for you after working on a project, that's perfectly fine. You'll have had some practice with the fundamentals and will have a better idea of what you're interested in trying next.

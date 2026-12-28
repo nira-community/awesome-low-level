@@ -1,8 +1,8 @@
 ## Before You Start
 
-You may have arrived here wanting to write an operating system, program a microcontroller, or find out what really happens when your C program runs. Whatever brought you here, the first few topics are useful in much the same way. We start with digital electronics and computer fundamentals because they give you a model of the machine you're programming; assembly and C then give you ways to see and work with that machine from software.
+You might be here because you want to write an OS, work with a microcontroller or simply understand what happens when a C program runs. Regardless of which one you're interested in, it helps to know a bit about the hardware you're programming for. That's why we start with some digital electronics and computer fundamentals before getting into assembly and C, where you'll be able to work with the machine from software.
 
-These subjects are easier to understand when you can relate one to another. If you get to pointers and realize you aren't sure what an address represents, go back to the computer fundamentals section rather than trying to memorize pointer syntax in isolation. Likewise, if you've already studied electronics, there is little point in repeating an entire course before starting C. Use the order as a guide based on how the subjects depend on each other.
+A lot of these subjects are related, and you may find yourself going back to a previous section while learning something new. If you're having trouble understanding what a pointer points to, for example, it might help to revisit memory and addresses in the computer fundamentals section. On the other hand, if you already understand digital electronics, you can go straight to the parts you haven't studied.
 
 Each stage starts with an explanation and a list of recommended resources. In most cases, start with the first resource, or choose one that suits the way you learn. You can work your way down the list when you want another explanation or a deeper look at a topic. There's no need to finish every resource before moving on.
 

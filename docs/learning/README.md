@@ -1,10 +1,10 @@
 ## How to Learn
 
-Learning to program can be difficult. You might spend hours trying to figure out a bug, come across a concept that just doesn't click, or wonder why something that seemed simple isn't working. Most programmers experience that at some point, and it doesn't mean you're doing anything wrong. Learning how to work through those problems is a big part of becoming a better programmer.
+It's quite normal to get stuck while learning programming. You might spend a few hours on a bug or go over the same concept several times before it makes sense to you. This is something experienced programmers deal with as well, and learning how to work through such problems is part of learning to program.
 
-When studying a new subject, try to put it to use before moving on. After reading about pointers, for example, close the article and see whether you can write a small function that modifies a variable through a pointer. If you can't remember how to do it, go back to the explanation and try again. Recognizing code when you see it is different from being able to write it on your own, and exercises like this help you find out which parts you actually understand.
+Try to put the things you're learning into practice as you go. If you've been reading about pointers, for example, close the article and write a small function that modifies a variable through a pointer. If you can't remember how, refer back to the article and give it another try. You may find that you understand a piece of code when reading it but aren't quite sure how to write it yourself.
 
-It also helps to return to a subject after some time has passed. You don't have to memorize every compiler option or library function, since those are things you can look up when needed. What matters more is having a good understanding of the concepts behind them. Take notes on things you've worked through, particularly problems you encountered and how you solved them. Those notes become a useful reference when you come across something similar in a later project.
+It's worth revisiting some of these topics from time to time. Nobody expects you to remember every compiler option or library function, as you can always look those up. You'll get more use out of understanding what they're doing. Taking notes, especially on problems you've gone through and how you solved them, gives you something to refer to the next time you run into a similar problem.
 
 **Resources**
 

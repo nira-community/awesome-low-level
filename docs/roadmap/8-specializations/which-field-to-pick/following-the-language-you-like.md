@@ -1,5 +1,5 @@
 #### Following the Language You Like
 
-If you're still exploring different fields, one way to narrow your choices is to start with a programming language you enjoy. Different areas tend to favor different languages, often because of the libraries, tools, or ways of managing resources that are common in that field.
+If you already have a programming language that you quite enjoy using, have a look at the fields where that language is common. Some languages lend themselves particularly well to certain types of work, or have an established set of tools and libraries for those applications.
 
-For example, if you enjoy writing in C++, you might also like Game Engine Development, Graphics Programming, Audio Systems Programming, or GPGPU and Parallel Computing, since C++ is widely used in those areas. Rather than forcing yourself to decide on a specialization straight away, look at where your favorite language is used, and try a small project in one of those fields. It might help you discover what kind of work you actually enjoy.
+If you're into C++, for instance, you might be interested in game engine development, graphics programming, audio systems programming or GPGPU and parallel computing, all of which make extensive use of C++. Pick something small to try in one of these areas. You may discover that you like the work itself as well as the language you're using.

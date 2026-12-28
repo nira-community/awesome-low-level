@@ -1,6 +1,6 @@
 ### If You're New to Programming
 
-You don't need a computer science (CS) background to learn low-level programming, and you certainly don't need to understand everything from the beginning. If you've never programmed before, give yourself time to learn the basics and build a foundation you can rely on later. The important thing is to understand what you're learning rather than trying to get through the resources as quickly as possible.
+You don't need to have studied computer science (CS) to get into low-level programming. If this is your first time programming, though, it's worth spending some time on the basics before dealing with things like memory and CPU instructions. Take your time with the resources, particularly when a concept is unfamiliar to you.
 
 Here's the order we suggest:
 

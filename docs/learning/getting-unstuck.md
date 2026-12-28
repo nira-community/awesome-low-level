@@ -1,10 +1,10 @@
 ### Getting Unstuck
 
-When a program isn't behaving as expected, resist the temptation to change several things at once and hope that one of them solves the problem. Start by working out what you expected the program to do and what it actually did. If a function returns an unexpected value, try to find out whether it received the right input in the first place. This gives you a smaller problem to investigate instead of having to consider the entire program at once.
+When your program does something unexpected, it can be tempting to change a few things until it works. Try to narrow down the problem first. If a function returns the wrong value, for instance, check whether it's actually receiving the values you expect. You might find that the problem occurs before the function is even called, which saves you from looking through the rest of its implementation.
 
-Try to reproduce the problem consistently. You can use simpler input, temporarily remove unrelated functionality, or write a separate program to check one particular piece of behavior. A debugger is particularly useful when you're dealing with pointers, memory, or function calls, because it lets you examine the program while it runs. You'll find some practical examples in [Building and Debugging C Programs](../roadmap/build-and-debug-c.md).
+See if you can reproduce the problem with simpler input or with some unrelated parts of the program removed. You can even write a small program just to test the bit of code that's causing trouble. If you're dealing with pointers, memory or function calls, a debugger comes in quite handy since you can inspect what's happening while the program is running. See [Building and Debugging C Programs](../roadmap/build-and-debug-c.md) for a few examples.
 
-There will also be times when it makes sense to ask someone else for help. When doing so, explain what you're trying to accomplish, what you expected to happen, and what you've already tried. If the problem involves code, include just enough code for someone to reproduce it, together with relevant error messages and build settings. Preparing that example sometimes helps you discover the problem yourself. If someone does offer a solution, take the time to understand why it works and test it against your own program.
+Sometimes it helps to get another person to look at the problem. When asking, explain what you're trying to do, what you expected to happen and what you've tried so far. Include the smallest amount of code needed to reproduce it along with any relevant error messages and build settings. You may actually find the problem yourself while preparing the example. If someone suggests a fix, try to understand why it works and check it against your own program.
 
 **Resources**
 

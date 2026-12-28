@@ -1,8 +1,8 @@
 #### 8. Game Engine Development
 
-When building a game, you can spend a lot of time writing code that has little to do with the game itself: rendering a frame, playing a sound, handling input, or simulating [physics](https://en.wikipedia.org/wiki/Physics_engine). A [game engine](https://en.wikipedia.org/wiki/Game_engine) provides reusable systems for those tasks, as well as facilities such as memory management. Engine development is concerned with how these systems work and how they fit together rather than building the individual game that uses them.
+If you've tried developing a game from scratch, you may have noticed that a lot of the code has fairly little to do with the game itself. You need some way to render frames, play sounds, handle input and simulate [physics](https://en.wikipedia.org/wiki/Physics_engine), amongst other things. A [game engine](https://en.wikipedia.org/wiki/Game_engine) provides reusable implementations of these systems along with facilities like memory management. In engine development you're working on the systems which games use rather than on the games themselves.
 
-C++ is common; some engines use C# or Rust, with Lua for scripting. Topics include rendering, physics, [entity-component systems (ECS)](https://en.wikipedia.org/wiki/Entity_component_system), memory allocators, multithreading, and asset pipelines. Because engines bring all these systems together, there is a lot of overlap between this field and graphics and audio programming.
+C++ is commonly used, although some engines are written in C# or Rust, and Lua is often used for scripting. You'll come across rendering, physics, [entity-component systems (ECS)](https://en.wikipedia.org/wiki/Entity_component_system), memory allocators, multithreading and asset pipelines. Depending on which part of the engine you're interested in, a lot of what you study may overlap with graphics or audio programming.
 
 **Resources**
 

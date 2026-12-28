@@ -1,10 +1,10 @@
 ### Building and Debugging C Programs
 
-The first time a C program fails to build, it can be hard to tell whether the compiler is complaining about your code or whether something is wrong with the way you've built it. Even a program that builds without errors may behave quite differently from what you expected. Learning how to invoke a compiler and use a debugger from the terminal gives you a way to investigate each of these problems, even if you normally work in an IDE.
+When compiling your first few C programs, you might not know whether an error comes from your code or the way you've built the program. Sometimes a program compiles fine but doesn't work as expected when you run it. It's worth learning how to use a compiler and a debugger from the terminal so that you can investigate these issues yourself, even if you generally use an IDE.
 
 #### From Source Code to a Program
 
-A C program goes through a few stages before you can run it. The [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) handles directives like `#include`. The compiler turns the processed source into assembly. The assembler turns assembly into an object file, and the [linker](https://en.wikipedia.org/wiki/Linker_(computing)) combines object files and any needed libraries into an executable.
+There are a few stages involved in building a C program. First the [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) processes directives such as `#include`. The compiler takes the preprocessed source and generates assembly, which the assembler turns into an object file. Finally the [linker](https://en.wikipedia.org/wiki/Linker_(computing)) takes the object files and any required libraries and produces an executable.
 
 These commands use GCC in a Unix-like terminal. On Windows, you can follow along using WSL or a suitable GCC toolchain. Start with a small C program saved as `main.c`:
 
@@ -28,11 +28,11 @@ gcc main.o -o main       # link the executable
 
 You can usually build the same program with `gcc main.c -o main`. Try checking out the intermediate files to see what each stage produces, especially the assembly from [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md).
 
-Knowing which stage failed can help you identify the problem. A compiler error indicates an issue in the source code, while a linker error may mean a function definition is missing, even if the source code compiled successfully. If the program builds successfully but fails when you run it, investigate what happens at runtime.
+It helps to know which of these stages produced an error. You might have a function declaration that the compiler is perfectly happy with, but if the linker can't find its definition, the build will fail. If the program builds successfully, you'll need to look at what happens when you actually run it.
 
 #### Debugging Your Code
 
-Print statements are useful for simple problems. A debugger lets you pause a running program, check the values of variables, and see what the program does step by step. If a program crashes, the [call stack](https://en.wikipedia.org/wiki/Call_stack) can help you understand how it reached that point.
+Printing a few values is often enough to debug a simple problem. A debugger, however, allows you to pause execution and inspect things like local variables as you go through the code. The [call stack](https://en.wikipedia.org/wiki/Call_stack) is particularly useful if your program has crashed and you're trying to figure out what calls led up to the problem.
 
 Compile the program with debug information and start GDB:
 

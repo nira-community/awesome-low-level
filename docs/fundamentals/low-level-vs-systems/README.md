@@ -1,12 +1,12 @@
 ### Low-Level Programming vs Systems Programming
 
-Low-level programming and systems programming often come up in the same conversations, so it's easy to assume they mean the same thing. They do overlap, but the difference becomes clearer when you look at how a program is written compared with what the program does.
+Low-level programming and systems programming are often used interchangeably, mainly because a lot of systems software is written using low-level languages. However, they refer to slightly different things.
 
-**Low-level programming** is about how closely your code deals with the machine itself. You'll work with concepts such as memory layout, CPU instructions, registers, pointers, and data representation. The aim is to understand and control what happens beneath the abstractions that higher-level languages usually provide.
+**Low-level programming** is concerned with how your program works at the machine level. This includes things like how data is laid out in memory, how the CPU executes instructions, registers, pointers and data representation. You're interested in the details that higher-level languages usually abstract away.
 
-**[Systems programming](https://en.wikipedia.org/wiki/Systems_programming)** describes the kind of software being developed: software that provides infrastructure or services for other software, including operating systems, compilers, databases, device drivers, [runtimes](https://en.wikipedia.org/wiki/Runtime_system), networking software, and servers.
+**[Systems programming](https://en.wikipedia.org/wiki/Systems_programming)**, on the other hand, is concerned with the kind of software you're developing. Operating systems, compilers, databases, device drivers, [runtimes](https://en.wikipedia.org/wiki/Runtime_system), networking software and servers are examples of software that provides services or infrastructure for other software. Some of this can be written in higher-level languages depending on what the program needs to do.
 
-> Here's a simple way to remember it: low-level describes **how close** your code is to the hardware, and systems programming describes **what** you're building.
+> This is why systems programming isn't necessarily low-level programming, and vice versa. Low-level describes how you're writing the software, whereas systems programming describes what you're building.
 
 **Resources**
 

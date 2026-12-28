@@ -1,6 +1,6 @@
 #### Carp
 
-Carp is a [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) designed with performance-oriented applications such as games in mind. If you're interested in the Lisp way of expressing a program but also want more control over the way its resources are managed, Carp is worth exploring, since it combines functional programming with Rust-inspired memory management.
+Carp is a [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) designed for applications where performance matters, such as games. It combines the functional style of Lisp with a memory management approach inspired by Rust, which may be of interest if you like Lisp but want more control over how your program manages resources.
 
 **Resources**
 

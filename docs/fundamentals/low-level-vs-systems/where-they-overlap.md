@@ -1,8 +1,8 @@
 #### Where They Overlap
 
-Consider a game with a rendering loop that spends too much time waiting on memory. If you rearrange its data to make better use of the CPU cache, you're doing low-level work even though the game isn't itself a piece of systems software.
+Suppose you're working on a game and find that its rendering loop spends a lot of time waiting for data from memory. Rearranging the data to make better use of the CPU cache would be low-level work, even though the game itself isn't really systems software.
 
-Now consider a database server or a [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization). Both provide services that other software uses, but much of their code can be written without directly dealing with machine instructions or hardware registers. That is systems programming even when an individual part of the program is written at a higher level of abstraction.
+A database server or a [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization), on the other hand, provides services that other programs use. A good portion of either can be written without dealing directly with machine instructions or hardware registers. It's still systems programming even if certain parts of the program are written at a higher level of abstraction.
 
 A kernel, device driver, or firmware that controls a device is a good example of where the two meet. Such software may manage resources on behalf of other programs while also interacting directly with the hardware.
 

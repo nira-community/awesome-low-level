@@ -1,6 +1,6 @@
 #### Think Beyond Objects
 
-Low-level programming involves decisions about data layout, memory management, [control flow](https://en.wikipedia.org/wiki/Control_flow), and the cost of abstractions. [Object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) is one way to structure programs, but other approaches may provide more direct control over those details.
+If you're coming from an [object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) background, you might be used to organizing most things into objects. In low-level programming you often need to think about how your data is laid out, how memory is managed, the program's [control flow](https://en.wikipedia.org/wiki/Control_flow) and what the abstractions you're using cost. There are other ways of organizing a program that can make some of those details easier to work with.
 
 Depending on the problem, you may use [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [functional](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) programming techniques instead.
 
@@ -47,7 +47,7 @@ int main(void) {
 >
 > Notice that `take_damage` receives `&player`, the address of the struct. C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value), so without the pointer, the function would only get a copy, and the original `health` would stay untouched.
 
-Explicitly passing a pointer allows a function to modify the original structure without copying it. Separating data and operations is also useful when reasoning about memory layout and data access. You can see what data the function receives and whether it modifies the original object or works on a separate copy. When you're writing larger programs, that distinction can become important to both correctness and performance.
+By passing the pointer, we can modify the original structure without having to copy it. Keeping the data separate from the functions that operate on it can also be useful when thinking about how a program accesses memory. You can see what data a function needs and whether it works on the original object or a copy, which can matter for correctness and performance as the program gets larger.
 
 > OOP isn't necessarily bad or something to avoid. It's used a lot in C++, especially in game development, graphics, simulations, and large software projects. Just don't think it's the answer to every problem.
 

@@ -1,6 +1,6 @@
 ### How to Stay Safe in C
 
-Since C doesn't protect you from undefined behavior, you'll need to develop good programming habits and learn to use the right tools. Here are a few ways to do that.
+A lot of the mistakes you can make in C result in undefined behavior, and the compiler isn't necessarily going to tell you about them. Here are some habits and tools that will help you avoid them or find them while developing your programs.
 
 **1. Keep track of array bounds.** Calculate the number of elements from the array itself when possible, and use `<`, not `<=`, when iterating over zero-based indexes. `size_t` is the standard unsigned type for object sizes, and is commonly used for array indexes.
 
@@ -45,4 +45,4 @@ gcc -Wall -Wextra -g -fsanitize=address,undefined main.c -o main
 - **Signed integer overflow:** it's undefined behavior in C. Check the values before the operation, or use unsigned types when wraparound is what you want.
 - **Unbounded string copies:** prefer bounded operations such as `snprintf()` over `strcpy()` and `strcat()`, supply the actual destination buffer size, and check for truncation.
 
-Working through these mistakes is a useful way to learn how memory, data, and other resources behave. Since C hides less than many higher-level languages, debugging often helps you understand what's actually happening.
+You'll probably run into a few of these problems when learning C. Take some time to figure out what happened when you do, as debugging these issues is often how you become more familiar with memory and the way your programs use it.

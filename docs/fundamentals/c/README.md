@@ -1,12 +1,12 @@
 ### Why Learn C?
 
-If you're interested in low-level programming, [C](https://en.wikipedia.org/wiki/C_(programming_language)) is a great place to start. It's over 50 years old and still one of the most important and widely used languages in the world.
+[C](https://en.wikipedia.org/wiki/C_(programming_language)) is usually a good language to start with if you're interested in low-level programming. Despite being over 50 years old, it's still widely used in many of the areas covered by this wiki.
 
 Here are a few reasons why C is still important:
 
 - **C runs almost everywhere.** You'll find it in tiny [microcontrollers](https://en.wikipedia.org/wiki/Microcontroller), embedded devices, desktop apps, servers, and operating systems.
 
-- **C has low runtime overhead.** It doesn't require a [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)), and dynamic memory allocation is typically explicit. Since you decide when to allocate and release memory, it's easier to reason about how much memory your program needs and what work it performs. That kind of control is especially useful when resources are limited or performance matters.
+- **C has low runtime overhead.** There is no required [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)), and you generally allocate and free dynamic memory yourself. This gives you a fairly good idea of when allocations happen and what resources your program uses, which is quite useful on machines with limited memory or when performance is important.
 
 - **C has a widely supported [ABI](https://en.wikipedia.org/wiki/Application_binary_interface).** An application binary interface (ABI) specifies how compiled code interacts on a particular platform, including calling conventions, argument passing, return values, and data layout.
 

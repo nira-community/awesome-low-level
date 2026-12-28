@@ -1,8 +1,8 @@
 #### 10. Blockchain Systems Programming
 
-Blockchain systems programming deals with the software that maintains a shared record across multiple computers. Unlike a conventional database managed by a single authority, a blockchain can use a network of independent participants to agree on updates. Cryptocurrencies are one application of this technology, but the underlying concepts also apply to other [distributed ledgers](https://en.wikipedia.org/wiki/Distributed_ledger).
+Blockchain systems programming concerns the software used to maintain a shared record of data across several machines. Instead of having a conventional database controlled by a single authority, a blockchain can have independent participants exchange and agree on updates to the record. Cryptocurrencies are one use of this kind of system, although many of the concepts also apply to other [distributed ledgers](https://en.wikipedia.org/wiki/Distributed_ledger).
 
-C++, Rust, and Go are common languages in this field. You'll encounter peer-to-peer networking, cryptographic hash functions, digital signatures, [consensus](https://en.wikipedia.org/wiki/Consensus_(computer_science)), and persistent storage. These topics are closely related: nodes must communicate, verify incoming data, and agree on the state of the ledger, even when some participants fail or disagree. In financial applications, numerical precision and data consistency are also particularly important.
+C++, Rust and Go are commonly used. A lot of the work draws on peer-to-peer networking, cryptographic hash functions, digital signatures, [consensus](https://en.wikipedia.org/wiki/Consensus_(computer_science)) and persistent storage. The nodes have to communicate with each other, check incoming data and agree on the state of the ledger, taking into account the possibility that some of them may disagree or fail. Numerical precision and data consistency also matter a great deal in financial applications.
 
 **Resources**
 

@@ -1,6 +1,6 @@
 #### Ante
 
-[ML](https://en.wikipedia.org/wiki/ML_(programming_language))-style functional languages are not necessarily the first thing you think of when discussing systems programming. Ante brings ideas from that family of languages together with Rust-inspired memory management, making it an interesting language to explore if you want to see how functional programming can coexist with control over resource lifetimes.
+Ante is a functional language which combines ideas from [ML](https://en.wikipedia.org/wiki/ML_(programming_language))-style languages with memory management inspired by Rust. It's worth looking at if you're interested in functional programming but would still like control over the lifetime of the resources used by your program.
 
 **Resources**
 

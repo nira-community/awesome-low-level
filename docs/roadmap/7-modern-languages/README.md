@@ -1,6 +1,6 @@
 ## Other Languages (Optional)
 
-Once you've written a few C programs, it can be interesting to explore the different ways other languages approach systems programming. There is no requirement to learn another language just because you've reached this section, however. If C is already a good fit for the project you want to work on, carry on using it. The reason to learn another language should generally be that you want to explore an idea or use facilities that are useful to the work you're doing.
+After you've spent some time writing C, it can be interesting to see how other languages deal with the same problems. If C suits what you're working on, there's no particular reason you have to move on to another language. You might want to explore one of these because you're curious about a feature it provides or because it would be useful for the software you intend to build.
 
 - [General-purpose systems languages](procedural-languages/README.md): languages used to build software such as games, tools, and system services.
 - [Functional and stack-based languages](non-procedural-languages/README.md): languages worth exploring for different approaches to programming.

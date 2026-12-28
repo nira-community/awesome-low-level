@@ -1,16 +1,16 @@
 ### Project-Based Learning
 
-Have you ever followed a programming tutorial, had everything working at the end, and then found yourself unable to start a similar program without it? This is an important distinction between learning what the code does and learning how to decide what code to write. The latter takes practice of a different kind, for which small projects are particularly useful.
+You might find that you understand the code in a tutorial quite well, but when you try to write a similar program on your own, you're not quite sure where to start. This is fairly common when most of your programming experience comes from following tutorials. Understanding an implementation and coming up with your own take somewhat different kinds of practice.
 
-Take a subject you've just studied and give yourself a small problem involving it. If you've been reading about linked lists, for instance, write a list in C that can add and remove elements. If you've been studying memory allocation, a simple [memory allocator](https://en.wikipedia.org/wiki/Memory_management) might be more interesting. The subject of the project is less important than being able to make decisions about how it works.
+One way to get around this is to build small projects based on what you've been learning. If you've just learned about linked lists, for example, try implementing one in C that allows you to insert and remove elements. If you're interested in how memory allocation works, you could try writing a simple [memory allocator](https://en.wikipedia.org/wiki/Memory_management). Pick something that lets you make some of the implementation decisions yourself.
 
-Start by working out what the program needs to do, and try an implementation before searching for a finished solution. This doesn't mean you should avoid looking things up; refer to documentation for an unfamiliar function or a part of the language you don't remember. Once the program works, look at another implementation and see which decisions differ from yours and why.
+Work out what the program should do and try to come up with your own implementation before looking at how someone else has done it. You're going to come across functions or concepts that you're unfamiliar with, and there's nothing wrong with referring to documentation when that happens. Once something is working, look at another implementation and see why it approaches the problem differently.
 
-It's tempting to put off writing a project until you've found the right course or read a few more articles. Instead, let the problems you encounter in a project decide which articles to read. You'll get much more out of an explanation of allocation when you have a program that actually needs it.
+You also don't have to finish an entire course before starting a project. A lot of what you learn will come from the problems you encounter while working on it. An explanation of allocation, for instance, is much easier to relate to when you're writing a program that needs to allocate memory.
 
-Keep the scope small enough that you can get something working and change it as you learn. An imperfect program that you understand and can improve is a much better learning exercise than a large program whose implementation you don't understand.
+It's generally better to keep your first few projects small so that you can spend more time understanding and improving the implementation. Even if your program is a little rough, you'll be able to go back and change it as you learn.
 
-Once you've finished the first version, try using it in circumstances you didn't consider when you wrote it. A dynamic array might behave correctly with a few elements, but what about an empty array or one that needs to grow several times? Make a habit of testing those cases and revisiting your implementation. Smaller exercises are also useful when you want to practice a particular concept without the overhead of an entire project.
+Once a program works, try using it in situations you hadn't originally considered. If you've implemented a dynamic array, for instance, see how it behaves when it's empty or when it has to resize several times. Get into the habit of testing these cases and revisiting your code. You can also work through smaller exercises when you just want to practice a particular concept.
 
 **Resources**
 

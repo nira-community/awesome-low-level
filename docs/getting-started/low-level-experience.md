@@ -1,3 +1,3 @@
 ### If You Have Some Low-Level Experience
 
-If you're already familiar with low-level concepts, there's no need to follow the roadmap from the beginning. You might be comfortable with C but have never spent much time looking at assembly, for example. Use the table of contents to revisit what you need, fill in the gaps in your knowledge, and spend more time on the topics that interest you.
+If you've done some low-level programming before, you can probably skip quite a bit of the roadmap. You might already know C, for example, but haven't really looked at the assembly it produces. Go through the table of contents and pick the topics you haven't covered or would like to understand better.
