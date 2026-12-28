@@ -1,10 +1,10 @@
 ### Getting Unstuck
 
-When a program does not behave as expected, you can spend quite a lot of time changing parts of the code without really knowing where the problem lies. Take a function that returns the wrong value, for example. Before going through the entire implementation of that function, check whether the arguments being passed to it are actually the ones you expect. If they are wrong, you already know there is something earlier in the program you need to investigate.
+Suppose a function returns the wrong value. Before you start changing its implementation, check the arguments it received. If they're already wrong, follow the call back to the code that supplied them. If they're correct, step through the function until you find the first value that differs from what you expected.
 
-It is often easier to work out the cause of a bug when you can reproduce it with a smaller piece of code. Try removing parts of the program that have nothing to do with the problem, or see if you can reproduce it with a particular input. A debugger is especially useful when dealing with things such as pointers and function calls, since it lets you inspect the values involved at different points in the execution of the program. See [Building and Debugging C Programs](../roadmap/build-and-debug-c.md) for some examples.
+Once you can reproduce the bug, try to find the smallest input that triggers it. Remove unrelated code a little at a time, checking after each change that the problem still occurs. A debugger can help you follow a pointer through several function calls and inspect the value it points to along the way. See [Building and Debugging C Programs](../roadmap/build-and-debug-c.md) for examples.
 
-If you decide to ask someone for help, give them enough information to understand the problem. Explain what you were trying to do, what you expected the program to do and what actually happened. Include the relevant build settings, error messages and enough code for someone else to reproduce the issue. Sometimes the process of reducing the problem to a small example is enough for you to discover what is wrong with it. If someone does provide a fix, make sure you understand why that fix works and test it on your program.
+You may discover the cause while reducing the program to a small example. If you're still stuck, that example gives someone else a way to reproduce the problem. Explain what you expected, what happened instead and how you built the program. Include the relevant compiler options and exact error messages. When someone suggests a fix, check that you understand why it works and test it in the original program.
 
 **Resources**
 

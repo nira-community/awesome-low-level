@@ -1,6 +1,6 @@
 ### Read What the Compiler Writes
 
-Once you have written and compiled a few C programs, come back to the [assembly example from earlier](README.md). It is worth looking at the output of the compiler for code which you already understand in C, as you can then see how the corresponding operations are expressed in assembly. Save the `add` function from the example in a file called `add.c` and try the following:
+Once you've compiled a few C programs, revisit the [assembly example from earlier](README.md). It's easier to follow the instructions when you already know what the function does. Save the `add` function in `add.c` and ask GCC to show you the assembly it generates.
 
 ```bash
 gcc -S -O1 -masm=intel add.c -o add.s   # writes the assembly to add.s

@@ -1,6 +1,6 @@
 ### Picking an Architecture
 
-One thing you will have to decide when learning assembly is which instruction set architecture to learn. Assembly written for one ISA is not generally usable on another, since the registers and instructions available are different. There can also be differences in calling conventions on the same ISA when working with different operating systems (System V on Linux and Microsoft x64 on Windows, for example). We recommend getting familiar with one architecture first. Many of the concepts you learn will still be applicable to the others.
+Start with one instruction set architecture (ISA). Each ISA has its own instructions and registers, so assembly written for one generally won't run on another. Even on the same processor, operating systems can use different calling conventions. For example, x86-64 Linux normally uses the System V convention, while Windows uses Microsoft x64. Once you've followed a function call on one platform, it's much easier to see what changes on the next.
 
 If you're not sure which one to pick, here's a quick guide:
 

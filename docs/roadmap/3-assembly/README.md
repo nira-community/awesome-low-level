@@ -1,12 +1,12 @@
 ## 3. Assembly
 
-In the computer fundamentals section we considered how the CPU fetches and executes instructions, but what does one of these instructions actually look like? Each instruction has a particular binary encoding. When programming with these instructions, it would be rather inconvenient to have to work with those encodings ourselves. [Assembly language](https://en.wikipedia.org/wiki/Assembly_language) allows us to express the instructions in a readable form, with the instructions available to us depending on the architecture we are using.
+We've seen how a CPU fetches and executes instructions. What does one of those instructions look like? The processor reads a binary encoding, but writing out the bits for every operation would quickly get tedious. [Assembly language](https://en.wikipedia.org/wiki/Assembly_language) lets you write the same instructions using short, readable names.
 
-The instruction set architecture (ISA) defines things such as the instructions the CPU supports, the registers available to the programmer and the rules for accessing memory. When you refer to an instruction by its name (or mnemonic) in assembly, you are describing an operation from that ISA. The assembler is responsible for producing the corresponding machine code.
+The processor's instruction set architecture (ISA) determines which instructions and registers you can use and how you can access memory. You write the name of an instruction (its mnemonic) along with any operands it needs. The assembler translates that combination into machine code.
 
 While most assembly instructions correspond directly to machine instructions, an assembler also provides additional features, such as labels, directives, macros, and sometimes pseudo-instructions that expand into real instructions.
 
-For now, spend some time getting familiar with what the registers are used for, how data is moved between registers and memory, and how the flow of execution is changed. There is no need to write entire applications in assembly at this point. When you get to C, you will be able to see some of these instructions in the assembly generated from your own programs.
+Start by following a value through a short function. Which register holds it when the function begins? Does the function read from memory, write to memory or branch to another instruction? Once you start writing C, you can ask the same questions about the assembly your compiler generates.
 
 Here's a small C function and the x86-64 assembly (Intel syntax) that [GCC](https://en.wikipedia.org/wiki/GNU_Compiler_Collection) produces for it with optimization turned on:
 

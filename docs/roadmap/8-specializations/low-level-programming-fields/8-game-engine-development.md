@@ -1,8 +1,8 @@
 #### 8. Game Engine Development
 
-If you have ever tried writing a game from scratch, you may have found that much of your time goes into writing things which are not specific to the game itself. You need code for displaying objects on the screen, playing audio, getting input from the player and perhaps simulating [physics](https://en.wikipedia.org/wiki/Physics_engine). If you were to write another game, you would probably want to make use of much of that code again. A [game engine](https://en.wikipedia.org/wiki/Game_engine) provides these reusable systems along with other facilities such as memory management. When developing an engine you are concerned with how those systems work and how they are used together.
+When you write a game from scratch, much of the code would be just as useful in your next game. Both games need to draw objects, play sounds, handle input and perhaps simulate [physics](https://en.wikipedia.org/wiki/Physics_engine). A [game engine](https://en.wikipedia.org/wiki/Game_engine) brings these reusable systems together and provides services such as memory management. As an engine developer, you also decide how the systems interact. For example, how does a collision in the physics simulation trigger a sound?
 
-C++ is commonly used to develop engines, although there are engines that use C# or Rust, and you may also encounter Lua for scripting. Some of the concepts worth looking into include rendering, physics, [entity-component systems (ECS)](https://en.wikipedia.org/wiki/Entity_component_system), memory allocators, multithreading and asset pipelines. There is quite a bit of overlap with graphics and audio programming, since working on those systems can be a substantial part of developing a game engine.
+Many engines use C++, though you'll also see C# and Rust, with languages such as Lua for scripting. Alongside rendering and physics, look into [entity-component systems (ECS)](https://en.wikipedia.org/wiki/Entity_component_system), memory allocators, multithreading and asset pipelines. Graphics and audio can each account for enough of the work to be a specialization in their own right.
 
 **Resources**
 

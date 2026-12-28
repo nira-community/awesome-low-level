@@ -1,10 +1,10 @@
 ### Building and Debugging C Programs
 
-There are two quite different situations you will come across when working on C programs. Sometimes you are unable to produce an executable because something went wrong when building the program. Other times you get an executable but it does not do what you expect when you run it. Learning how to work with the compiler and debugger directly from a terminal can help you understand both of these situations, even if you normally develop within an IDE.
+When a C program doesn't work, the first question is whether you managed to build it. If the build failed, the compiler or linker can usually tell you where to start looking. If the executable runs but produces the wrong result, a debugger can help you find out why. Even if you normally use an IDE, running these tools from a terminal makes it easier to see what each one does.
 
 #### From Source Code to a Program
 
-When you build a C program there are a number of operations which take place before you get the executable. First, the [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) processes directives such as `#include`. The compiler then takes the resulting source code and produces assembly. The assembler converts this into an object file, and finally the [linker](https://en.wikipedia.org/wiki/Linker_(computing)) combines the object files and required libraries to produce an executable.
+You can follow a C program through four stages as GCC builds it. First, the [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) handles directives such as `#include`. The compiler translates the resulting source into assembly, and the assembler turns that into an object file. Finally, the [linker](https://en.wikipedia.org/wiki/Linker_(computing)) combines the object files with the libraries the program needs to produce an executable.
 
 These commands use GCC in a Unix-like terminal. On Windows, you can follow along using WSL or a suitable GCC toolchain. Start with a small C program saved as `main.c`:
 
@@ -28,11 +28,11 @@ gcc main.o -o main       # link the executable
 
 You can usually build the same program with `gcc main.c -o main`. Try checking out the intermediate files to see what each stage produces, especially the assembly from [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md).
 
-Knowing which of these stages the error comes from gives you some idea of what to look for. For instance, if you declare a function and make use of it in your code, the compiler may have enough information to compile the call. The linker will still need to find the actual definition of the function in an object file or library. If it cannot do so, you will get a linker error even though the source compiled successfully. And if the program builds but behaves incorrectly, you then need to look at what happens during execution.
+The stage that failed gives you a clue about what to check. Suppose you've declared a function and called it from `main`. The declaration tells the compiler enough to compile the call, but the linker still has to find the function's definition. If you get an undefined reference, check whether you linked the object file or library that contains that definition.
 
 #### Debugging Your Code
 
-One way of investigating what a program is doing is to print values at different points in the code. As the problem becomes more involved, you might want to stop the program at a certain instruction or line of code and inspect its state without adding print statements everywhere. A debugger allows you to do this. It also lets you look at the [call stack](https://en.wikipedia.org/wiki/Call_stack), which can help you find out how execution reached a certain function when the program crashed.
+Once the program builds, you can investigate what happens as it runs. Printing a few values often helps, but adding print statements throughout a program gets tedious. A debugger lets you pause at a particular line or instruction and inspect the program's state. If the program crashes, the [call stack](https://en.wikipedia.org/wiki/Call_stack) shows you the chain of calls that led there.
 
 Compile the program with debug information and start GDB:
 

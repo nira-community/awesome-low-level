@@ -1,6 +1,6 @@
 ### If You're New to Programming
 
-You do not need a computer science (CS) background to start learning low-level programming. If you have no experience with programming at all, however, understand that you will have to learn how to express a problem in code before some of the more involved topics will make much sense. Take your time with the introductory material and try writing some programs as you go.
+You can start learning low-level programming without a computer science background. If you're new to programming, give yourself time to practice turning an idea into working code. Writing a few small programs as you go will make the later examples much easier to follow.
 
 Here's the order we suggest:
 

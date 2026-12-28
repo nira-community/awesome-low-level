@@ -1,8 +1,8 @@
 ## Before You Start
 
-You may have a particular reason for reading this wiki, such as wanting to write an OS or to program a microcontroller. Or you might simply be curious about what happens when a program you've written is executed. In any case, since we are learning to program at a comparatively low level of abstraction, it helps to have some idea of the machine that we are programming for. This is why we cover some digital electronics and computer fundamentals before moving into assembly and C.
+Perhaps you want to write an operating system or program a microcontroller. Or maybe you're curious about what happens when you run a program you've written. Either way, it helps to understand the machine that will execute your code. That's why the roadmap begins with digital electronics and computer fundamentals before moving on to assembly and C.
 
-You will find that some of the later topics make use of things introduced earlier in the roadmap. For example, if you are having trouble understanding what an address in memory represents when learning about pointers, you can refer back to computer fundamentals. The order is based largely on these dependencies. If you already understand a subject such as digital electronics, there is no point in going through the entire section again just for the sake of it.
+Each stage builds on a few ideas from earlier sections. If you're learning about pointers and can't quite picture what a memory address represents, for instance, revisit computer fundamentals. If you already understand a topic, skip ahead and come back when you need a refresher.
 
 Each stage starts with an explanation and a list of recommended resources. In most cases, start with the first resource, or choose one that suits the way you learn. You can work your way down the list when you want another explanation or a deeper look at a topic. There's no need to finish every resource before moving on.
 
