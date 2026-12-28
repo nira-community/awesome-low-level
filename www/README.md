@@ -32,6 +32,12 @@ Add Markdown pages under `docs/` and link them in the root README's table of con
 
 English is the source of truth. Translations mirror the English paths under `docs/translations/<language>/`, with `home.md` for the homepage and an optional `labels.json` for navigation labels. Missing translations fall back to English. Keep code and link destinations intact when translating.
 
+| Language | Status |
+| --- | --- |
+| English (`en`) | Original, complete |
+| Tamil (`ta`) | Fully translated |
+| Hindi (`hi`) | In progress; homepage available, remaining pages pending |
+
 ### Recommended creators
 
 Add a YouTube handle to [recommended-creators.md](../docs/recommended-creators.md):
