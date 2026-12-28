@@ -1,6 +1,6 @@
 ### Project-Based Learning
 
-You might be able to follow a tutorial on how to implement a particular data structure and understand most of the code being shown. But if you were to close the tutorial and attempt to implement it yourself, you may find that there are quite a few things you are unsure about.
+You might be able to follow a tutorial on how to implement a particular data structure and understand most of the code being shown. But if you close the tutorial and try to implement it yourself, you may find you're unsure about some of the details.
 
 When you follow a tutorial, many of the implementation decisions have already been made for you. You know what the next step is because the person writing the tutorial has worked it out beforehand. When writing your own program, you have to figure out these steps yourself.
 

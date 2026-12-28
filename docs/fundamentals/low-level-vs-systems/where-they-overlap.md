@@ -1,6 +1,6 @@
 #### Where They Overlap
 
-Suppose you are working on a game and find that it spends a considerable amount of time waiting for data from memory in its rendering loop. You might change the way the data is arranged so that more of it can be accessed through the CPU cache. What you are doing in this particular part of the game is low-level programming, even though we would not usually classify the game itself as systems software.
+Suppose you are working on a game and find that it spends a considerable amount of time waiting for data from memory in its rendering loop. You might change the way the data is arranged so that more of it can be accessed through the CPU cache. That optimization is an example of low-level programming, even though we would not usually classify the game itself as systems software.
 
 Consider a database server or a [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization). Both provide services which other software can use. Large parts of these programs need not deal directly with the CPU instructions or hardware registers, but those parts are still being developed as part of a system.
 

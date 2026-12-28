@@ -16,7 +16,7 @@ int *p = static_cast<int *>(malloc(10 * sizeof(int)));
 
 So why is C often recommended as the first language to learn for low-level programming? This recommendation has more to do with the things you will have to do when writing your programs than with which language came first.
 
-- **C** gives you direct access to memory through pointers, and in the case of dynamically allocated memory it is generally your responsibility to allocate and release it. The language itself has relatively few features. When you are learning about how objects are laid out in memory, how long they remain valid and how data is represented, you can concentrate on those things without also having to learn a large number of language features. This experience is useful later when trying to understand what an abstraction is doing on your behalf.
+- **C** gives you direct access to memory through pointers. When you use dynamic memory, you're generally responsible for allocating and releasing it. The language itself has relatively few features. When you are learning about how objects are laid out in memory, how long they remain valid and how data is represented, you can concentrate on those things without also having to learn a large number of language features. This experience is useful later when trying to understand what an abstraction is doing on your behalf.
 
 - **C++** builds on many of the low-level capabilities of C and provides [classes](https://en.wikipedia.org/wiki/Class_(computer_programming)), [templates](https://en.wikipedia.org/wiki/Template_(C++)), and [RAII](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization) for managing resource lifetimes. It also offers a richer [standard library](https://en.wikipedia.org/wiki/Standard_library).
 

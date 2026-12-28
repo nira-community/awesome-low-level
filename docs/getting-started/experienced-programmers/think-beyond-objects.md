@@ -47,7 +47,7 @@ int main(void) {
 >
 > Notice that `take_damage` receives `&player`, the address of the struct. C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value), so without the pointer, the function would only get a copy, and the original `health` would stay untouched.
 
-By passing a pointer to the function, we are able to modify the structure that exists in `main` rather than a separate copy of it. There is also something useful about having the operation separate from the data in this example. The arguments of the function show what data it operates on, and whether we need to give it a copy of that data or access to the original object. With larger amounts of data, such decisions can be important both for the behavior and the performance of the program.
+By passing a pointer to the function, we are able to modify the structure that exists in `main` rather than a separate copy of it. There is also something useful about having the operation separate from the data in this example. The function's parameters show what data it operates on and whether it takes a copy or a pointer to the original object. With larger amounts of data, such decisions can be important both for the behavior and the performance of the program.
 
 > OOP isn't necessarily bad or something to avoid. It's used a lot in C++, especially in game development, graphics, simulations, and large software projects. Just don't think it's the answer to every problem.
 
