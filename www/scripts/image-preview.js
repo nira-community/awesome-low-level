@@ -1,6 +1,13 @@
 const EXPAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>';
 const CLOSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
 
+export function isPreviewableImage(image) {
+  // Language and architecture logos use small, explicitly sized images.
+  const width = Number(image.getAttribute("width"));
+  return !(width > 0 && width <= 200) &&
+    !/(?:^|[^a-z])(?:logo|badge|icon)(?:[^a-z]|$)/i.test(image.alt);
+}
+
 export function createImagePreview(root, t = (text) => text) {
   const doc = root.ownerDocument;
   const dialog = doc.createElement("dialog");
@@ -43,6 +50,7 @@ export function createImagePreview(root, t = (text) => text) {
   function enhance() {
     for (const image of root.querySelectorAll("img[src]")) {
       if (image.closest(".image-preview-anchor, .creator-card")) continue;
+      if (!isPreviewableImage(image)) continue;
 
       // Keep existing image links and responsive picture elements intact.
       const target = image.closest("a") || image.closest("picture") || image;
