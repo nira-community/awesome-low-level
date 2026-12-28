@@ -50,14 +50,16 @@
     flex-shrink: 0;
 }
 
-.language-control {
+.language-control,
+.theme-control {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     color: var(--ink);
 }
 
-.language-control select {
+.language-control select,
+.theme-control select {
     font: inherit;
     font-size: var(--fs-xs);
     color: var(--ink);

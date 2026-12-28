@@ -47,6 +47,12 @@ export function addCodeCopyButtons(root, t = (text) => text) {
     const wrapper = doc.createElement("div");
     wrapper.className = "code-block";
 
+    const label = doc.createElement("span");
+    label.className = "code-language";
+    const lang = [...code.classList].find((name) => name.startsWith("language-"))?.slice(9);
+    const names = { c: "C", cpp: "C++", asm: "Assembly", x86asm: "Assembly", bash: "Bash", sh: "Shell", rust: "Rust", zig: "Zig", python: "Python", javascript: "JavaScript", text: t("Plain text") };
+    label.textContent = names[lang] ?? (lang ? lang.toUpperCase() : t("Code"));
+
     const button = doc.createElement("button");
     button.type = "button";
     button.className = "code-copy";
@@ -81,6 +87,6 @@ export function addCodeCopyButtons(root, t = (text) => text) {
     });
 
     pre.before(wrapper);
-    wrapper.append(pre, button, status);
+    wrapper.append(label, pre, button, status);
   }
 }

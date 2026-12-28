@@ -8,6 +8,13 @@
     <meta name="description"
         content="A curated collection of resources for learning low-level programming from the ground up" />
     <link rel="icon" href="./assets/fav.jpg">
+    <script>
+        try {
+            document.documentElement.dataset.theme = localStorage.getItem('nira-wiki-theme') === 'classic' ? 'classic' : 'tutorial';
+        } catch {
+            document.documentElement.dataset.theme = 'tutorial';
+        }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +38,7 @@
     <link rel="stylesheet" href="style/syntax.css" />
     <link rel="stylesheet" href="style/components/footer.css" />
     <link rel="stylesheet" href="style/responsive.css" />
+    <link rel="stylesheet" href="style/tutorial.css" />
 </head>
 
 <body>
@@ -41,6 +49,13 @@
                 <span class="brand-tag">Awesome Low Level</span>
             </a>
             <div class="topbar-actions">
+                <label class="theme-control" for="themeSelect">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor" stroke="none"/></svg>
+                    <select id="themeSelect" aria-label="Wiki theme">
+                        <option value="tutorial">Tutorial</option>
+                        <option value="classic">Classic</option>
+                    </select>
+                </label>
                 <label class="language-control" for="languageSelect">
                     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
                     <select id="languageSelect" aria-label="Wiki language">

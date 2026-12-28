@@ -1,0 +1,129 @@
+/* Optional light tutorial layout. The classic palette remains in theme.css. */
+:root[data-theme="tutorial"] {
+    color-scheme: light;
+    --bg: #f5f7fa;
+    --bg-panel: #ffffff;
+    --bg-raised: #edf2f7;
+    --ink: #202c3c;
+    --ink-soft: #344256;
+    --muted: #5d6c80;
+    --line: #dbe3ed;
+    --line-strong: #cbd6e4;
+    --accent: #185dbb;
+    --accent-visited: #6548a6;
+    --accent-soft: #e9f1fc;
+    --code-bg: #f6f8fc;
+    --shadow: rgba(29, 50, 78, 0.13);
+    --white: #162235;
+    --font-sans: "Segoe UI", "Noto Sans Tamil", "Noto Sans Devanagari", Arial, sans-serif;
+    --page-w: 1340px;
+    --radius: 6px;
+    --hl-keyword: #7c3fa0;
+    --hl-string: #217746;
+    --hl-number: #9c471b;
+    --hl-func: #185dbb;
+    --hl-attr: #945124;
+    --hl-comment: #637287;
+    --hl-deletion: #b42334;
+}
+
+[data-theme="tutorial"] body { line-height: 1.75; }
+[data-theme="tutorial"] ::selection { background: #cfdef8; color: #162235; }
+[data-theme="tutorial"] .topbar { border-top: 3px solid var(--accent); }
+[data-theme="tutorial"] .topbar-inner { padding-block: 13px; }
+[data-theme="tutorial"] .brand-title { background: var(--accent); color: #fff; font-weight: 700; }
+[data-theme="tutorial"] .brand-tag { font-weight: 600; }
+[data-theme="tutorial"] :is(.language-control, .theme-control) select { padding: 7px 9px; }
+[data-theme="tutorial"] .source-link { font-weight: 600; }
+
+[data-theme="tutorial"] .page { padding-top: 24px; }
+[data-theme="tutorial"] .hub { margin: 0; gap: 16px; }
+[data-theme="tutorial"] .box { padding: 16px; border-color: var(--line); }
+[data-theme="tutorial"] .box-head { flex-wrap: wrap; gap: 8px; }
+[data-theme="tutorial"] .box-title { font-size: var(--fs-sm); font-weight: 700; }
+[data-theme="tutorial"] .toc-tool { font-weight: 500; }
+[data-theme="tutorial"] .toc-tool::before,
+[data-theme="tutorial"] .toc-tool::after { content: none; }
+[data-theme="tutorial"] #toc { margin-top: 12px; padding-top: 8px; }
+[data-theme="tutorial"] #toc .toc-children { padding-left: 12px; }
+[data-theme="tutorial"] .toc-row { align-items: center; }
+[data-theme="tutorial"] .toc-row a { padding: 8px 10px; font-size: var(--fs-s); gap: 6px; }
+[data-theme="tutorial"] .toc-row a::before { content: none; }
+[data-theme="tutorial"] .toc-row a.current { color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
+[data-theme="tutorial"] .toc-toggle { color: var(--muted); }
+[data-theme="tutorial"] .toc-toggle:hover { color: var(--accent); }
+[data-theme="tutorial"] .cm-primary,
+[data-theme="tutorial"] .cm-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+[data-theme="tutorial"] .cm-btn:not(.cm-primary):hover { border-color: var(--accent); color: var(--accent); }
+[data-theme="tutorial"] .cm-label { letter-spacing: 0.03em; }
+
+[data-theme="tutorial"] .content { min-width: 0; background: var(--bg-panel); border: 1px solid var(--line); border-radius: 10px; padding: clamp(20px, 3vw, 42px); }
+[data-theme="tutorial"] .content :is(h1, h2) { font-weight: 700; }
+[data-theme="tutorial"] .content>h1:first-child,
+[data-theme="tutorial"] .content .view-title { font-size: var(--fs-2xl); padding-bottom: 14px; margin-bottom: 20px; border-color: var(--line); font-weight: 750; }
+[data-theme="tutorial"] .content h2 { padding-bottom: 8px; border-color: var(--line); }
+[data-theme="tutorial"] .content .meta { margin: -10px 0 22px; }
+[data-theme="tutorial"] .content p { margin-bottom: 17px; }
+[data-theme="tutorial"] .content ul { list-style: disc; }
+[data-theme="tutorial"] .content li { margin-bottom: 6px; }
+[data-theme="tutorial"] .content blockquote { background: var(--accent-soft); border-color: var(--line); border-left-color: var(--accent); border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--fs-sm); }
+[data-theme="tutorial"] .content :not(pre)>code { color: #704694; }
+[data-theme="tutorial"] .content table { background: var(--bg-panel); }
+[data-theme="tutorial"] .content th { background: var(--accent-soft); }
+
+/* Code presentation changes only visually; copied text stays untouched. */
+[data-theme="tutorial"] .content .code-block { overflow: hidden; background: var(--code-bg); border-color: var(--line-strong); margin-bottom: 22px; }
+[data-theme="tutorial"] .content .code-language { display: flex; align-items: center; min-height: 40px; padding: 6px 50px 6px 16px; background: #eaf0f8; color: var(--ink); border-bottom: 1px solid var(--line); font-size: var(--fs-xs); font-weight: 650; }
+[data-theme="tutorial"] .content .code-block pre { margin: 0; border-radius: 0; }
+[data-theme="tutorial"] .content pre code { color: var(--ink); font-size: 0.87rem; line-height: 1.65; padding: 16px 18px !important; }
+[data-theme="tutorial"] .content .code-copy { top: 4px; right: 8px; background: transparent; border-color: transparent; }
+[data-theme="tutorial"] .content .code-copy:hover { background: var(--bg-panel); border-color: var(--line-strong); }
+[data-theme="tutorial"] .creator-controls :is(input, select) { color-scheme: light; }
+[data-theme="tutorial"] .creator-tag { background: var(--accent-soft); color: var(--accent); }
+[data-theme="tutorial"] .pager { margin-top: 8px; padding-top: 0; border-top: 0; }
+[data-theme="tutorial"] .pager a { padding: 14px 18px; border-color: var(--line); }
+[data-theme="tutorial"] .pager a:hover { border-color: var(--accent); }
+
+@media (min-width: 901px) {
+    [data-theme="tutorial"] .page {
+        display: grid;
+        grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas: "sidebar breadcrumb" "sidebar article" "sidebar pager";
+        column-gap: 28px;
+        row-gap: 12px;
+        align-content: start;
+        align-items: start;
+    }
+    [data-theme="tutorial"] .hub {
+        grid-area: sidebar;
+        position: sticky;
+        top: 16px;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line-strong) transparent;
+    }
+    [data-theme="tutorial"] .hub>.box { min-width: 0; flex: none; }
+    [data-theme="tutorial"] .crumbs { grid-area: breadcrumb; margin: 0; }
+    [data-theme="tutorial"] .content { grid-area: article; }
+    [data-theme="tutorial"] .pager { grid-area: pager; }
+    [data-theme="tutorial"] .page:has(.crumbs[hidden]) { grid-template-rows: 1fr auto auto; grid-template-areas: "sidebar article" "sidebar pager" "sidebar ."; }
+}
+
+@media (max-width: 900px) {
+    [data-theme="tutorial"] .hub { margin-bottom: 20px; }
+    [data-theme="tutorial"] .content + .hub { margin-top: 20px; }
+    [data-theme="tutorial"] .toc-box { width: 100%; }
+}
+
+/* The two selectors and source link may need two rows on small screens. */
+@media (max-width: 640px) {
+    .topbar-inner { flex-wrap: wrap; }
+    .topbar-actions { flex-wrap: wrap; flex-shrink: 1; margin-left: 0; }
+    [data-theme="tutorial"] .content { padding: 20px 16px; }
+}

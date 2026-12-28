@@ -37,6 +37,7 @@ const dom = {
   contributors: getElement("cmContribs"),
   avatars: getElement("cmAvatars"),
   languageSelect: getElement("languageSelect"),
+  themeSelect: getElement("themeSelect"),
 };
 
 const state = {
@@ -152,7 +153,7 @@ function renderHome() {
   setTocOpen(true);
   state.toc?.setCurrent(state.lastRoute);
 
-  if (state.lastRoute) {
+  if (state.lastRoute && document.documentElement.dataset.theme !== "tutorial") {
     dom.hub.scrollIntoView();
   } else {
     window.scrollTo(0, 0);
@@ -178,7 +179,7 @@ async function renderSection(item, version) {
   dom.crumbs.hidden = false;
 
   dom.content.before(dom.hub);
-  setTocOpen(false);
+  setTocOpen(document.documentElement.dataset.theme === "tutorial" && window.matchMedia("(min-width: 901px)").matches);
   state.toc.setCurrent(item.id);
 
   const prev = prevOf(item);
@@ -359,6 +360,16 @@ function init() {
   window.history.scrollRestoration = "manual";
   document.title = REPO.name;
   document.documentElement.lang = language;
+  dom.themeSelect.value = document.documentElement.dataset.theme || "tutorial";
+  dom.themeSelect.setAttribute("aria-label", t("Wiki theme"));
+  for (const option of dom.themeSelect.options) option.textContent = t(option.textContent);
+  dom.themeSelect.addEventListener("change", () => {
+    const theme = dom.themeSelect.value === "classic" ? "classic" : "tutorial";
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("nira-wiki-theme", theme); } catch { /* Storage may be unavailable. */ }
+    setTocOpen(!state.lastRoute || (theme === "tutorial" && window.matchMedia("(min-width: 901px)").matches));
+    wikiPreview.hide();
+  });
   dom.languageSelect.value = language;
   dom.languageSelect.addEventListener("change", () => {
     window.location.assign(languageUrl(window.location.href, dom.languageSelect.value));

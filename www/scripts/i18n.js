@@ -20,6 +20,11 @@ export function translatedPath(path, language) {
 }
 
 const tamil = {
+  "Wiki theme": "விக்கியின் தோற்றம்",
+  "Tutorial": "பாடங்கள்",
+  "Classic": "பழைய தோற்றம்",
+  "Code": "Code",
+  "Plain text": "Plain text",
   "Contents": "உள்ளடக்கம்",
   "Breadcrumb": "பக்கத்தின் பாதை",
   "Section navigation": "பக்க வழிகாட்டி",
@@ -65,6 +70,11 @@ const tamil = {
 };
 
 const hindi = {
+  "Wiki theme": "विकी की थीम",
+  "Tutorial": "ट्यूटोरियल",
+  "Classic": "क्लासिक",
+  "Code": "Code",
+  "Plain text": "Plain text",
   "Contents": "विषय सूची",
   "Breadcrumb": "पृष्ठ का पथ",
   "Section navigation": "पृष्ठ नेविगेशन",
