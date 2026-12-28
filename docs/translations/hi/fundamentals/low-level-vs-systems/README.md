@@ -1,12 +1,12 @@
 ### Low-Level Programming vs Systems Programming
 
-You will often see the terms low-level programming and systems programming being used interchangeably. This is mainly because much of systems software is written in low-level languages, although the two terms do not necessarily refer to the same thing.
+आपने अक्सर देखा होगा कि लोग Low-Level Programming और Systems Programming शब्दों का इस्तेमाल एक-दूसरे की जगह करते हैं। ऐसा इसलिए है क्योंकि ज़्यादातर system software low-level languages में लिखा जाता है। हालांकि, इन दोनों का मतलब एक जैसा नहीं है।
 
-When we talk about **low-level programming**, we are generally concerned with how a program works at the machine level. For example, when working with an array of data, you might be interested in how the elements are laid out in memory, how much space they occupy, or how the CPU accesses them. You may also be working with registers, instructions and pointers directly. These are things that higher-level languages often allow you to deal with at a greater level of abstraction.
+जब हम **Low-Level Programming** की बात करते हैं, तो हमारा ध्यान इस बात पर होता है कि कोई प्रोग्राम machine level पर कैसे काम करता है। उदाहरण के लिए, अगर आप data के किसी array के साथ काम कर रहे हैं, तो आप यह समझना चाह सकते हैं कि उसके elements memory में कैसे रखे जाते हैं, वे कितनी memory लेते हैं और CPU उन्हें कैसे access करता है। आप सीधे registers, instructions और pointers के साथ भी काम कर सकते हैं। High-level languages आमतौर पर इन चीज़ों को समझने और इस्तेमाल करने के लिए abstraction की एक layer देती हैं।
 
-**[Systems programming](https://en.wikipedia.org/wiki/Systems_programming)** refers to the development of software which other software relies on. Operating systems, compilers, device drivers, databases, [runtimes](https://en.wikipedia.org/wiki/Runtime_system), networking software and servers are some examples of this.
+**[Systems Programming](https://en.wikipedia.org/wiki/Systems_programming)** का मतलब ऐसे software को develop करना है जिस पर दूसरे software निर्भर करते हैं। Operating systems, compilers, device drivers, databases, [runtimes](https://en.wikipedia.org/wiki/Runtime_system), networking software और servers इसके कुछ उदाहरण हैं।
 
-Now, just because you are writing systems software does not mean that every part of your program needs to be written at a low level. A server, for example, can be written in Go without having to manually manage its memory, and it would still fall under systems programming. Similarly, you can do low-level programming when optimizing parts of an application which is not necessarily systems software.
+लेकिन इसका मतलब यह नहीं है कि system software का हर हिस्सा low-level language में ही लिखा जाना चाहिए। उदाहरण के लिए, आप Go में एक server बना सकते हैं, जिसमें आपको manually memory manage करने की ज़रूरत नहीं होती। फिर भी यह Systems Programming ही कहलाएगा। इसी तरह, किसी सामान्य application के कुछ हिस्सों को optimize करने के लिए आप Low-Level Programming कर सकते हैं, भले ही वह application system software न हो।
 
 **Resources**
 
