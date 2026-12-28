@@ -1,6 +1,6 @@
 ### How to Stay Safe in C
 
-A C program can compile without errors and still contain quite serious mistakes. Some of these result in undefined behavior, so the fact that your program appears to work is not necessarily an indication that the code is correct. There are a few habits worth developing, along with tools you can use to find such problems.
+A C program can compile without errors and still contain quite serious mistakes. Some of these result in undefined behavior, so a program can appear to work even when the code is incorrect. There are a few habits worth developing, along with tools you can use to find such problems.
 
 **1. Keep track of array bounds.** Where possible, calculate the number of elements from the array itself instead of entering its length by hand. Remember that if an array has `n` elements, the last valid index is `n - 1`, which is why we use `<` rather than `<=` in the loop below. The standard unsigned type used to represent object sizes, `size_t`, is also commonly used for array indexes.
 

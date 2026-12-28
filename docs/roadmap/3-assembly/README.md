@@ -1,6 +1,6 @@
 ## 3. Assembly
 
-In the computer fundamentals section we considered how the CPU fetches and executes instructions, but what does one of these instructions actually look like? Each instruction has a particular binary encoding. When programming with these instructions, it would be rather inconvenient to have to work with those encodings ourselves. [Assembly language](https://en.wikipedia.org/wiki/Assembly_language) allows us to express the instructions in a readable form, with the instructions available to us depending on the architecture we are using.
+In the computer fundamentals section, we considered how the CPU fetches and executes instructions. What does one of these instructions actually look like? Each instruction has a particular binary encoding. When programming with these instructions, it would be rather inconvenient to have to work with those encodings ourselves. [Assembly language](https://en.wikipedia.org/wiki/Assembly_language) allows us to express the instructions in a readable form, with the instructions available to us depending on the architecture we are using.
 
 The instruction set architecture (ISA) defines things such as the instructions the CPU supports, the registers available to the programmer and the rules for accessing memory. When you refer to an instruction by its name (or mnemonic) in assembly, you are describing an operation from that ISA. The assembler is responsible for producing the corresponding machine code.
 

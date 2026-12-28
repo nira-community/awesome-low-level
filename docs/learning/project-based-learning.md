@@ -2,7 +2,7 @@
 
 You might be able to follow a tutorial on how to implement a particular data structure and understand most of the code being shown. But if you were to close the tutorial and attempt to implement it yourself, you may find that there are quite a few things you are unsure about.
 
-When following a tutorial, many of the decisions regarding the implementation have already been made for you. You know what the next step is because the person writing the tutorial has worked it out beforehand. When writing your own program, you have to figure out these steps yourself.
+When you follow a tutorial, many of the implementation decisions have already been made for you. You know what the next step is because the person writing the tutorial has worked it out beforehand. When writing your own program, you have to figure out these steps yourself.
 
 If you have been learning about linked lists, try implementing one in C that allows you to insert and remove nodes. How are you going to represent each node? What happens when you remove the first node in the list? What if the list is empty? These are some of the things you will have to consider when coming up with your own implementation.
 

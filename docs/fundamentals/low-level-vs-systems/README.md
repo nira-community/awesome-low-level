@@ -1,6 +1,6 @@
 ### Low-Level Programming vs Systems Programming
 
-You will often see the terms low-level programming and systems programming being used interchangeably. This is mainly because much of systems software is written in low-level languages, although the two terms do not necessarily refer to the same thing.
+You will often see the terms low-level programming and systems programming being used interchangeably. This is mainly because much systems software is written in low-level languages, although the two terms do not necessarily refer to the same thing.
 
 When we talk about **low-level programming**, we are generally concerned with how a program works at the machine level. For example, when working with an array of data, you might be interested in how the elements are laid out in memory, how much space they occupy, or how the CPU accesses them. You may also be working with registers, instructions and pointers directly. These are things that higher-level languages often allow you to deal with at a greater level of abstraction.
 

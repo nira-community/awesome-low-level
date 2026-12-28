@@ -4,7 +4,7 @@ There are two quite different situations you will come across when working on C 
 
 #### From Source Code to a Program
 
-When you build a C program there are a number of operations which take place before you get the executable. First, the [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) processes directives such as `#include`. The compiler then takes the resulting source code and produces assembly. The assembler converts this into an object file, and finally the [linker](https://en.wikipedia.org/wiki/Linker_(computing)) combines the object files and required libraries to produce an executable.
+When you build a C program, several steps take place before you get the executable. First, the [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) processes directives such as `#include`. The compiler then takes the resulting source code and produces assembly. The assembler converts this into an object file, and finally the [linker](https://en.wikipedia.org/wiki/Linker_(computing)) combines the object files and required libraries to produce an executable.
 
 These commands use GCC in a Unix-like terminal. On Windows, you can follow along using WSL or a suitable GCC toolchain. Start with a small C program saved as `main.c`:
 
@@ -28,7 +28,7 @@ gcc main.o -o main       # link the executable
 
 You can usually build the same program with `gcc main.c -o main`. Try checking out the intermediate files to see what each stage produces, especially the assembly from [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md).
 
-Knowing which of these stages the error comes from gives you some idea of what to look for. For instance, if you declare a function and make use of it in your code, the compiler may have enough information to compile the call. The linker will still need to find the actual definition of the function in an object file or library. If it cannot do so, you will get a linker error even though the source compiled successfully. And if the program builds but behaves incorrectly, you then need to look at what happens during execution.
+Knowing which stage produced the error helps you decide what to look for. For instance, if you declare a function and make use of it in your code, the compiler may have enough information to compile the call. The linker will still need to find the actual definition of the function in an object file or library. If it cannot do so, you will get a linker error even though the source compiled successfully. And if the program builds but behaves incorrectly, you then need to look at what happens during execution.
 
 #### Debugging Your Code
 

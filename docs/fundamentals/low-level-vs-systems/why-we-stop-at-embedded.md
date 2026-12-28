@@ -1,6 +1,6 @@
 #### Why We Stop at Embedded
 
-Almost any kind of software can involve some amount of low-level programming. You might come across it when optimizing a video codec, a database, a game or even a web server. If we were to cover every area of software development where low-level programming can be useful, this wiki would become rather large. What we are mostly interested in here is the part which overlaps with systems programming, particularly software and infrastructure that other programs rely on. This is generally what we mean when referring to low-level programming throughout the guide.
+Almost any kind of software can involve some amount of low-level programming. You might come across it when optimizing a video codec, a database, a game or even a web server. If we were to cover every area of software development where low-level programming can be useful, this wiki would become rather large. We focus on the overlap with systems programming, particularly software and infrastructure that other programs rely on. This is generally what we mean when referring to low-level programming throughout the guide.
 
 [Embedded systems](https://en.wikipedia.org/wiki/Embedded_system) are about as close to the hardware as this wiki goes. [Firmware](https://en.wikipedia.org/wiki/Firmware) controls the device itself, so it often provides the foundation that the rest of the software relies on.
 

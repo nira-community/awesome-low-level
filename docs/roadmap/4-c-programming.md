@@ -2,7 +2,7 @@
 
 <img width="150" alt="c_512x512" src="https://github.com/user-attachments/assets/4b52552b-d591-4bf8-9d59-64f2e86d61cc" />
 
-Up to this point we've mostly been learning about the computer itself and the instructions it executes. When learning C you will start working with some of these concepts yourself. A pointer, for example, represents an address you can use to access an object in memory. If you look at the assembly produced for a function, you might also be able to see how some of its local variables are stored in a [stack frame](https://en.wikipedia.org/wiki/Call_stack#Structure). Having already learned a little about the hardware helps you make sense of these features of the language.
+Up to this point we've mostly been learning about the computer itself and the instructions it executes. When learning C, you will start working with some of these concepts yourself. A pointer, for example, represents an address you can use to access an object in memory. If you look at the assembly produced for a function, you might also be able to see how some of its local variables are stored in a [stack frame](https://en.wikipedia.org/wiki/Call_stack#Structure). Having already learned a little about the hardware helps you make sense of these features of the language.
 
 If you're wondering why this roadmap starts with C, see [Why Learn C?](../fundamentals/c/README.md) and [C vs C++](../fundamentals/c/c-vs-cpp.md).
 

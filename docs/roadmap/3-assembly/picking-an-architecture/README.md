@@ -5,7 +5,7 @@ One thing you will have to decide when learning assembly is which instruction se
 If you're not sure which one to pick, here's a quick guide:
 
 - **Regular PC or laptop with an Intel or AMD chip:** go with [x86-64](x86-64.md).
-- **Apple Silicon Mac, Raspberry Pi, or you're leaning toward embedded systems:** go with [ARM](arm.md).
+- **You use an Apple Silicon Mac or Raspberry Pi, or you're leaning toward embedded systems:** go with [ARM](arm.md).
 - **You want to see how an instruction set is designed, or you'd rather use a simulator:** go with [RISC-V](risc-v.md).
 
 > The easiest choice is usually the architecture of the machine you already own. You can assemble, run, and debug your programs directly without any extra setup.

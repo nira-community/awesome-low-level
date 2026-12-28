@@ -2,7 +2,7 @@
 
 In many higher-level languages you may not have had to concern yourself with the lifetime of a particular allocation or whether a pointer still refers to valid memory. When programming in C, much of this becomes your responsibility. If you are not careful, you can encounter problems such as [invalid memory access](https://en.wikipedia.org/wiki/Segmentation_fault), [buffer overflows](https://en.wikipedia.org/wiki/Buffer_overflow), [memory leaks](https://en.wikipedia.org/wiki/Memory_leak), [undefined behavior](https://en.wikipedia.org/wiki/Undefined_behavior), and [pointer-related bugs](https://en.wikipedia.org/wiki/Stale_pointer_bug).
 
-An out-of-bounds array access is a simple example of how these bugs can easily arise:
+An out-of-bounds array access is a simple example:
 
 ```c
 int numbers[3] = {10, 20, 30};

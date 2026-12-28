@@ -1,6 +1,6 @@
 ### Reading Documentation and Source Code
 
-As you get further into low-level programming, you will probably encounter things for which there is no tutorial covering exactly what you want to do. This is where learning to read documentation becomes useful. Suppose you have used `fread` to read data from a file before. Do you know what its return value represents, or how you can tell whether you've reached the end of the file? You can find these details in the documentation even if they were not covered by the tutorial where you first saw the function.
+As you get further into low-level programming, you'll probably run into problems that tutorials don't cover. This is where learning to read documentation becomes useful. Suppose you have used `fread` to read data from a file before. Do you know what its return value represents, or how you can tell whether you've reached the end of the file? You can find these details in the documentation even if they were not covered by the tutorial where you first saw the function.
 
 If you're developing on Linux, you'll often come across manual pages for system calls and library functions. For example, `man 2 read` explains the interface for the `read` system call, while `man 3 printf` describes the `printf` library function. Pay attention to the platform and version that the documentation refers to, since behavior supported by one operating system or compiler isn't necessarily available on another.
 

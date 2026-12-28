@@ -4,11 +4,11 @@
   <img width="1800" alt="Stack" src="https://github.com/user-attachments/assets/16045354-e2ce-41f2-9e03-4bac5e952580" />
 </p>
 
-When you create a program, the CPU does not see your functions, loops and variables in the form in which you've written them. What it receives are instructions which it can execute. The diagram above illustrates the path from the actual hardware to the languages we use to program.
+When you create a program, the CPU does not see your functions, loops and variables in the form in which you've written them. It receives instructions it can execute. The diagram above illustrates the path from the actual hardware to the languages we use to program.
 
 The lowest layer represents the physical components and circuits of the CPU. [Machine code](https://en.wikipedia.org/wiki/Machine_code) is the binary representation of the instructions specified by the CPU's instruction set architecture (ISA). Assembly language allows us to represent these instructions in a readable form without manually writing their binary encodings.
 
-It is certainly not very practical to express every operation in terms of individual instructions. Higher-level languages allow us to express operations in a manner closer to the problem we are trying to solve. [Compilers](https://en.wikipedia.org/wiki/Compiler) translate the source into machine code or another representation, while [interpreters](<https://en.wikipedia.org/wiki/Interpreter_(computing)>) execute programs through a runtime environment. The further these facilities abstract us away from the machine instructions, the less of the underlying work we have to deal with ourselves.
+It is certainly not very practical to express every operation in terms of individual instructions. Higher-level languages allow us to express operations in a manner closer to the problem we are trying to solve. [Compilers](https://en.wikipedia.org/wiki/Compiler) translate the source into machine code or another representation, while [interpreters](<https://en.wikipedia.org/wiki/Interpreter_(computing)>) execute programs through a runtime environment. The more these tools hide the details of machine instructions, the less of the underlying work we have to do ourselves.
 
 In [low-level programming](https://en.wikipedia.org/wiki/Low-level_programming_language), however, many of these details are of interest to us. You may be concerned with how data is stored in [memory](https://en.wikipedia.org/wiki/Computer_memory), how it is manipulated by the [CPU](https://en.wikipedia.org/wiki/Central_processing_unit) or how best to use the resources available on the hardware. That said, we do not necessarily want to remove all these abstractions, but to retain control over those aspects when required.
 

@@ -1,6 +1,6 @@
 ## Getting Started
 
-What you should study before getting into low-level programming depends somewhat on your experience with programming. Someone who has been writing applications for a few years will probably not need the same introductory material as someone who has never written a program. The roadmap in this wiki covers the fundamentals and provides resources for each of them, some of which deal with much the same material. You do not need to go through every resource.
+What you should study before getting into low-level programming depends somewhat on your programming experience. Someone who has been writing applications for a few years will probably not need the same introductory material as someone who has never written a program. The roadmap in this wiki covers the fundamentals and provides resources for each topic. Some of the resources cover much the same material. You do not need to go through every resource.
 
 If you're new to the subject, start with [What Is Low-Level Programming?](../fundamentals/low-level-programming.md) and [Low-Level Programming vs Systems Programming](../fundamentals/low-level-vs-systems/README.md). These will give you some context for what you'll be learning and why the same concepts appear in so many different fields.
 

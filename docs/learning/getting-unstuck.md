@@ -1,6 +1,6 @@
 ### Getting Unstuck
 
-When a program does not behave as expected, you can spend quite a lot of time changing parts of the code without really knowing where the problem lies. Take a function that returns the wrong value, for example. Before going through the entire implementation of that function, check whether the arguments being passed to it are actually the ones you expect. If they are wrong, you already know there is something earlier in the program you need to investigate.
+When a program does not behave as expected, you can spend quite a lot of time changing parts of the code without really knowing where the problem lies. Take a function that returns the wrong value, for example. Before going through the entire implementation of that function, check whether it receives the arguments you expect. If they are wrong, you already know there is something earlier in the program you need to investigate.
 
 It is often easier to work out the cause of a bug when you can reproduce it with a smaller piece of code. Try removing parts of the program that have nothing to do with the problem, or see if you can reproduce it with a particular input. A debugger is especially useful when dealing with things such as pointers and function calls, since it lets you inspect the values involved at different points in the execution of the program. See [Building and Debugging C Programs](../roadmap/build-and-debug-c.md) for some examples.
 

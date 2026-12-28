@@ -1,6 +1,6 @@
 ### Using AI Tools
 
-When you give a piece of code to an AI tool because you are having trouble debugging it, you might get another piece of code which appears to work. The problem with this when learning is that you may still have no idea why your original code did not work. Try to narrow down the problem yourself before using the tool, so that you have some idea of whether the explanation it gives you makes sense.
+When you give a piece of code to an AI tool because you are having trouble debugging it, you might get another piece of code which appears to work. When you're learning, you may still have no idea why your original code didn't work. Try to narrow down the problem yourself before using the tool, so that you have some idea of whether the explanation it gives you makes sense.
 
 There are things for which AI tools can be quite useful, such as explaining an error message, giving you another explanation of a concept, finding relevant documentation or pointing out a possible mistake in your reasoning. You can also ask about syntax or how an [API](https://en.wikipedia.org/wiki/API) works. Bear in mind that an answer about an API, a particular language standard or the behavior of your machine should be checked against the relevant documentation.
 
