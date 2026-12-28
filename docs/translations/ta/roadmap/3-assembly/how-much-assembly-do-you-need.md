@@ -1,15 +1,15 @@
-### எவ்வளவு Assembly தெரியணும்?
+### எவ்வளவு Assembly தெரிய வேண்டும்?
 
-Architecture reference manual திறந்தா எக்கச்சக்க instructions இருக்கும். எல்லாத்தையும் மனப்பாடம் பண்ணணும்னு இல்லை. Low-level programming-ல நாம பார்க்குற assembly-ல பெரும்பகுதி compiler generate பண்ணியது தான். Registers, memory values எப்படி மாறுதுன்னு follow பண்ணத் தெரிஞ்சா போதும்; புதுசா instruction வந்தா reference manual-ல பார்த்துப் புரிஞ்சுக்கலாம்.
+Architecture reference manual திறந்தால் ஏராளமான instructions இருக்கும். அனைத்தையும் மனப்பாடம் செய்ய வேண்டியதில்லை. Low-level programming-இல் நாம் பார்க்கும் assembly-இல் பெரும்பகுதி compiler generate செய்தது தான். Registers, memory values எப்படி மாறுகிறது என்று பின்பற்றத் தெரிந்தால் போதும்; புதிதாக instruction வந்தால் reference manual-இல் பார்த்துப் புரிந்துகொள்ளலாம்.
 
-அதுக்கு மேல தேவைப்படுற assembly உங்க field-ஐப் பொறுத்தது. Graphics, game engine, network server-ல particular bug debug பண்ணவோ performance பார்க்கவோ assembly தேவைப்படலாம். Kernel, firmware எழுதும்போது processor-specific instructions தேவைப்படும். Compiler, security fields-ல generate ஆகுற instructions-ஏ ஆர்வமான விஷயமா இருக்கலாம்.
+அதற்கு மேல தேவைப்படும் assembly உங்கள் துறையைப் பொறுத்தது. Graphics, game engine, network server-இல் குறிப்பிட்ட bug debug செய்யவோ performance பார்க்கவோ assembly தேவைப்படலாம். Kernel, firmware எழுதும்போது processor-specific instructions தேவைப்படும். Compiler, security துறைகளில் generate ஆகும் instructions-ஏ ஆர்வமான விஷயமாக இருக்கலாம்.
 
-எந்த field-ஆ இருந்தாலும் இந்த அளவுக்கு assembly படிக்க தெரிஞ்சிருக்கட்டும்:
+எந்தத் துறையாக இருந்தாலும் இந்த அளவுக்கு assembly படிக்க தெரிந்திருக்கட்டும்:
 
-- Registers எதுக்கு பயன்படுது
-- Data move பண்ணுறது (memory-ல இருந்து load, store)
+- Registers எதற்கு பயன்படுகிறது
+- Data move செய்வது (memory-இல் இருந்து load, store)
 - Basic arithmetic, logic instructions
-- Comparisons, jumps (`if`, loops எப்படி நடக்குது)
-- [stack](https://en.wikipedia.org/wiki/Call_stack), functions எப்படி call, return ஆகுது
+- Comparisons, jumps (`if`, loops எப்படி நடக்கிறது)
+- [stack](https://en.wikipedia.org/wiki/Call_stack), functions எப்படி call, return ஆகிறது
 
-இதெல்லாம் தெரிஞ்சா compiler generate பண்ணுற code படிக்கவும் [debugger](https://en.wikipedia.org/wiki/Debugger)-ல step பண்ணவும் crash புரிஞ்சுக்கவும் உதவும். Boot code, interrupt handlers, tight performance routines போன்ற சில இடங்களில் கையால் assembly எழுத வேண்டியிருக்கும். தேவைப்படும்போது அதைக் கத்துக்கலாம்.
+இவை அனைத்தும் தெரிந்தால் compiler generate செய்யும் code படிக்கவும் [debugger](https://en.wikipedia.org/wiki/Debugger)-இல் step செய்யவும் crash புரிந்துகொள்ளவும் உதவும். Boot code, interrupt handlers, tight performance routines போன்ற சில இடங்களில் கையால் assembly எழுத வேண்டியிருக்கும். தேவைப்படும்போது அதைக் கற்றுக்கொள்ளலாம்.

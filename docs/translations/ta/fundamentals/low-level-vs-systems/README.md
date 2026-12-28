@@ -1,12 +1,12 @@
 ### Low-Level Programming vs Systems Programming
 
-Low-level programming, systems programming ரெண்டையும் ஒரே அர்த்தத்துல பயன்படுத்துறதைப் பார்த்திருப்பீங்க. Systems software பெரும்பாலும் low-level languages-ல எழுதப்படுறதால தான் அந்தப் பழக்கம் வந்தது. ஆனா ரெண்டுக்கும் வித்தியாசம் இருக்கு.
+Low-level programming, systems programming இரண்டையும் ஒரே பொருளில் பயன்படுத்துவதைப் பார்த்திருப்பீர்கள். Systems software பெரும்பாலும் low-level languages-இல் எழுதப்படுவதால் தான் அந்தப் பழக்கம் வந்தது. ஆனால் இரண்டிற்கும் வித்தியாசம் இருக்கிறது.
 
-**Low-level programming** என்பது program machine level-ல எப்படி வேலை செய்யுது என்பதைக் கவனிக்கிற programming. உதாரணத்துக்கு array-ல இருக்கிற elements memory-ல எப்படி அமைஞ்சிருக்கு, எவ்வளவு இடம் எடுக்குது, CPU எப்படி access பண்ணுதுனு ஆராயலாம். Registers, instructions, pointers-ஐ நேரடியா கையாள வேண்டியிருக்கும். High-level languages-ல இதே வேலையை abstraction மூலமா செய்யலாம்.
+**Low-level programming** என்பது program machine level-இல் எப்படி வேலை செய்கிறது என்பதைக் கவனிக்கும் programming. உதாரணத்திற்கு array-இல் இருக்கும் elements memory-இல் எப்படி அமைந்துள்ளது, எவ்வளவு இடம் எடுக்கிறது, CPU எப்படி access செய்கிறது என்று ஆராயலாம். Registers, instructions, pointers-ஐ நேரடியாகக் கையாள வேண்டியிருக்கும். High-level languages-இல் இதே வேலையை abstraction மூலம் செய்யலாம்.
 
-**[Systems programming](https://en.wikipedia.org/wiki/Systems_programming)**-ல நாம உருவாக்குற software-ஐ மற்ற software பயன்படுத்திக் கொள்ளும். Operating systems, compilers, device drivers, databases, [runtimes](https://en.wikipedia.org/wiki/Runtime_system), networking software, servers இதுக்குச் சில examples.
+**[Systems programming](https://en.wikipedia.org/wiki/Systems_programming)**-இல் நாம் உருவாக்கும் software-ஐ மற்ற software பயன்படுத்திக் கொள்ளும். Operating systems, compilers, device drivers, databases, [runtimes](https://en.wikipedia.org/wiki/Runtime_system), networking software, servers இதற்குச் சில examples.
 
-Systems software எழுதுறீங்கன்னா அதோட எல்லா code-உம் low-level-ல இருக்கணும்னு இல்ல. Memory-ஐ manually manage பண்ணாம Go-ல server எழுதினாலும் அது systems programming தான். அதே நேரம் ஒரு சாதாரண application-ஐ optimize பண்ண low-level code எழுதலாம்; அந்த application systems software-ஆ இருக்க வேண்டிய அவசியமில்லை.
+Systems software எழுதினால் அதன் அனைத்து code-உம் low-level-இல் இருக்க வேண்டியதில்லை. Memory-ஐ manually manage செய்யாமல் Go-இல் server எழுதினாலும் அது systems programming தான். அதே நேரம் ஒரு சாதாரண application-ஐ optimize செய்ய low-level code எழுதலாம்; அந்த application systems software-ஆக இருக்க வேண்டிய அவசியமில்லை.
 
 **Resources**
 

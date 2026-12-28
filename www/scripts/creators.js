@@ -269,7 +269,7 @@ function createCreatorCard(creator, index, onTopicSelect, t, language) {
     tag.type = 'button';
     tag.className = 'creator-tag';
     tag.textContent = topic;
-    tag.setAttribute('aria-label', language === 'ta' ? `${topic} மூலம் filter பண்ணுங்க` : `Filter by ${topic}`);
+    tag.setAttribute('aria-label', language === 'ta' ? `${topic} அடிப்படையில் தேர்வு செய்யுங்கள்` : `Filter by ${topic}`);
     tag.addEventListener('click', () => {
       onTopicSelect(topic);
     });
@@ -351,7 +351,7 @@ export function createCreatorDirectory(root, metadata = {}, t = (text) => text, 
         visible++;
       }
     }
-    count.textContent = language === 'ta' ? `${creators.length} creators-ல் ${visible} பேர் காட்டப்படுகிறாங்க` : `Showing ${visible} of ${creators.length} creators`;
+    count.textContent = language === 'ta' ? `${creators.length} creators-இல் ${visible} பேர் காட்டப்படுகிறார்கள்` : `Showing ${visible} of ${creators.length} creators`;
     empty.hidden = visible !== 0;
   }
 

@@ -1,7 +1,7 @@
 # Awesome Low Level
 
-Low-level programming கத்துக்கணும்னு இருக்கா? Hardware எப்படி வேலை செய்யுதுன்றதில் ஆரம்பிச்சு C, systems software, அதுக்குள்ள இருக்கிற வெவ்வேறு fields வரைக்கும் இந்த community guide-ல படிக்கலாம்.
+Low-level programming கற்றுக்கொள்ள விரும்புகிறீர்களா? Hardware எவ்வாறு வேலை செய்கிறது என்பதிலிருந்து C, systems software மற்றும் பல்வேறு சிறப்புத் துறைகள் வரை இந்த community guide-இல் படிக்கலாம்.
 
-Programming புதுசுனா Getting Started-ல இருந்து ஆரம்பிங்க. Basics தெரிஞ்சிருந்தா நேரடியா roadmap-க்கு போங்க; உங்களுக்குத் தேவையான language, specialization பற்றிய section-ஐ reference-ஆவும் பயன்படுத்தலாம். எல்லாத்தையும் முதல் பக்கத்துல இருந்து வரிசையா படிக்கணும்னு அவசியமில்லை.
+Programming-க்கு நீங்கள் புதியவராக இருந்தால் Getting Started பகுதியிலிருந்து தொடங்குங்கள். அடிப்படைகள் தெரிந்திருந்தால் நேரடியாக roadmap-க்குச் செல்லலாம். உங்களுக்குத் தேவையான language அல்லது specialization பற்றிய பகுதியை reference-ஆகவும் பயன்படுத்தலாம். இந்த guide முழுவதையும் வரிசையாகப் படிக்க வேண்டிய அவசியமில்லை.
 
 ---

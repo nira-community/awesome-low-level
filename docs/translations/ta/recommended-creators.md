@@ -1,6 +1,6 @@
-# பரிந்துரைக்கிற creators
+# பரிந்துரைக்கப்படும் creators
 
-நாங்க recommend பண்ணுற creators சிலர் கீழே இருக்காங்க. சிலர் low-level programming பொதுவா cover பண்ணுவாங்க; இன்னும் சிலர் particular fields மேல focus பண்ணுவாங்க. உங்களுக்கு ஆர்வம் இருக்கிற topic-ஐ cover பண்ணுற channels-ல ஆரம்பிக்கலாம்.
+நாங்கள் பரிந்துரைக்கும் creators சிலர் கீழே இருக்கிறார்கள். சிலர் low-level programming பொதுவாக cover செய்வார்கள்; இன்னும் சிலர் குறிப்பிட்ட துறைகள் மீது கவனம் செலுத்துவார்கள். உங்களுக்கு ஆர்வம் இருக்கும் தலைப்பை cover செய்யும் channels-இல் ஆரம்பிக்கலாம்.
 
 - <https://youtube.com/@3blue1brown>
 - <https://www.youtube.com/@Acerola_t>

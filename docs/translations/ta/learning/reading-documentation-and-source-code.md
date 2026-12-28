@@ -1,7 +1,7 @@
-### Documentation மற்றும் Source Code படிக்குறது
+### Documentation மற்றும் Source Code ஆகியவற்றைப் படிப்பது
 
-போகப் போக நீங்க செய்ய நினைக்கிற வேலையை அப்படியே சொல்லித் தர்ற tutorial கிடைக்காது. அப்ப documentation படிக்கத் தெரிஞ்சிருக்கணும். File-ல இருந்து data படிக்க `fread` பயன்படுத்தியிருப்பீங்க. அது return பண்ற value என்ன குறிக்குது, file முடிஞ்சதை எப்படி தெரிஞ்சுக்கலாம்? Tutorial-ல சொல்லலனாலும் documentation-ல அந்த details கிடைக்கும்.
+போகப் போக நீங்கள் செய்ய நினைக்கும் வேலையை அப்படியே சொல்லித் தரும் tutorial கிடைக்காது. அப்போது documentation படிக்கத் தெரிந்திருக்க வேண்டும். File-இல் இருந்து data படிக்க `fread` பயன்படுத்தியிருப்பீர்கள். அது return செய்யும் value என்ன குறிக்கிறது, file முடிந்ததை எப்படி தெரிந்துகொள்ளலாம்? Tutorial-இல் சொல்லாவிட்டாலும் documentation-இல் அந்த விவரங்கள் கிடைக்கும்.
 
-Linux-ல system calls, library functions-க்கு manual pages பார்க்கலாம். `man 2 read` என்பது `read` system call interface; `man 3 printf` என்பது `printf` library function பற்றியது. எந்த platform, எந்த version-க்கான documentation படிக்கிறீங்கன்னு கவனிங்க. ஒரு OS அல்லது compiler support பண்ற behavior இன்னொன்றுல இருக்கணும்னு இல்லை.
+Linux-இல் system calls, library functions-க்கு manual pages பார்க்கலாம். `man 2 read` என்பது `read` system call interface; `man 3 printf` என்பது `printf` library function பற்றியது. எந்த platform, எந்த version-க்கான documentation படிக்கிறீர்கள் என்று கவனியுங்கள். ஒரு OS அல்லது compiler support செய்யும் behavior மற்றொன்றில் இருக்க வேண்டியதில்லை.
 
-Source code-லயும் கத்துக்கலாம். Library முழுவதையும் முதல்ல இருந்து படிக்கணும்னு இல்ல. நீங்க பயன்படுத்திய ஒரு function-ல ஆரம்பிச்சு அதோட calls-ஐ follow பண்ணுங்க. Data எங்க store ஆகுது, error வந்தா என்ன நடக்குது என்பதைப் பாருங்க. புரிஞ்சது சரியா என்று ஒரு சின்ன program எழுதி test பண்ணலாம்.
+Source code-இலும் கற்றுக்கொள்ளலாம். Library முழுவதையும் முதலில் இருந்து படிக்க வேண்டியதில்லை. நீங்கள் பயன்படுத்திய ஒரு function-இல் தொடங்கி அதன் calls-ஐ பின்பற்றுங்க. Data எங்கு store ஆகிறது, error வந்தால் என்ன நடக்கிறது என்பதைப் பாருங்கள். புரிந்தது சரியாக என்று ஒரு சிறிய program எழுதி test செய்யலாம்.

@@ -1,13 +1,13 @@
-## எங்கிருந்து ஆரம்பிக்கலாம்?
+## எங்கிருந்து தொடங்கலாம்?
 
-Low-level programming-க்கு வர்ற எல்லாரும் ஒரே இடத்துல இருந்து ஆரம்பிக்கிறதில்லை. பல வருஷம் apps எழுதினவருக்கும் இதுவரை ஒரு program கூட எழுதாதவருக்கும் ஒரே material தேவையில்லை. Wiki roadmap அடிப்படை topics-ஐ cover பண்ணி ஒவ்வொண்ணுக்கும் resources கொடுக்குது. அதுல பல ஒரே விஷயத்தைக் கற்பிக்கலாம்; எல்லாத்தையும் முடிக்கணும்னு இல்ல.
+Low-level programming கற்றுக்கொள்ளும் அனைவரும் ஒரே இடத்திலிருந்து தொடங்குவதில்லை. பல ஆண்டுகளாக applications எழுதுபவருக்கும் இதுவரை ஒரு program கூட எழுதாதவருக்கும் தேவையான அறிமுகப் பாடங்கள் வேறுபடும். இந்த wiki-இல் அடிப்படைத் தலைப்புகளையும் அவற்றுக்கான resources-ஐயும் roadmap வடிவத்தில் தொகுத்துள்ளோம். ஒரே விஷயத்தைப் பல resources விளக்கலாம்; அவை அனைத்தையும் படிக்க வேண்டிய அவசியமில்லை.
 
-Low-level programming புதுசுனா முதல்ல [What Is Low-Level Programming?](../fundamentals/low-level-programming.md), [Low-Level Programming vs Systems Programming](../fundamentals/low-level-vs-systems/README.md) படிங்க. என்ன கத்துக்கப் போறோம், ஏன் ஒரே concepts பல fields-ல திரும்பத் திரும்ப வருதுன்னு புரியும்.
+Low-level programming-க்கு நீங்கள் புதியவராக இருந்தால் முதலில் [What Is Low-Level Programming?](../fundamentals/low-level-programming.md) மற்றும் [Low-Level Programming vs Systems Programming](../fundamentals/low-level-vs-systems/README.md) ஆகியவற்றைப் படியுங்கள். என்ன கற்றுக்கொள்ளப் போகிறீர்கள், ஏன் ஒரே கருத்துகள் பல துறைகளில் பயன்படுத்தப்படுகின்றன என்பவற்றைப் புரிந்துகொள்ள இவை உதவும்.
 
-உங்களோட experience-க்கு எந்த section பொருந்துதோ அங்க ஆரம்பிங்க:
+உங்களுடைய programming அனுபவத்திற்குப் பொருத்தமான பகுதியிலிருந்து தொடங்குங்கள்:
 
-- **[Programming-க்கு புதுசுனா](beginners/README.md):** Basics-ல இருந்து ஆரம்பிங்க.
-- **[ஏற்கனவே program எழுதத் தெரிஞ்சிருந்தா](experienced-programmers/README.md):** Beginner topics தாண்டி C, low-level programming-ல புதுசா என்ன இருக்குன்னு கத்துக்கலாம்.
-- **[Low-level experience கொஞ்சம் இருந்தா](low-level-experience.md):** தெரியாத topics-க்கு நேரடியா போங்க.
+- **[Programming-க்கு புதியவராக இருந்தால்](beginners/README.md):** அடிப்படைகளிலிருந்து தொடங்குங்கள்.
+- **[ஏற்கனவே program எழுதத் தெரிந்திருந்தால்](experienced-programmers/README.md):** அறிமுகப் பகுதிகளைத் தவிர்த்து C மற்றும் low-level programming வழங்கும் கூடுதல் வசதிகளைக் கற்றுக்கொள்ளலாம்.
+- **[Low-level programming அனுபவம் இருந்தால்](low-level-experience.md):** உங்களுக்குத் தெரியாத தலைப்புகளுக்கு நேரடியாகச் செல்லுங்கள்.
 
-உங்களுக்கு ஒரு starting point கிடைச்சதும் [roadmap](../roadmap/README.md)-ஐ follow பண்ணலாம். ஏற்கனவே பயன்படுத்துற அளவுக்கு தெரிஞ்ச topics-ஐ தாண்டிப் போங்க. இப்பவே எந்த field பிடிக்குதுன்னு பார்க்க [specializations](../roadmap/8-specializations/README.md) உதவும். C-க்கு வெளியே வேற language தேவைப்படுற project கிடைச்சா [other languages](../roadmap/7-modern-languages/README.md)-உம் இருக்கு.
+எங்கிருந்து தொடங்க வேண்டும் என்று முடிவு செய்த பிறகு [roadmap](../roadmap/README.md)-ஐப் பின்பற்றலாம். ஏற்கனவே நன்றாகத் தெரிந்த தலைப்புகளைத் தவிர்க்கலாம். எந்தத் துறையில் ஆர்வம் உள்ளது என்பதை அறிய [specializations](../roadmap/8-specializations/README.md) பகுதியைப் பாருங்கள். ஒரு project-க்கு C தவிர வேறு language தேவைப்பட்டால் [other languages](../roadmap/7-modern-languages/README.md) பகுதியும் உள்ளது.

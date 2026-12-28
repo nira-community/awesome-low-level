@@ -1,11 +1,11 @@
-### எந்த Architecture-ஐ தேர்வு பண்ணுறது?
+### எந்த Architecture-ஐத் தேர்வு செய்வது?
 
-Assembly கத்துக்கும்போது எந்த ISA-ல ஆரம்பிக்கணும்னு முடிவு பண்ண வேண்டியிருக்கும். ஒரு ISA-க்கு எழுதின assembly இன்னொண்ணுல பொதுவா வேலை செய்யாது, registers, instructions வேற. ஒரே ISA-வா இருந்தாலும் OS பொறுத்து calling convention மாறலாம் (Linux-ல System V, Windows-ல Microsoft x64). முதல்ல ஒரு architecture நல்லா புரிஞ்சுக்கோங்க; பெரும்பாலான concepts பின்னாடி இன்னொண்ணுக்கும் பயன்படும்.
+Assembly கற்றுக்கொள்ளும்போது எந்த ISA-இல் தொடங்க வேண்டும் என்று முடிவு செய்ய வேண்டியிருக்கும். ஒரு ISA-க்கு எழுதிய assembly மற்றொன்றில் பொதுவாக வேலை செய்யாது, registers, instructions வேறு. ஒரே ISA-ஆக இருந்தாலும் OS பொறுத்து calling convention மாறலாம் (Linux-இல் System V, Windows-இல் Microsoft x64). முதலில் ஒரு architecture நன்றாகப் புரிந்துகொள்ளுங்கள்; பெரும்பாலான கருத்துகள் பின்னர் மற்றொன்றுக்கும் பயன்படும்.
 
-எது தேர்வு பண்ணுறதுன்னு தெரியலனா இதைப் பாருங்க:
+எது தேர்வு செய்வது என்று தெரியாவிட்டால் இதைப் பாருங்கள்:
 
-- **Intel, AMD processor இருக்கிற PC அல்லது laptop:** [x86-64](x86-64.md) தேர்வு பண்ணலாம்.
-- **Apple Silicon Mac, Raspberry Pi அல்லது embedded systems மேல ஆர்வம்:** [ARM](arm.md) பாருங்க.
-- **ISA எப்படி design ஆகுதுன்னு பார்க்கணும் அல்லது simulator பிடிக்கும்:** [RISC-V](risc-v.md) நல்ல choice.
+- **Intel, AMD processor இருக்கும் PC அல்லது laptop:** [x86-64](x86-64.md) தேர்வு செய்யலாம்.
+- **Apple Silicon Mac, Raspberry Pi அல்லது embedded systems மீது ஆர்வம்:** [ARM](arm.md) பாருங்கள்.
+- **ISA எப்படி design ஆகிறது என்று பார்க்க வேண்டும் அல்லது simulator பிடிக்கும்:** [RISC-V](risc-v.md) நல்ல தேர்வு.
 
-> உங்ககிட்ட ஏற்கனவே இருக்கிற machine-வோட architecture தான் பொதுவா சுலபமான choice. Extra setup இல்லாம assemble, run, debug பண்ணலாம்.
+> உங்களிடம் ஏற்கனவே இருக்கும் machine-இன் architecture தான் பொதுவாக எளிதான தேர்வு. Extra setup இல்லாமல் assemble, run, debug செய்யலாம்.

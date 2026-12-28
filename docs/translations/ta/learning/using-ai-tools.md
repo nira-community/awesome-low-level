@@ -1,9 +1,9 @@
-### AI tools-ஐ பயன்படுத்துறது
+### AI tools-ஐப் பயன்படுத்துவது
 
-Debug பண்ண முடியாத code-ஐ AI tool-க்கு கொடுத்தா வேலை செய்யுற மாதிரி இன்னொரு code கொடுக்கலாம். ஆனா original code ஏன் வேலை செய்யலனு உங்களுக்கு இன்னும் புரியாம இருக்கலாம். அதனால முதல்ல problem-ஐ நீங்களே குறுக்கி, AI தர்ற explanation பொருந்துதான்னு பார்க்குற அளவுக்கு புரிஞ்சுக்க முயற்சி பண்ணுங்க.
+Debug செய்ய முடியாத code-ஐ AI tool-க்கு கொடுத்தால் வேலை செய்வது போலத் தோன்றும் இன்னொரு code கொடுக்கலாம். ஆனால் original code ஏன் வேலை செய்யவில்லை என்று உங்களுக்கு இன்னும் புரியாமல் இருக்கலாம். அதனால் முதலில் சிக்கல் எங்கு ஏற்படுகிறது என்பதை நீங்களே கண்டறிய முயன்று, AI தரும் விளக்கம் பொருந்துகிறதா என்று பார்க்கும் அளவுக்கு புரிந்துகொள்ள முயற்சி செய்யுங்கள்.
 
-Error message விளக்கம், ஒரு concept-ஐ வேற விதமா புரிய வைப்பது, documentation தேடுறது, உங்க reasoning-ல இருக்கக்கூடிய தவறைச் சுட்டிக் காட்டுறது போன்றவற்றுக்கு AI பயனுள்ளது. Syntax அல்லது [API](https://en.wikipedia.org/wiki/API) எப்படி வேலை செய்யுதுன்னு கேட்கலாம். API, language standard, machine behavior பற்றிய பதில்களை actual documentation-கூட சரிபார்க்கணும்.
+Error message விளக்கம், ஒரு கருத்தை வேறு விதமாக புரிய வைப்பது, documentation தேடுவது, உங்கள் reasoning-இல் இருக்கக்கூடிய தவறைச் சுட்டிக் காட்டுவது போன்றவற்றுக்கு AI பயனுள்ளது. Syntax அல்லது [API](https://en.wikipedia.org/wiki/API) எப்படி வேலை செய்கிறது என்று கேட்கலாம். API, language standard, machine behavior பற்றிய பதில்களை உண்மையான documentation-உடன் சரிபார்க்க வேண்டும்.
 
-Solution கிடைச்சதும் அப்படியே paste பண்ணிடாதீங்க. அது ஏன் problem-ஐ சரி செய்யுதுன்னு பார்த்து உங்க code-ல test பண்ணுங்க. சில நேரம் answer கேட்காம hint மட்டும் கேட்டு நீங்களே fix பண்ணுறது நல்ல practice. இன்னொரு program-ல அதே மாதிரி problem வந்தாலும் எப்படி அணுகணும்னு தெரியும்.
+Solution கிடைத்ததும் அப்படியே paste செய்துவிடாதீர்கள். அது ஏன் சிக்கலை சரி செய்கிறது என்று பார்த்து உங்கள் code-இல் test செய்யுங்கள். சில நேரம் answer கேட்காமல் hint மட்டும் கேட்டு நீங்களே fix செய்வது நல்ல practice. இன்னொரு program-இல் அதே போன்ற சிக்கல் வந்தாலும் எப்படி அணுக வேண்டும் என்று தெரியும்.
 
-C-ல program compile ஆகி எதிர்பார்த்த output கொடுத்தாலும் memory சரியா கையாளப்பட்டிருக்குன்னோ undefined behavior இல்லன்னோ உறுதி இல்ல. AI generate பண்ணிய code-க்கும் அதே தான். [How to Stay Safe in C](../fundamentals/c/safety.md)-ல இருக்கிற compiler warnings, sanitizers பயன்படுத்துங்க; தெரியாத function-க்கு [documentation](reading-documentation-and-source-code.md) பாருங்க. Code புரியலனா சின்ன parts-ஆ பிரிச்சு test பண்ணிப் பாருங்க.
+C-இல் program compile ஆகி எதிர்பார்த்த output கொடுத்தாலும் memory சரியாக கையாளப்பட்டிருக்கிறது என்றோ undefined behavior இல்லை என்றோ உறுதி இல்லை. AI generate செய்த code-க்கும் அதே தான். [How to Stay Safe in C](../fundamentals/c/safety.md)-இல் இருக்கும் compiler warnings, sanitizers பயன்படுத்துங்கள்; தெரியாத function-க்கு [documentation](reading-documentation-and-source-code.md) பாருங்கள். Code புரியாவிட்டால் சிறிய பகுதிகளாக பிரித்து test செய்து பாருங்கள்.

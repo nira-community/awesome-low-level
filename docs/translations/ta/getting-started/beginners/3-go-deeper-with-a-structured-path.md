@@ -1,6 +1,6 @@
-#### 3. ஒரு structured path-ல இன்னும் ஆழமா கத்துக்கோங்க
+#### 3. திட்டமிட்ட முறையில் மேலும் ஆழமாகக் கற்றுக்கொள்ளுங்கள்
 
-CS50 முடிச்ச பிறகு computer science-ல எந்தப் பகுதி பிடிக்குதோ அதைத் தொடர்ந்து படிக்கலாம். University curriculum மாதிரி வரிசையா படிக்கணும்னா OSSU-வை பாருங்க. Programming, mathematics, computer systems, theory என்று பல subjects-ஐ படிக்க structured path கொடுக்குது.
+CS50 முடித்த பிறகு computer science-இல் எந்தப் பகுதி பிடிக்கிறதோ அதைத் தொடர்ந்து படிக்கலாம். University curriculum போன்ற வரிசையாக படிக்க வேண்டுமென்றால் OSSU-வை பாருங்கள். Programming, mathematics, computer systems, theory என்று பல subjects-ஐ படிக்க structured path கொடுக்கிறது.
 
 **Resources**
 
