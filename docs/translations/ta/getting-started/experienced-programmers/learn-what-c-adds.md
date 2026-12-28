@@ -32,6 +32,6 @@ for (int i = 0; i < 5; i++) {
 free(ages);
 ```
 
-> **Code எப்படி வேலை செய்கிறது?** ஐந்து integers சேமிக்கத் தேவையான அளவு `5 * sizeof(int)` bytes. `malloc()` மூலம் [heap](https://en.wikipedia.org/wiki/C_dynamic_memory_allocation)-இலிருந்து அந்த அளவு memory கேட்கிறோம். Allocation வெற்றிகரமாக நடந்தால், அதன் தொடக்க address `ages` pointer-இல் இருக்கும். Memory கிடைத்தவுடன் அதில் சரியான integers தானாக இருக்காது — அதனால் முதல் `for` loop மூலம் values எழுதுகிறோம். இரண்டாவது loop அவற்றைப் படித்து condition-ஐச் சரிபார்க்கிறது.
+> **Code எப்படி வேலை செய்கிறது?** ஐந்து integers சேமிக்கத் தேவையான அளவு `5 * sizeof(int)` bytes. `malloc()` மூலம் [heap](https://en.wikipedia.org/wiki/C_dynamic_memory_allocation)-இலிருந்து அந்த அளவு memory கேட்கிறோம். Allocation வெற்றிகரமாக நடந்தால், அதன் தொடக்க address `ages` pointer-இல் இருக்கும். Memory கிடைத்தவுடன் அதில் சரியான integers தானாக இருக்காது. அதனால் முதல் `for` loop மூலம் values எழுதுகிறோம். இரண்டாவது loop அவற்றைப் படித்து condition-ஐச் சரிபார்க்கிறது.
 >
 > `free(ages)` பயன்படுத்திய memory-ஐ விடுவிக்கிறது. உண்மையான program-இல் `malloc()` வெற்றியடைந்ததா என்று சரிபார்த்த பிறகே அந்த memory-ஐப் பயன்படுத்த வேண்டும். அதை விடுவித்த பிறகு மீண்டும் அணுகக்கூடாது. [C-இல் பாதுகாப்பாக code எழுதுவது எப்படி?](../../fundamentals/c/safety.md) பகுதியில் இதைப் பற்றி இன்னும் விரிவாகப் படிக்கலாம்.

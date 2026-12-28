@@ -82,8 +82,6 @@ The repository statistics, contributor information, and guide update dates are c
 
 ## Check changes
 
-Before submitting a change, run `node --test tests/*.test.mjs` from the repository root. The tests cover the metadata handling, wiki navigation, and internal links, so they're useful for catching regressions that aren't immediately obvious when browsing the site.
-
-The automated tests don't replace checking the website in a browser. Open the local site and go through the home page and the sections affected by your change. Depending on what you've worked on, check the navigation, creator search and filters, and how the layout behaves on narrow screens.
+Open the local site and go through the home page and the sections affected by your change. Depending on what you've worked on, check the navigation, creator search and filters, and how the layout behaves on narrow screens.
 
 If information is missing on the live website after deployment, first check the Actions log to see whether the metadata and guide files were generated successfully. You can also use the browser's network panel to inspect the requests for `data/creator-tags.json`, `data/guide-history.json`, and `guide/README.md`. This should help you distinguish a problem during the workflow from one that occurs when the browser tries to load the generated files.

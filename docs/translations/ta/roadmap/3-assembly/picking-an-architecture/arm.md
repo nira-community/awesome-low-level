@@ -12,7 +12,7 @@ ldr w2, [x0]        // load: read memory into register w2
 add w1, w1, w2      // arithmetic only works on registers
 ```
 
-> ARM-இல் பல versions உள்ளன. Phones, Macs, servers-இல் 64-bit ARM (AArch64) இருக்கும். Microcontrollers-இல் 32-bit ARM — குறிப்பாக Thumb instruction set பயன்படுத்தும் Cortex-M — பொதுவானது. படிக்கத் தொடங்குவதற்கு முன், அந்த resource எந்த version-ஐ விளக்குகிறது என்று உறுதிசெய்துகொள்ளுங்கள்.
+> ARM-இல் பல versions உள்ளன. Phones, Macs, servers-இல் 64-bit ARM (AArch64) இருக்கும். Microcontrollers-இல் 32-bit ARM (குறிப்பாக Thumb instruction set பயன்படுத்தும் Cortex-M) பொதுவானது. படிக்கத் தொடங்குவதற்கு முன், அந்த resource எந்த version-ஐ விளக்குகிறது என்று உறுதிசெய்துகொள்ளுங்கள்.
 
 **Resources**
 

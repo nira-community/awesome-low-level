@@ -1,6 +1,6 @@
 ### Assembly தெரிந்திருப்பது ஏன் முக்கியம்?
 
-C போன்ற compiled language-இல் நாம் எழுதும் code-ஐ compiler machine instructions-ஆக மாற்றுகிறது. Code-இல் ஒரு operation எப்படி எழுதியிருக்கிறோம் என்பதை மட்டும் வைத்து, machine-உம் அதே வழியில்தான் செய்யும் என்று சொல்ல முடியாது. Assembly படிக்கத் தெரிந்தால், அந்த operation உண்மையில் எப்படி நடக்கிறது, functions-க்கு values எப்படிப் போகின்றன, memory எப்போது அணுகப்படுகிறது — எல்லாவற்றையும் நேரில் பார்க்கலாம்.
+C போன்ற compiled language-இல் நாம் எழுதும் code-ஐ compiler machine instructions-ஆக மாற்றுகிறது. Code-இல் ஒரு operation எப்படி எழுதியிருக்கிறோம் என்பதை மட்டும் வைத்து, machine-உம் அதே வழியில்தான் செய்யும் என்று சொல்ல முடியாது. Assembly படிக்கத் தெரிந்தால், அந்த operation உண்மையில் எப்படி நடக்கிறது, functions-க்கு values எப்படிப் போகின்றன, memory எப்போது அணுகப்படுகிறது, எல்லாவற்றையும் நேரில் பார்க்கலாம்.
 
 Performance-ஐப் புரிந்துகொள்ள [இந்த Stack Overflow விவாதம்](https://stackoverflow.com/questions/11227809/why-is-conditional-processing-of-a-sorted-array-faster-than-of-an-unsorted-array) ஒரு நல்ல உதாரணம். அதில் வரிசைப்படுத்தப்பட்ட (sorted) array-ஐ process செய்வது, வரிசைப்படுத்தப்படாத (unsorted) array-ஐ விட மிகவும் வேகமாக இருந்தது. இரண்டு arrays-லும் ஒரே values-தான் உள்ளன; program செய்யும் வேலையும் ஒன்றுதான். அப்படியானால் வேகத்தில் ஏன் இவ்வளவு வித்தியாசம்?
 

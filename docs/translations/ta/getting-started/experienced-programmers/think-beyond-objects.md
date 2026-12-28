@@ -1,6 +1,6 @@
 #### Objects-ஐத் தாண்டி யோசிப்பது
 
-[object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) முறையில் code எழுதிப் பழகியிருந்தால், ஒரு பிரச்சினையை objects வழியாக அணுகுவது இயல்பாக இருக்கும். ஆனால் low-level programming-இல் இன்னும் சில விஷயங்களையும் கவனிக்க வேண்டும் — data எங்கே சேமிக்கப்படுகிறது, எவ்வளவு காலம் தேவைப்படுகிறது, program-இன் [control flow](https://en.wikipedia.org/wiki/Control_flow) வழியாகச் செல்லும்போது அது எப்படி மாறுகிறது. சில நேரங்களில் objects-ஐ மையமாக வைத்த அமைப்பைவிட, வேறொரு code அமைப்பு இந்த விவரங்களைப் புரிந்துகொள்ளவும், abstraction-இன் செலவை அறியவும் நன்றாகக் கைகொடுக்கும்.
+[object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) முறையில் code எழுதிப் பழகியிருந்தால், ஒரு பிரச்சினையை objects வழியாக அணுகுவது இயல்பாக இருக்கும். ஆனால் low-level programming-இல் இன்னும் சில விஷயங்களையும் கவனிக்க வேண்டும்: data எங்கே சேமிக்கப்படுகிறது, எவ்வளவு காலம் தேவைப்படுகிறது, program-இன் [control flow](https://en.wikipedia.org/wiki/Control_flow) வழியாகச் செல்லும்போது அது எப்படி மாறுகிறது. சில நேரங்களில் objects-ஐ மையமாக வைத்த அமைப்பைவிட, வேறொரு code அமைப்பு இந்த விவரங்களைப் புரிந்துகொள்ளவும், abstraction-இன் செலவை அறியவும் நன்றாகக் கைகொடுக்கும்.
 
 அதனால் பிரச்சினைக்கு ஏற்றவாறு [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [functional](https://en.wikipedia.org/wiki/Functional_programming), [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) போன்ற programming முறைகளையும் பயன்படுத்தலாம்.
 
@@ -45,7 +45,7 @@ int main(void) {
 
 > **C உதாரணம் ஏன் வேறுபடுகிறது?** C-இல் class அல்லது method கிடையாது. [`struct`](https://en.wikipedia.org/wiki/Struct_(C_programming_language)) மூலம் தொடர்புடைய data-வை ஒன்றாக வைக்கலாம். அந்த data-வை மாற்றும் வேலைகளைத் தனி functions மூலம் செய்கிறோம்.
 >
-> `take_damage` function-க்கு `&player` கொடுக்கிறோம் — அது struct-இன் memory address. C arguments-ஐ [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value) அனுப்புவதால், pointer இல்லாமல் கொடுத்தால் struct-இன் ஒரு copy மட்டுமே function-க்குக் கிடைக்கும்; அசல் `health` மதிப்பு மாறாது.
+> `take_damage` function-க்கு `&player` கொடுக்கிறோம். அது struct-இன் memory address. C arguments-ஐ [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value) அனுப்புவதால், pointer இல்லாமல் கொடுத்தால் struct-இன் ஒரு copy மட்டுமே function-க்குக் கிடைக்கும்; அசல் `health` மதிப்பு மாறாது.
 
 Pointer கொடுப்பதால் `main`-இல் இருக்கும் அசல் struct-ஐ மாற்ற முடிகிறது. Data-வையும் operation-ஐயும் தனித்தனியாக வைத்திருப்பதால், function என்ன தகவலைப் பயன்படுத்துகிறது, copy போதுமா அல்லது அசல் data-வை அணுக வேண்டுமா என்பதெல்லாம் arguments-இலேயே தெளிவாகத் தெரிகிறது. பெரிய அளவு data-வைக் கையாளும்போது, இந்த மாதிரியான முடிவுகள் program-இன் செயல்பாட்டையும் வேகத்தையும் பாதிக்கலாம்.
 

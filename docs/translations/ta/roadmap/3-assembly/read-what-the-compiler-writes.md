@@ -6,7 +6,7 @@
 gcc -S -O1 -masm=intel add.c -o add.s   # writes the assembly to add.s
 ```
 
-> `-S` flag கொடுத்தால், GCC assembly உருவாக்கியவுடன் நின்றுவிடும். `-O1` optimization இயக்குவதால் `-O0`-வை விட output சுருக்கமாகவும் படிக்க எளிதாகவும் இருக்கலாம். `-masm=intel` x86-க்கு Intel syntax பயன்படுத்தச் சொல்லும் — ARM அல்லது RISC-V machine-இல் அந்தக் கடைசி flag இல்லாமலேயே அதற்கான assembly-ஐப் பார்க்கலாம்.
+> `-S` flag கொடுத்தால், GCC assembly உருவாக்கியவுடன் நின்றுவிடும். `-O1` optimization இயக்குவதால் `-O0`-வை விட output சுருக்கமாகவும் படிக்க எளிதாகவும் இருக்கலாம். `-masm=intel` x86-க்கு Intel syntax பயன்படுத்தச் சொல்லும். ARM அல்லது RISC-V machine-இல் அந்தக் கடைசி flag இல்லாமலேயே அதற்கான assembly-ஐப் பார்க்கலாம்.
 
 Browser-லேயே Compiler Explorer மூலமாகவும் இதைச் சோதித்துப் பார்க்கலாம். ஒரு பக்கத்தில் C code, இன்னொரு பக்கத்தில் assembly output தெரியும். Optimization level-ஐயோ அல்லது function-இன் ஒரு பகுதியையோ மாற்றிப் பாருங்கள். சில நேரம் C code-ஐ மாற்றினாலும் machine instructions பெரிதாக மாறாது; சில நேரம் ஒரே C code-க்கு optimization இயக்கினால் முற்றிலும் வேறுபட்ட assembly வரும்.
 

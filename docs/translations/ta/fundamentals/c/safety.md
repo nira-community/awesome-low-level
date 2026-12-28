@@ -13,7 +13,7 @@ for (size_t i = 0; i < count; i++) {
 }
 ```
 
-> `numbers` அந்த scope-இல் உண்மையான array-ஆக இருந்தால் மட்டுமே `sizeof(numbers) / sizeof(numbers[0])` அதன் length-ஐக் கொடுக்கும். ஒரு function-க்கு சாதாரண array parameter-ஆக அனுப்பும்போது அது pointer-ஆக மாறிவிடும். அப்போது `sizeof` முழு array-இன் size-ஐத் தராது — length-ஐத் தனியாகத்தான் அனுப்ப வேண்டும்.
+> `numbers` அந்த scope-இல் உண்மையான array-ஆக இருந்தால் மட்டுமே `sizeof(numbers) / sizeof(numbers[0])` அதன் length-ஐக் கொடுக்கும். ஒரு function-க்கு சாதாரண array parameter-ஆக அனுப்பும்போது அது pointer-ஆக மாறிவிடும். அப்போது `sizeof` முழு array-இன் size-ஐத் தராது. length-ஐத் தனியாகத்தான் அனுப்ப வேண்டும்.
 
 **2. அணுகுவதற்கு முன் index-ஐச் சரிபாருங்கள்.** ஒரு index user input, file அல்லது network data-இலிருந்து வந்தால், அதன் மதிப்பு என்னவாக இருக்கும் என்று முன்கூட்டியே தெரியாது. Array-இன் எல்லைக்குள் இருந்தால் மட்டுமே element-ஐ அணுகுங்கள்.
 
@@ -35,12 +35,12 @@ gcc -Wall -Wextra -g -fsanitize=address,undefined main.c -o main
 
 > [`-fsanitize=address`](https://en.wikipedia.org/wiki/AddressSanitizer) மூலம் array எல்லைக்கு வெளியே read, write செய்வது, release செய்த memory-ஐ மீண்டும் பயன்படுத்துவது, memory leaks போன்றவற்றைக் கண்டுபிடிக்கலாம். `-fsanitize=undefined` மூலம் [signed integer overflow](https://en.wikipedia.org/wiki/Integer_overflow) மற்றும் தவறான bit shifts போன்றவற்றைப் பிடிக்கலாம். Valgrind-உம் இதற்குப் பயனுள்ள tool.
 >
-> இவற்றைப் பயன்படுத்தினால் program கொஞ்சம் மெதுவாக இயங்கலாம். அதனால் development மற்றும் testing நேரத்தில் இவற்றை இயக்குவது நல்லது — final build-இல் பொதுவாகத் தேவையில்லை.
+> இவற்றைப் பயன்படுத்தினால் program கொஞ்சம் மெதுவாக இயங்கலாம். அதனால் development மற்றும் testing நேரத்தில் இவற்றை இயக்குவது நல்லது. final build-இல் பொதுவாகத் தேவையில்லை.
 
 **4. Undefined behavior ஏற்படுத்தும் மற்ற பொதுவான தவறுகள்:**
 
 - **Uninitialized variables:** ஒரு variable-ஐ read செய்வதற்கு முன் அதற்கு மதிப்பு கொடுங்கள் (`int x = 0;`).
-- **Use after free:** Memory-ஐ release செய்த பிறகு அதைத் தொடாதீர்கள். `free(p); p = NULL;` என்று எழுதினால், அந்த pointer-ஐத் தவறுதலாக மீண்டும் பயன்படுத்துவதைத் தவிர்க்கலாம். ஆனால் அதே memory-ஐக் காட்டும் மற்ற pointers தானாக `NULL` ஆகிவிடாது — அவையும் இனி செல்லுபடியாகாது.
+- **Use after free:** Memory-ஐ release செய்த பிறகு அதைத் தொடாதீர்கள். `free(p); p = NULL;` என்று எழுதினால், அந்த pointer-ஐத் தவறுதலாக மீண்டும் பயன்படுத்துவதைத் தவிர்க்கலாம். ஆனால் அதே memory-ஐக் காட்டும் மற்ற pointers தானாக `NULL` ஆகிவிடாது. அவையும் இனி செல்லுபடியாகாது.
 - **Unchecked allocation:** `malloc()` memory கொடுக்க முடியாமல் `NULL` return செய்திருக்கிறதா என்று எப்போதும் சரிபாருங்கள்.
 - **Signed integer overflow:** C-இல் இது undefined behavior. Operation செய்வதற்கு முன்பே மதிப்புகளைச் சரிபாருங்கள். Wraparound வேண்டுமென்றால் unsigned types பயன்படுத்தலாம்.
 - **Unbounded string copies:** `strcpy()`, `strcat()` போன்றவற்றுக்குப் பதிலாக அளவைக் கட்டுப்படுத்தும் `snprintf()` போன்ற functions-ஐப் பயன்படுத்துங்கள். Destination buffer-இன் உண்மையான size-ஐக் கொடுத்து, output முழுமையாக எழுதப்பட்டதா என்பதையும் சரிபாருங்கள்.

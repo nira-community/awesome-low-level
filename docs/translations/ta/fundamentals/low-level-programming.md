@@ -4,13 +4,13 @@
   <img width="4139" alt="Untitled-2026-08-25-2028" src="https://github.com/user-attachments/assets/8c9d045b-edb1-46d5-91dd-558e0dd53737" />
 </p>
 
-நாம் எழுதும் program-இல் variables, loops, functions எல்லாம் இருக்கும். ஆனால் CPU-க்கு இவை இந்த வடிவத்தில் புரியாது — அது புரிந்துகொள்வது நேரடியாக இயக்கக்கூடிய instructions-ஐ மட்டும்தான். மேலே உள்ள diagram, hardware-இலிருந்து நாம் code எழுதும் languages வரையிலான அடுக்குகளைக் காட்டுகிறது.
+நாம் எழுதும் program-இல் variables, loops, functions எல்லாம் இருக்கும். ஆனால் CPU-க்கு இவை இந்த வடிவத்தில் புரியாது. அது புரிந்துகொள்வது நேரடியாக இயக்கக்கூடிய instructions-ஐ மட்டும்தான். மேலே உள்ள diagram, hardware-இலிருந்து நாம் code எழுதும் languages வரையிலான அடுக்குகளைக் காட்டுகிறது.
 
 இந்த diagram-இன் அடிப்பகுதியில் CPU-வை உருவாக்கும் circuits-உம் physical components-உம் உள்ளன. ஒரு CPU எந்தெந்த instructions-ஐ இயக்கும் என்பதை அதன் instruction set architecture (ISA) தீர்மானிக்கிறது. அந்த instructions-ஐ binary வடிவில் எழுதினால் அதுதான் [Machine code](https://en.wikipedia.org/wiki/Machine_code). இதை ஒவ்வொரு முறையும் கையால் binary-ஆக எழுதுவதற்குப் பதிலாக, எளிதில் புரியும் பெயர்களைக் கொண்டு Assembly-இல் எழுதலாம்.
 
 ஆனால் ஒவ்வொரு சின்ன வேலைக்கும் தனித்தனியாக instruction எழுதுவது நடைமுறையில் கடினம். அதற்காகத்தான் high-level languages வந்தன; நாம் என்ன செய்ய நினைக்கிறோம் என்பதைச் சுருக்கமாகவும் எளிமையாகவும் எழுத அவை உதவுகின்றன. [Compilers](https://en.wikipedia.org/wiki/Compiler) நம் source code-ஐ machine code-ஆகவோ வேறு வடிவமாகவோ மாற்றும்; [interpreters](<https://en.wikipedia.org/wiki/Interpreter_(computing)>) ஒரு runtime மூலம் program-ஐ இயக்கும். இப்படி machine level-இல் நடக்கும் பல விவரங்களை நமக்குத் தெரியாமலேயே கையாள்வதுதான் abstraction.
 
-[Low-level programming](https://en.wikipedia.org/wiki/Low-level_programming_language)-இல், மறைத்து வைக்கப்பட்ட அந்த விவரங்கள்தான் சில சமயங்களில் முக்கியமாகிவிடும். [Memory](https://en.wikipedia.org/wiki/Computer_memory)-இல் data எப்படி அடுக்கப்பட்டிருக்கிறது, [CPU](https://en.wikipedia.org/wiki/Central_processing_unit) அதை எப்படிக் கையாள்கிறது, இருக்கும் hardware resources-ஐ எப்படிச் சிறப்பாகப் பயன்படுத்துவது என்பதெல்லாம் நம் கவனத்திற்கு வரும். இதற்காக எல்லா abstraction-ஐயும் கைவிட வேண்டியதில்லை — தேவையான இடத்தில் அந்த விவரங்களைக் கட்டுப்படுத்தும் வசதி இருந்தால் போதும்.
+[Low-level programming](https://en.wikipedia.org/wiki/Low-level_programming_language)-இல், மறைத்து வைக்கப்பட்ட அந்த விவரங்கள்தான் சில சமயங்களில் முக்கியமாகிவிடும். [Memory](https://en.wikipedia.org/wiki/Computer_memory)-இல் data எப்படி அடுக்கப்பட்டிருக்கிறது, [CPU](https://en.wikipedia.org/wiki/Central_processing_unit) அதை எப்படிக் கையாள்கிறது, இருக்கும் hardware resources-ஐ எப்படிச் சிறப்பாகப் பயன்படுத்துவது என்பதெல்லாம் நம் கவனத்திற்கு வரும். இதற்காக எல்லா abstraction-ஐயும் கைவிட வேண்டியதில்லை. தேவையான இடத்தில் அந்த விவரங்களைக் கட்டுப்படுத்தும் வசதி இருந்தால் போதும்.
 
 Assembly மற்றும் C அத்தகைய control-ஐத் தருகின்றன. C++, Rust, Zig, Odin போன்ற மொழிகளும் low-level மற்றும் systems programming-க்குப் பயன்படுகின்றன; அவை தரும் abstraction, safety, control ஆகியவற்றின் அளவு மட்டுமே வேறுபடும்.
 
