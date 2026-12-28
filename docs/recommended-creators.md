@@ -2,9 +2,12 @@
 
 The following are some creators whose work we recommend. Some deal with low-level programming in general while others focus on particular areas, so have a look at the ones covering subjects that interest you.
 
+<!-- CONTRIBUTOR'S NOTE: Make sure to arrange Creators in Alphabetical order.  -->
+
 - <https://youtube.com/@3blue1brown>
 - <https://www.youtube.com/@Acerola_t>
 - <https://www.youtube.com/@artfulbytes>
+- <https://www.youtube.com/@BranchEducation>
 - <https://www.youtube.com/@Cakez77>
 - <https://www.youtube.com/@cacharle>
 - <https://youtube.com/@code-guild>
