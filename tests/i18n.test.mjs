@@ -22,6 +22,16 @@ test('language switches preserve public route hashes and unrelated query paramet
   assert.notEqual(translateUi('ta', 'Contents'), 'Contents');
 });
 
+test('Hindi is selectable and uses its own homepage and interface', () => {
+  const url = languageUrl('https://example.com/wiki/#roadmap', 'hi');
+  assert.equal(getLanguage(url), 'hi');
+  assert.equal(new URL(url).hash, '#roadmap');
+  assert.equal(translatedPath('README.md', 'hi'), 'docs/translations/hi/home.md');
+  assert.match(read(translatedPath('README.md', 'hi')), /[\u0900-\u097F]/);
+  assert.match(translateUi('hi', 'Contents'), /[\u0900-\u097F]/);
+  assert.match(read('www/index.html'), /<option value="hi" lang="hi">/);
+});
+
 test('Tamil has a static translation and navigation label for every English page', () => {
   const labels = JSON.parse(read('docs/translations/ta/labels.json'));
   assert.deepEqual(Object.keys(labels).sort(), [...canonical].sort());

@@ -88,7 +88,7 @@ function buildList(items, registry, branches, language) {
       toggle.type = "button";
       toggle.className = "toc-toggle";
       toggle.innerHTML = CHEVRON;
-      toggle.setAttribute("aria-label", language === "ta" ? `${item.text} துணைப் பக்கங்கள்` : `Toggle ${item.text} subsections`);
+      toggle.setAttribute("aria-label", language === "ta" ? `${item.text} துணைப் பக்கங்கள்` : language === "hi" ? `${item.text} के उप-पृष्ठ` : `Toggle ${item.text} subsections`);
       node.querySelector(".toc-spacer").replaceWith(toggle);
 
       const sub = buildList(item.children, registry, branches, language);

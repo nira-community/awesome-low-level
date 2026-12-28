@@ -371,10 +371,12 @@ function init() {
     document.querySelector(".cm-actions .cm-btn:not(.cm-primary)").textContent = t("Star on GitHub");
     dom.tocBox.setAttribute("aria-label", t("Contents"));
     dom.community.setAttribute("aria-label", t("Community"));
-    dom.languageSelect.setAttribute("aria-label", "Wiki language / விக்கி மொழி");
+    dom.languageSelect.setAttribute("aria-label", language === "hi" ? "विकी की भाषा" : "விக்கி மொழி");
     dom.crumbs.setAttribute("aria-label", t("Breadcrumb"));
     dom.pager.setAttribute("aria-label", t("Section navigation"));
-    document.querySelector(".footer-inner p").innerHTML = 'இந்த project <strong>CC0 1.0 Universal</strong> license-இல் வெளியிடப்பட்டுள்ளது. சட்டப்படி சாத்தியமான இடங்களில் இதன் உள்ளடக்கம் public domain-இல் உள்ளது.';
+    document.querySelector(".footer-inner p").innerHTML = language === "hi"
+      ? 'यह project <strong>CC0 1.0 Universal</strong> license के अंतर्गत जारी किया गया है। जहाँ कानून अनुमति देता है, इसकी सामग्री public domain में है।'
+      : 'இந்த project <strong>CC0 1.0 Universal</strong> license-இல் வெளியிடப்பட்டுள்ளது. சட்டப்படி சாத்தியமான இடங்களில் இதன் உள்ளடக்கம் public domain-இல் உள்ளது.';
   }
 
   dom.tocHide.addEventListener("click", () => {
