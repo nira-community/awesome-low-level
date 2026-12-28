@@ -1,8 +1,8 @@
 ### How to Stay Safe in C
 
-A C program can compile cleanly and pass your tests even when it reads past the end of an array. Because that read has undefined behavior, the bug may only show up with a different input or compiler setting. You can catch many of these mistakes by checking bounds in your code and enabling a few development tools.
+A C program can compile without errors and still contain quite serious mistakes. Some of these result in undefined behavior, so the fact that your program appears to work is not necessarily an indication that the code is correct. There are a few habits worth developing, along with tools you can use to find such problems.
 
-**1. Keep track of array bounds.** An array of `n` elements has indices from `0` to `n - 1`, so the loop should stop as soon as `i` reaches `n`. If you calculate the element count from the array itself, the loop will still work if you change the array's size. Here we use `size_t`, the unsigned type that `sizeof` returns, for both the count and the index.
+**1. Keep track of array bounds.** Where possible, calculate the number of elements from the array itself instead of entering its length by hand. Remember that if an array has `n` elements, the last valid index is `n - 1`, which is why we use `<` rather than `<=` in the loop below. The standard unsigned type used to represent object sizes, `size_t`, is also commonly used for array indexes.
 
 ```c
 int numbers[3] = {10, 20, 30};
@@ -15,7 +15,7 @@ for (size_t i = 0; i < count; i++) {
 
 > `sizeof(numbers) / sizeof(numbers[0])` works when `numbers` is an array whose size is known in that scope. When you pass an array to a function as an ordinary array parameter, the parameter is adjusted to a pointer, and `sizeof` no longer gives the array size. Pass the length separately.
 
-**2. Check before you access.** When an index comes from a user, a file or a network packet, check it against the array length before reading the element. In this example, `index` is unsigned, so checking the upper bound is enough.
+**2. Check before you access.** Sometimes the index you intend to use comes from user input, a file or data received over a network. In these cases you do not know whether the value is within the array bounds until you check it.
 
 ```c
 int get_item(const int *arr, size_t len, size_t index, int *out) {
@@ -45,4 +45,4 @@ gcc -Wall -Wextra -g -fsanitize=address,undefined main.c -o main
 - **Signed integer overflow:** it's undefined behavior in C. Check the values before the operation, or use unsigned types when wraparound is what you want.
 - **Unbounded string copies:** prefer bounded operations such as `snprintf()` over `strcpy()` and `strcat()`, supply the actual destination buffer size, and check for truncation.
 
-When a tool reports an error, trace the value back to its source. For instance, if a loop reads past the end of an array, check both the loop condition and the calculation that supplied the length. Either one could explain how the index got too large.
+You will probably encounter a number of these issues while learning C. When you do, try to understand how the mistake occurred in the first place rather than only changing the code until it works. This is one of the ways you become familiar with how your program uses memory.

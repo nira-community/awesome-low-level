@@ -1,8 +1,8 @@
 #### 11. AI Systems Programming
 
-When a machine learning model multiplies two matrices, what actually runs on the hardware? AI systems programmers work on the runtimes and libraries that carry out operations like this one. They decide how to lay out the matrices in memory and divide the work across a CPU, GPU or other accelerator. When training a large model or running it on new inputs, moving data between memory and the processor can take as much attention as the arithmetic itself.
+AI systems programming deals with the software underneath the machine learning models you are working with. When a model performs a matrix multiplication, for example, the operation still has to be implemented on the actual hardware. The runtime needs to decide how the matrices are stored in memory and how the work is distributed across the processing units on the CPU, GPU or other accelerator. When training or running a large model, the way we use the available memory and bandwidth can have a considerable effect on performance.
 
-You'll often find C and C++ in the native parts of a runtime and CUDA, HIP or Triton in GPU kernels. To see how tensor operations, [SIMD](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data), quantization, memory management and compiler optimizations fit together, look at projects such as PyTorch, ONNX Runtime and llama.cpp. The sections on [GPGPU and parallel computing](6-gpgpu-parallel-computing.md) and [compiler development](3-compilers-interpreters.md) cover many of the techniques these projects use.
+C and C++ are commonly used for the native parts of runtimes, and CUDA, HIP and Triton can be used for GPU kernels. Subjects you are likely to encounter include tensor operations, [SIMD](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data), quantization, memory management and compiler optimizations. Projects such as PyTorch, ONNX Runtime and llama.cpp provide interesting examples of where these things are used. Much of the material in [GPGPU and parallel computing](6-gpgpu-parallel-computing.md) as well as [compiler development](3-compilers-interpreters.md) is relevant to this area.
 
 **Resources**
 

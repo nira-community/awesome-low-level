@@ -1,9 +1,9 @@
 ## Why We Made This
 
-When we started learning low-level programming on our own, we had two questions. What should we learn first, and where could we find a good explanation? We spent hours following recommendations from Reddit, watching YouTube videos and reading documentation.
+When we first got into low-level programming, we were learning on our own and had very little idea of what we should be learning or where to find the material. We used to spend a lot of time going through YouTube videos, Reddit posts and various pieces of documentation people recommended online.
 
-Some of the forum threads we found were excellent, but many were out of date or covered just one field. Whenever we wanted to explore another part of low-level programming, we had to start the search all over again.
+We did find some useful megathreads and forums, although many of them were outdated or only dealt with a particular area of low-level programming. If we wanted to get into another area, we would have to go through much the same process of finding resources again.
 
-We kept seeing other people ask the same questions we'd had. "Is it still worth learning C?" "How do I write my own OS?" "Where do I start with embedded systems?" That's how we got the idea for this wiki.
+We also see people on the internet asking things like "Is it worth learning C in 2026?", "How do I make my own OS?", or "I want to learn embedded, where do I start?" So we thought, why not collect all these resources in a wiki and give some guidelines on what to learn and where to start?
 
-We've gone back through the resources we collected, checked which ones are still worth following and put them in an order that would have helped us when we started. We enjoy low-level programming, and we hope this guide makes it a little easier for you to get into it too :)
+We spent quite a bit of time going through the resources and checking which ones were still worth following. We enjoy low-level programming and would love to see more people get into it. Learning it on your own is difficult enough already, so hopefully this wiki makes the process a little easier for you :)

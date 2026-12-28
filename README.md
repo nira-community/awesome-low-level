@@ -1,8 +1,8 @@
 # Awesome Low Level
 
-This community guide follows the software stack from hardware and machine instructions through C, systems software and specialized fields.
+A community-maintained guide to low-level programming, from hardware and C to systems software and specialized fields.
 
-If you're new to low-level programming, start with Getting Started to find the right entry point. The core roadmap then shows how the basics fit together. If you've already worked through those topics, jump to a language or specialization when you need it.
+New to the subject? Start with Getting Started and follow the core roadmap. If you already know the basics, use the language and specialization sections as a reference. You don't need to read the entire guide in order.
 
 ---
 

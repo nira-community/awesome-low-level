@@ -1,8 +1,8 @@
 #### Think Beyond Objects
 
-If you're used to [object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming), you might start by asking which object owns a piece of data and which methods can change it. When you work closer to the hardware, a few more questions become important. How is the data laid out in memory? How long must it remain available? Which parts of the program read or modify it as you follow the [control flow](https://en.wikipedia.org/wiki/Control_flow)?
+If you have mostly written programs using [object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming), you may be accustomed to thinking about a problem in terms of objects. In low-level programming there are other aspects of the implementation which you will often need to consider. How is the data arranged in memory? How long does the data need to live? What happens to it as you go through the program's [control flow](https://en.wikipedia.org/wiki/Control_flow)? Depending on the problem, there may be other ways of structuring the program that make these things easier to deal with, as well as making the cost of an abstraction easier to understand.
 
-Depending on the answers, it may be useful to combine familiar object-oriented techniques with ideas from [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [functional](https://en.wikipedia.org/wiki/Functional_programming) or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) programming.
+Depending on the problem, you may use [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [functional](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) programming techniques instead.
 
 Here's the same task written in an object-oriented style in Java and a procedural style in C.
 
@@ -47,7 +47,7 @@ int main(void) {
 >
 > Notice that `take_damage` receives `&player`, the address of the struct. C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value), so without the pointer, the function would only get a copy, and the original `health` would stay untouched.
 
-Compare the two calls. In Java, `player.takeDamage(20)` identifies the player before the method name. In C, `take_damage(&player, 20)` makes the player an explicit argument. That choice becomes especially important with large structures, where passing a copy can be expensive and modifying the original may have consequences elsewhere in the program.
+By passing a pointer to the function, we are able to modify the structure that exists in `main` rather than a separate copy of it. There is also something useful about having the operation separate from the data in this example. The arguments of the function show what data it operates on, and whether we need to give it a copy of that data or access to the original object. With larger amounts of data, such decisions can be important both for the behavior and the performance of the program.
 
 > OOP isn't necessarily bad or something to avoid. It's used a lot in C++, especially in game development, graphics, simulations, and large software projects. Just don't think it's the answer to every problem.
 

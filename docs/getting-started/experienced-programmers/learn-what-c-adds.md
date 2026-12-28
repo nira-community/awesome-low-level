@@ -1,6 +1,6 @@
 #### Learn What C Adds
 
-Even if you've never written C, you'll probably recognize the variables, conditional statement and loop in this example. Try predicting what it prints.
+Most of the languages you have programmed in probably have some notion of variables, loops, functions, conditional statements and basic data structures. If you have not seen C before, you can probably still make sense of the following example:
 
 ```c
 int age = 20;
@@ -14,7 +14,7 @@ for (int i = 0; i < 5; i++) {
 }
 ```
 
-Now suppose we want to check five ages and decide at runtime where to store them. The loop and the comparison should still look familiar. The new part is how we use [pointers](https://en.wikipedia.org/wiki/Pointer_(computer_programming)), [memory addresses](https://en.wikipedia.org/wiki/Memory_address) and [manual memory management](https://en.wikipedia.org/wiki/Manual_memory_management) to set aside space for the ages and release it when we're done.
+There is however another aspect to programming in C that you may not have had much experience with, namely [pointers](https://en.wikipedia.org/wiki/Pointer_(computer_programming)), [memory addresses](https://en.wikipedia.org/wiki/Memory_address) and [manual memory management](https://en.wikipedia.org/wiki/Manual_memory_management). Have a look at the following example where the values are stored in memory allocated by the program:
 
 ```c
 int *ages = malloc(5 * sizeof(int));
