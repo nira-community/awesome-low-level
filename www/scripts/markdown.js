@@ -114,15 +114,26 @@ function renderMarkdown(markdown) {
   return source;
 }
 
+// Ordinal anchors use the canonical route instead of translated heading text.
+function assignHeadingIds(source, route = "") {
+  source.querySelectorAll(HEADING_SELECTOR).forEach((heading, index) => {
+    const id = index === 0 ? route : `${route}/heading-${index + 1}`;
+    heading.id = id || "wiki-home-title";
+    heading.dataset.permalink = id;
+  });
+}
+
 export function parseReadme(markdown, contentBase) {
   const source = renderMarkdown(markdown);
   const contents = extractContents(source);
+  assignHeadingIds(source);
   prepareLinks(source, "README.md", new Map(), contentBase);
   return { source, contents };
 }
 
 export function parseHome(markdown, contentBase) {
   const source = renderMarkdown(markdown);
+  assignHeadingIds(source);
   prepareLinks(source, "README.md", new Map(), contentBase);
   return source;
 }
@@ -133,7 +144,7 @@ export function parseSection(markdown, item, routesByPath, contentBase) {
   if (!heading || heading !== source.firstElementChild) {
     throw new Error(`Missing section heading in ${item.path}`);
   }
-  heading.id = item.id;
+  assignHeadingIds(source, item.id);
   prepareLinks(source, item.path, routesByPath, contentBase);
 
   if (window.hljs) {

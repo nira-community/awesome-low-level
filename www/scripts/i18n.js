@@ -20,6 +20,12 @@ export function translatedPath(path, language) {
 }
 
 const tamil = {
+  "Back to top": "மேலே செல்ல",
+  "Link to this heading": "இந்தத் தலைப்பின் இணைப்பு",
+  "Edit this page": "இந்தப் பக்கத்தைத் திருத்த",
+  "Translations": "மொழிபெயர்ப்புகள்",
+  "Pending": "நிலுவையில்",
+  "Unknown": "தெரியவில்லை",
   "Image preview": "படத்தின் முன்னோட்டம்",
   "View image full screen": "படத்தை முழுத் திரையில் பார்க்க",
   "Close image preview": "படத்தின் முன்னோட்டத்தை மூடவும்",
@@ -68,6 +74,12 @@ const tamil = {
 };
 
 const hindi = {
+  "Back to top": "ऊपर जाएँ",
+  "Link to this heading": "इस शीर्षक का लिंक",
+  "Edit this page": "इस पृष्ठ को संपादित करें",
+  "Translations": "अनुवाद",
+  "Pending": "बाकी",
+  "Unknown": "अज्ञात",
   "Image preview": "चित्र का पूर्वावलोकन",
   "View image full screen": "चित्र को पूरी स्क्रीन पर देखें",
   "Close image preview": "चित्र का पूर्वावलोकन बंद करें",

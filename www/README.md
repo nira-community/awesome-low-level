@@ -32,6 +32,8 @@ Add Markdown pages under `docs/` and link them in the root README's table of con
 
 English is the source of truth. Translations mirror the English paths under `docs/translations/<language>/`, with `home.md` for the homepage and an optional `labels.json` for navigation labels. Missing translations fall back to English. Keep code and link destinations intact when translating.
 
+Deployment generates a translation availability index from the existing Markdown files, so no manual status updates are needed for individual pages.
+
 | Language | Status |
 | --- | --- |
 | English (`en`) | Original, complete |

@@ -15,7 +15,8 @@ import { parseHome, parseReadme, parseSection } from "./markdown.js";
 import { buildTocItems, createToc } from "./toc.js";
 import { createWikiPreview } from "./wiki-preview.js";
 import { createImagePreview } from "./image-preview.js";
-import { getLanguage, languageUrl, translatedPath, translateUi } from "./i18n.js";
+import { LANGUAGES, getLanguage, languageUrl, translatedPath, translateUi } from "./i18n.js";
+import { addHeadingPermalinks, initBackToTop, showPageTools, splitWikiHash } from "./page-tools.js";
 
 const language = getLanguage(window.location.href);
 const t = (text) => translateUi(language, text);
@@ -46,6 +47,9 @@ const state = {
   itemsById: new Map(),
   routesByPath: new Map([["README.md", ""]]),
   sectionCache: new Map(),
+  markdownCache: new Map(),
+  translationIndex: Promise.resolve(null),
+  homeSourcePath: "README.md",
   routeVersion: 0,
   lastRoute: null,
   updatedAt: null,
@@ -58,14 +62,46 @@ const wikiPreview = createWikiPreview(dom.content, t);
 const imagePreview = createImagePreview(dom.content, t);
 const noop = () => {};
 
+function loadMarkdown(path) {
+  if (!state.markdownCache.has(path)) {
+    state.markdownCache.set(path, fetchMarkdown(path).catch((error) => {
+      if (error.status !== 404) state.markdownCache.delete(path);
+      throw error;
+    }));
+  }
+  return state.markdownCache.get(path);
+}
+
+async function getTranslationAvailability(path) {
+  const index = await state.translationIndex;
+  return Object.fromEntries(await Promise.all(Object.keys(LANGUAGES).map(async (code) => {
+    if (code === "en") return [code, true];
+    if (Array.isArray(index?.[code])) return [code, index[code].includes(path)];
+    // Local development or older deployments without an index.
+    return loadMarkdown(translatedPath(path, code))
+      .then(() => [code, true])
+      .catch((error) => [code, error.status === 404 ? false : null]);
+  })));
+}
+
 function loadSection(item) {
   if (!state.sectionCache.has(item.path)) {
-    const parse = (markdown) => parseSection(markdown, item, state.routesByPath, getContentBase());
-    const pending = fetchMarkdown(translatedPath(item.path, language))
-      .then(parse)
+    const parse = (markdown, path) => {
+      const source = parseSection(markdown, item, state.routesByPath, getContentBase());
+      source.firstElementChild.dataset.sourcePath = path;
+      return source;
+    };
+    const path = translatedPath(item.path, language);
+    const pending = state.translationIndex.then((index) => {
+      if (language !== "en" && Array.isArray(index?.[language]) && !index[language].includes(item.path)) {
+        throw new Error("Translation unavailable");
+      }
+      return loadMarkdown(path);
+    })
+      .then((markdown) => parse(markdown, path))
       .catch(async (error) => {
         if (language === "en") throw error;
-        const section = parse(await fetchMarkdown(item.path));
+        const section = parse(await loadMarkdown(item.path), item.path);
         for (const node of section.children) node.lang = "en";
         const notice = document.createElement("p");
         notice.className = "translation-notice";
@@ -106,10 +142,12 @@ function placeUpdated() {
   first.after(meta);
 }
 
-function showNodes(nodes) {
+function showNodes(nodes, path, sourcePath) {
   dom.content.replaceChildren(...nodes.map((node) => node.cloneNode(true)));
   addCodeCopyButtons(dom.content, t);
   imagePreview.enhance();
+  addHeadingPermalinks(dom.content, t);
+  showPageTools(dom.content, { path, sourcePath: sourcePath || dom.content.firstElementChild?.dataset.sourcePath || path, language, availability: getTranslationAvailability, t });
   placeUpdated();
 }
 
@@ -144,25 +182,35 @@ function pagerLink(className, label, item) {
   );
 }
 
-function renderHome() {
+function scrollToHeading(id) {
+  const heading = id && document.getElementById(id);
+  if (!heading || !dom.content.contains(heading)) return false;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ behavior: "instant", block: "start" });
+  return true;
+}
+
+function renderHome(heading) {
   document.title = REPO.name;
   dom.crumbs.hidden = true;
   dom.pager.hidden = true;
   dom.community.hidden = false;
 
-  showNodes([...state.source.children]);
+  showNodes([...state.source.children], "README.md", state.homeSourcePath);
   dom.content.after(dom.hub);
   setTocOpen(true);
   state.toc?.setCurrent(state.lastRoute);
 
-  if (state.lastRoute) {
+  if (scrollToHeading(heading)) return;
+  if (state.lastRoute && !heading) {
     dom.hub.scrollIntoView();
   } else {
     window.scrollTo(0, 0);
   }
 }
 
-async function renderSection(item, version) {
+async function renderSection(item, version, heading) {
   document.title = `${item.text} · ${REPO.name}`;
   dom.community.hidden = true;
 
@@ -203,7 +251,7 @@ async function renderSection(item, version) {
     if (version !== state.routeVersion) {
       return;
     }
-    showNodes(nodes);
+    showNodes(nodes, item.path);
     if (creatorMetadata) {
       createCreatorDirectory(dom.content, creatorMetadata, t, language);
     }
@@ -211,19 +259,11 @@ async function renderSection(item, version) {
     title.classList.add("view-title");
     title.tabIndex = -1;
     title.focus({ preventScroll: true });
+    scrollToHeading(heading);
   } catch (error) {
     if (version === state.routeVersion) {
       renderError(t("Couldn't load this section right now."), error, route);
     }
-  }
-}
-
-function getRouteId() {
-  const raw = window.location.hash.slice(1);
-  try {
-    return decodeURIComponent(raw);
-  } catch {
-    return raw;
   }
 }
 
@@ -235,11 +275,12 @@ function route() {
   imagePreview.close();
 
   const version = ++state.routeVersion;
-  const item = state.itemsById.get(getRouteId());
+  const target = splitWikiHash(window.location.hash);
+  const item = state.itemsById.get(target.route);
   if (item) {
-    renderSection(item, version);
+    renderSection(item, version, target.heading);
   } else {
-    renderHome();
+    renderHome(target.heading);
   }
   state.lastRoute = item?.id ?? null;
 }
@@ -309,6 +350,13 @@ function render(markdown, localizedHome, labels = {}) {
     throw new Error("The README has no guide pages.");
   }
   state.source = localizedHome ? parseHome(localizedHome, getContentBase()) : source;
+  state.homeSourcePath = localizedHome ? translatedPath("README.md", language) : "README.md";
+  if (language !== "en" && !localizedHome) {
+    const notice = document.createElement("p");
+    notice.className = "translation-notice";
+    notice.textContent = t("Translation unavailable. Showing the English version.");
+    state.source.firstElementChild.after(notice);
+  }
   const localizeItems = (entries) => {
     for (const item of entries) {
       if (typeof labels[item.path] === "string") item.text = labels[item.path];
@@ -333,19 +381,13 @@ function render(markdown, localizedHome, labels = {}) {
 async function loadReadme() {
   try {
     const markdown = await fetchReadme();
+    state.translationIndex = fetchGuideJson("docs/translations/availability.json").catch(() => null);
     if (language === "en") return render(markdown);
     const [home, labels] = await Promise.all([
-      fetchMarkdown(translatedPath("README.md", language)).catch(() => null),
+      loadMarkdown(translatedPath("README.md", language)).catch(() => null),
       fetchGuideJson(`docs/translations/${language}/labels.json`).catch(() => ({})),
     ]);
     render(markdown, home, labels);
-    if (!home) {
-      const notice = document.createElement("p");
-      notice.className = "translation-notice";
-      notice.textContent = t("Translation unavailable. Showing the English version.");
-      state.source.firstElementChild.after(notice);
-      if (!state.lastRoute) renderHome();
-    }
   } catch (error) {
     renderError(t("Couldn't load the guide right now."), error, loadReadme);
   }
@@ -363,6 +405,7 @@ function init() {
   window.history.scrollRestoration = "manual";
   document.title = REPO.name;
   document.documentElement.lang = language;
+  initBackToTop(getElement("backToTop"), t);
   dom.languageSelect.value = language;
   dom.languageSelect.addEventListener("change", () => {
     window.location.assign(languageUrl(window.location.href, dom.languageSelect.value));
