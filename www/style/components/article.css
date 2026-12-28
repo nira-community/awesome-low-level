@@ -184,10 +184,6 @@
     min-width: 0;
 }
 
-.content .code-language {
-    display: none;
-}
-
 .content .code-block pre {
     margin: 0 44px 0 0;
     border: 0;
