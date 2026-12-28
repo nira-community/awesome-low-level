@@ -1,10 +1,10 @@
 ## Getting Started
 
-How you get started with low-level programming largely depends on how much programming you know already and what you're interested in building. We've put together a roadmap covering the fundamentals, with a few resources for each topic. Some cover much of the same material, so you don't have to read every book or go through every course.
+What you should study before getting into low-level programming depends somewhat on your experience with programming. Someone who has been writing applications for a few years will probably not need the same introductory material as someone who has never written a program. The roadmap in this wiki covers the fundamentals and provides resources for each of them, some of which deal with much the same material. You do not need to go through every resource.
 
 If you're new to the subject, start with [What Is Low-Level Programming?](../fundamentals/low-level-programming.md) and [Low-Level Programming vs Systems Programming](../fundamentals/low-level-vs-systems/README.md). These will give you some context for what you'll be learning and why the same concepts appear in so many different fields.
 
-We've split the suggested starting points according to how much programming experience you have:
+Start with the section which best describes your experience with programming so far:
 
 - **[New to programming](beginners/README.md):** start from the very basics.
 - **[Already know how to program](experienced-programmers/README.md):** skip the beginner material and learn what C and low-level programming offer.

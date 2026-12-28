@@ -2,7 +2,9 @@
 
 <img width="150" alt="rust-logo-512x512" src="https://github.com/user-attachments/assets/86e703e4-ff32-44c2-9e65-4dc8af1093c7" />
 
-If you've spent some time with C, you've probably had to think about which part of a program owns an allocation and when it's safe to free it. In [Rust](https://en.wikipedia.org/wiki/Rust_(programming_language)), the concepts of ownership and borrowing are built into the language, so the compiler can check rules that you would normally be responsible for following yourself. Safe Rust provides [memory safety](https://en.wikipedia.org/wiki/Memory_safety) and prevents [data races](https://en.wikipedia.org/wiki/Race_condition#Data_race) without relying on a garbage collector. You can still perform certain low-level operations using `unsafe`, but in those parts of the code you're responsible for satisfying the relevant safety requirements.
+When you allocate memory in C and pass pointers to it around your program, you have to keep track of which part of the program is responsible for freeing that memory and whether anything still needs to access it. In [Rust](https://en.wikipedia.org/wiki/Rust_(programming_language)), ownership and borrowing are concepts which are part of the language itself, with rules checked by the compiler. In safe Rust, these rules allow the language to provide [memory safety](https://en.wikipedia.org/wiki/Memory_safety) and prevent [data races](https://en.wikipedia.org/wiki/Race_condition#Data_race) without a garbage collector.
+
+There are certain low-level operations which require you to use `unsafe`. Here you have to ensure that those operations satisfy the relevant safety requirements yourself.
 
 **Resources**
 

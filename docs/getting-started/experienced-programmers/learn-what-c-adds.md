@@ -1,6 +1,6 @@
 #### Learn What C Adds
 
-If you've programmed in another language before, you're probably familiar with variables, loops, functions, conditions and some basic data structures. The following bit of C should therefore look fairly familiar:
+Most of the languages you have programmed in probably have some notion of variables, loops, functions, conditional statements and basic data structures. If you have not seen C before, you can probably still make sense of the following example:
 
 ```c
 int age = 20;
@@ -14,7 +14,7 @@ for (int i = 0; i < 5; i++) {
 }
 ```
 
-Where things might differ from what you're used to is the way C deals with [pointers](https://en.wikipedia.org/wiki/Pointer_(computer_programming)), [memory addresses](https://en.wikipedia.org/wiki/Memory_address) and [manual memory management](https://en.wikipedia.org/wiki/Manual_memory_management).
+There is however another aspect to programming in C that you may not have had much experience with, namely [pointers](https://en.wikipedia.org/wiki/Pointer_(computer_programming)), [memory addresses](https://en.wikipedia.org/wiki/Memory_address) and [manual memory management](https://en.wikipedia.org/wiki/Manual_memory_management). Have a look at the following example where the values are stored in memory allocated by the program:
 
 ```c
 int *ages = malloc(5 * sizeof(int));
@@ -32,6 +32,6 @@ for (int i = 0; i < 5; i++) {
 free(ages);
 ```
 
-> **How the code works:** `malloc()` requests `5 * sizeof(int)` bytes from the [heap](https://en.wikipedia.org/wiki/C_dynamic_memory_allocation) and returns a pointer to the start of that block, which `ages` stores. The allocated memory is uninitialized, so the first `for` loop fills it and the second one reads the values and checks the condition.
+> **How the code works:** In this example we need enough memory to store five integers, hence `5 * sizeof(int)`. The call to `malloc()` requests that number of bytes from the [heap](https://en.wikipedia.org/wiki/C_dynamic_memory_allocation), and assuming it succeeds, `ages` holds a pointer to the beginning of the allocation. The allocated memory does not contain initialized integer values yet, which is why we fill it in the first `for` loop before reading and testing the values in the second.
 >
 > `free(ages)` releases the allocated memory once it is no longer needed. As explained in [How to Stay Safe in C](../../fundamentals/c/safety.md), a real program must check whether `malloc()` succeeded before using the allocation and avoid accessing the freed memory afterward.

@@ -1,6 +1,6 @@
 # Recommended Creators
 
-Here are some creators we recommend following if you enjoy low-level programming. They cover a variety of topics through videos, projects and technical explanations, so have a look at the ones you're interested in.
+The following are some creators whose work we recommend. Some deal with low-level programming in general while others focus on particular areas, so have a look at the ones covering subjects that interest you.
 
 - <https://youtube.com/@3blue1brown>
 - <https://www.youtube.com/@Acerola_t>

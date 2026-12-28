@@ -1,6 +1,6 @@
 #### 3. Go Deeper with a Structured Path
 
-You can go in a few different directions after CS50, depending on what you're interested in. If you'd like something closer to a traditional computer science education, OSSU puts together a curriculum covering programming, mathematics, computer systems, theory and other subjects.
+After CS50 you can continue studying computer science in whatever direction interests you. If you would prefer to have something resembling the curriculum you would follow at a university, OSSU provides a structured path through programming, mathematics, computer systems, theory and other subjects.
 
 **Resources**
 

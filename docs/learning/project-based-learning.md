@@ -1,16 +1,20 @@
 ### Project-Based Learning
 
-You might find that you understand the code in a tutorial quite well, but when you try to write a similar program on your own, you're not quite sure where to start. This is fairly common when most of your programming experience comes from following tutorials. Understanding an implementation and coming up with your own take somewhat different kinds of practice.
+You might be able to follow a tutorial on how to implement a particular data structure and understand most of the code being shown. But if you were to close the tutorial and attempt to implement it yourself, you may find that there are quite a few things you are unsure about.
 
-One way to get around this is to build small projects based on what you've been learning. If you've just learned about linked lists, for example, try implementing one in C that allows you to insert and remove elements. If you're interested in how memory allocation works, you could try writing a simple [memory allocator](https://en.wikipedia.org/wiki/Memory_management). Pick something that lets you make some of the implementation decisions yourself.
+When following a tutorial, many of the decisions regarding the implementation have already been made for you. You know what the next step is because the person writing the tutorial has worked it out beforehand. When writing your own program, you have to figure out these steps yourself.
 
-Work out what the program should do and try to come up with your own implementation before looking at how someone else has done it. You're going to come across functions or concepts that you're unfamiliar with, and there's nothing wrong with referring to documentation when that happens. Once something is working, look at another implementation and see why it approaches the problem differently.
+If you have been learning about linked lists, try implementing one in C that allows you to insert and remove nodes. How are you going to represent each node? What happens when you remove the first node in the list? What if the list is empty? These are some of the things you will have to consider when coming up with your own implementation.
 
-You also don't have to finish an entire course before starting a project. A lot of what you learn will come from the problems you encounter while working on it. An explanation of allocation, for instance, is much easier to relate to when you're writing a program that needs to allocate memory.
+Similarly, if you want to understand how memory allocation works, you could attempt to write a simple [memory allocator](https://en.wikipedia.org/wiki/Memory_management). The idea is to choose a task for which you can make some of the decisions yourself.
 
-It's generally better to keep your first few projects small so that you can spend more time understanding and improving the implementation. Even if your program is a little rough, you'll be able to go back and change it as you learn.
+Try to work out how to implement these things before looking at how other people have done them. There will naturally be functions and concepts which you are unfamiliar with, so it is perfectly fine to refer to documentation along the way. Once you have something working, you can look at other implementations and try to understand why they do certain things differently from yours.
 
-Once a program works, try using it in situations you hadn't originally considered. If you've implemented a dynamic array, for instance, see how it behaves when it's empty or when it has to resize several times. Get into the habit of testing these cases and revisiting your code. You can also work through smaller exercises when you just want to practice a particular concept.
+Also, don't feel that you need to complete an entire course before you can start working on a project. You will often find yourself going back to certain parts of a course or reading documentation because of something you encountered while working on your program. A discussion of memory allocation can make a lot more sense when you have a particular reason to allocate memory in your own code.
+
+Keep your initial projects relatively small so that you have time to understand and experiment with the implementation. It is perfectly reasonable to revisit an earlier implementation and improve it once you've learned a bit more about the subject.
+
+For example, if you are implementing a dynamic array, you could first get it working with a few elements and then see what happens when you keep adding elements to it. Does it still work when there are no elements or when it needs to resize several times? You may find problems with your implementation that weren't apparent when you initially tested it. Small exercises can be useful too if you just want to practice a particular concept without writing an entire project.
 
 **Resources**
 

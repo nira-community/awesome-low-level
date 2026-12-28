@@ -1,6 +1,6 @@
 ### Low-Level Programming Fields
 
-Here is an overview of the fields covered by this wiki and the kinds of software you'll be working on. A number of them are closely related.
+The following are some of the fields we cover in this wiki, along with the type of work you will find in each of them. Bear in mind that many of these fields overlap.
 
 | Field | Main focus |
 | --- | --- |

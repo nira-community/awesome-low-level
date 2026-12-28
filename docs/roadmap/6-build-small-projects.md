@@ -1,10 +1,10 @@
 ## 6. Build Small Projects
 
-Once you're fairly comfortable writing C and have looked at some data structures and algorithms, try writing a few small programs of your own. A project gives you a reason to put things like file I/O, memory allocation, data layout and error handling together in the same program.
+Once you have learned some C and become familiar with the basic data structures and algorithms, try writing a few programs yourself. This gives you a reason to use the different things you have been learning together, from reading a file and allocating memory to deciding how to store the data and what to do when something goes wrong.
 
-Take a dynamic array for instance. When it fills up, you have to decide whether to allocate twice as much space or just enough room for another element. You also have to handle cases where allocating more memory fails. These are things you may not have considered when reading about dynamic arrays, but by implementing one yourself you'll get to see how those decisions affect the program.
+Take a dynamic array as an example. A dynamic array can hold a certain number of elements in its current allocation, and when there is no more room, you have to allocate more memory. Do you allocate just enough space for the next element, or do you allocate a larger amount so that the next few insertions do not require another allocation? What happens if allocating the memory fails? When implementing the data structure yourself you will come across questions like these which may not have been apparent when you first read about it.
 
-Here are a few ideas for programs you can write in C. Try to get a basic version working first. A hex viewer that prints the bytes in a file is enough to start with, for example, and you can worry about things like a GUI or editing files later on.
+The following are a few ideas for projects in C. Do not be too concerned with making a complete application at first. If you're writing a hex viewer, for example, get it to read a file and display the bytes before worrying about the graphical interface or the ability to edit the file.
 
 - **Hex viewer:** Read a file and print its bytes in hexadecimal. You'll practice working with files, understanding how bytes are represented, and formatting output.
 - **Dynamic array:** Build an array that grows when it runs out of space. You'll practice allocating memory, resizing the array, copying data, and freeing memory.

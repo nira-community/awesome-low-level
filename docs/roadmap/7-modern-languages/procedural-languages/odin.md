@@ -2,7 +2,7 @@
 
 <img width="150" alt="odin" src="https://github.com/user-attachments/assets/0d3d6347-2da6-4545-9a8c-391259d70d93" />
 
-Odin is a systems language with an emphasis on simplicity and data-oriented design. Like C, it gives you control over memory management, with allocators passed explicitly where needed. It also provides built-in [vector and matrix types](https://en.wikipedia.org/wiki/Linear_algebra), which come in quite handy when working on games and graphics.
+Odin is a systems programming language with an emphasis on simplicity and data-oriented design. Memory is managed manually, and where allocations need to be made you can pass an allocator to the code which performs them. Odin also provides built-in [vector and matrix types](https://en.wikipedia.org/wiki/Linear_algebra), which are useful if you intend to work on games or graphics applications.
 
 **Resources**
 

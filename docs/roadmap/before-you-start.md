@@ -1,8 +1,8 @@
 ## Before You Start
 
-You might be here because you want to write an OS, work with a microcontroller or simply understand what happens when a C program runs. Regardless of which one you're interested in, it helps to know a bit about the hardware you're programming for. That's why we start with some digital electronics and computer fundamentals before getting into assembly and C, where you'll be able to work with the machine from software.
+You may have a particular reason for reading this wiki, such as wanting to write an OS or to program a microcontroller. Or you might simply be curious about what happens when a program you've written is executed. In any case, since we are learning to program at a comparatively low level of abstraction, it helps to have some idea of the machine that we are programming for. This is why we cover some digital electronics and computer fundamentals before moving into assembly and C.
 
-A lot of these subjects are related, and you may find yourself going back to a previous section while learning something new. If you're having trouble understanding what a pointer points to, for example, it might help to revisit memory and addresses in the computer fundamentals section. On the other hand, if you already understand digital electronics, you can go straight to the parts you haven't studied.
+You will find that some of the later topics make use of things introduced earlier in the roadmap. For example, if you are having trouble understanding what an address in memory represents when learning about pointers, you can refer back to computer fundamentals. The order is based largely on these dependencies. If you already understand a subject such as digital electronics, there is no point in going through the entire section again just for the sake of it.
 
 Each stage starts with an explanation and a list of recommended resources. In most cases, start with the first resource, or choose one that suits the way you learn. You can work your way down the list when you want another explanation or a deeper look at a topic. There's no need to finish every resource before moving on.
 

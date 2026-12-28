@@ -1,10 +1,10 @@
 #### Why We Stop at Embedded
 
-Almost any kind of software can involve low-level programming at some point, whether you're optimizing a game, a database, a video codec or a web server. What we're primarily concerned with in this wiki is where low-level and systems programming overlap, particularly the software and infrastructure that other programs rely on. That's generally what we mean by low-level throughout the guide.
+Almost any kind of software can involve some amount of low-level programming. You might come across it when optimizing a video codec, a database, a game or even a web server. If we were to cover every area of software development where low-level programming can be useful, this wiki would become rather large. What we are mostly interested in here is the part which overlaps with systems programming, particularly software and infrastructure that other programs rely on. This is generally what we mean when referring to low-level programming throughout the guide.
 
 [Embedded systems](https://en.wikipedia.org/wiki/Embedded_system) are about as close to the hardware as this wiki goes. [Firmware](https://en.wikipedia.org/wiki/Firmware) controls the device itself, so it often provides the foundation that the rest of the software relies on.
 
-When writing firmware, you'll often be dealing with hardware registers, interrupts and timers just to get the device to work. Some embedded devices also use a [real-time operating system (RTOS)](https://en.wikipedia.org/wiki/Real-time_operating_system) to schedule tasks which have timing requirements. Embedded development is therefore a good example of how low-level and systems programming overlap.
+In firmware development, you may have to configure the hardware registers of the device, deal with interrupts and use timers in order for the device to operate in a particular way. If the system has tasks which must run within certain timing constraints, it might also make use of a [real-time operating system (RTOS)](https://en.wikipedia.org/wiki/Real-time_operating_system). These are the kinds of problems that make embedded development a good example of the overlap between low-level and systems programming.
 
 We stop short of **hardware design**. That includes digital logic design, [hardware description languages](https://en.wikipedia.org/wiki/Hardware_description_language) like Verilog and VHDL, [FPGA](https://en.wikipedia.org/wiki/Field-programmable_gate_array) and chip design, and CPU microarchitecture design. Here's why:
 

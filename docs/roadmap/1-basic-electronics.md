@@ -1,10 +1,10 @@
 ## 1. Basic Electronics
 
-Since you'll be working with software that's quite close to the hardware, it helps to understand what goes on in the hardware itself. You don't need to study electrical engineering or learn to design a CPU. For the purposes of this roadmap, we're interested in how circuits represent bits, do operations on them and store the results.
+Since much of what we will be doing involves software which works close to the hardware, it helps to know a little about how this hardware works. We are not going to go into electrical engineering in much detail or learn to design our own processor. For now, we are interested in how electronic components can be used to represent bits, perform operations on them and store the results of those operations.
 
-[Voltage](https://en.wikipedia.org/wiki/Voltage) is an electrical potential difference, while [current](https://en.wikipedia.org/wiki/Electric_current) describes the flow of electric charge. Digital circuits use ranges of voltages to represent the two logic levels, `0` and `1`. Transistors can act as controlled switches, and by arranging them into circuits, we can build [logic gates](https://en.wikipedia.org/wiki/Logic_gate) such as NAND, AND, and XOR. Each gate produces an output based on its inputs.
+There are a couple of electrical concepts you will come across when looking at digital circuits. [Voltage](https://en.wikipedia.org/wiki/Voltage) refers to an electrical potential difference, whereas [current](https://en.wikipedia.org/wiki/Electric_current) refers to the flow of electric charge. A digital circuit uses particular ranges of voltage to represent the two logic levels, `0` and `1`. Transistors can act as switches controlled by electrical signals, and by arranging them in certain ways we can create [logic gates](https://en.wikipedia.org/wiki/Logic_gate) such as NAND, AND and XOR. What a gate outputs depends on the inputs it receives.
 
-While an individual gate doesn't do particularly much, connecting several of them allows us to perform more involved operations. A four-bit adder, for instance, takes two binary values and adds them together, passing a carry to the next bit position where necessary:
+On its own a logic gate can only carry out a relatively simple operation. By connecting gates together, however, we can construct circuits which perform operations that are useful to a computer. A four-bit adder is one example. It takes two binary values and adds them, passing a carry to the next bit position if the result of an addition requires it:
 
 ```text
   0010  (2)
@@ -13,9 +13,9 @@ While an individual gate doesn't do particularly much, connecting several of the
   0101  (5)
 ```
 
-An adder is an example of a [combinational circuit](https://en.wikipedia.org/wiki/Combinational_logic), meaning that the output is determined by its current inputs. Circuits of this sort are used in the [arithmetic logic unit](https://en.wikipedia.org/wiki/Arithmetic_logic_unit) (ALU) of a CPU to perform arithmetic and logical operations. The CPU also needs somewhere to keep the values it calculates, since it will probably need them for another operation later on.
+This is an example of a [combinational circuit](https://en.wikipedia.org/wiki/Combinational_logic), meaning that the output of the circuit is based on its current inputs. The [arithmetic logic unit](https://en.wikipedia.org/wiki/Arithmetic_logic_unit) (ALU) in a CPU contains circuits of this sort to perform arithmetic and logical operations. But if we want to use the result of one calculation in another calculation later on, we also need somewhere to store that value.
 
-Unlike combinational circuits, [sequential circuits](https://en.wikipedia.org/wiki/Sequential_logic) can maintain state. A [flip-flop](https://en.wikipedia.org/wiki/Flip-flop_(electronics)) can store a bit, and several flip-flops can form a register that holds multiple bits. An edge of a [clock signal](https://en.wikipedia.org/wiki/Clock_signal) can cause the register to capture a value from the ALU. That value is then available for later operations, which is part of how processors carry out a sequence of instructions.
+This is where [sequential circuits](https://en.wikipedia.org/wiki/Sequential_logic) come in, as these circuits have some notion of state. A [flip-flop](https://en.wikipedia.org/wiki/Flip-flop_(electronics)) can hold one bit, and by grouping a number of flip-flops together we can form a register which holds multiple bits. An edge of a [clock signal](https://en.wikipedia.org/wiki/Clock_signal) can cause the register to store the output of the ALU. When the next operation needs that value, it is still available in the register. In this manner the result of a calculation can be used in subsequent operations.
 
 Before moving on, get comfortable with:
 

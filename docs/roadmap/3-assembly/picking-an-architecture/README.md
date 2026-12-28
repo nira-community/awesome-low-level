@@ -1,6 +1,6 @@
 ### Picking an Architecture
 
-Unlike most higher-level languages, assembly is specific to the architecture you're working with. Each ISA defines its own registers and instructions, and even on the same ISA you'll come across differences in calling conventions between operating systems (System V on Linux and Microsoft x64 on Windows, for example). It's generally easier to get familiar with one architecture first, since much of what you learn will carry over when you pick up another.
+One thing you will have to decide when learning assembly is which instruction set architecture to learn. Assembly written for one ISA is not generally usable on another, since the registers and instructions available are different. There can also be differences in calling conventions on the same ISA when working with different operating systems (System V on Linux and Microsoft x64 on Windows, for example). We recommend getting familiar with one architecture first. Many of the concepts you learn will still be applicable to the others.
 
 If you're not sure which one to pick, here's a quick guide:
 
