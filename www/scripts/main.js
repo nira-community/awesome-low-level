@@ -15,8 +15,8 @@ import { parseHome, parseReadme, parseSection } from "./markdown.js";
 import { buildTocItems, createToc } from "./toc.js";
 import { createWikiPreview } from "./wiki-preview.js";
 import { createImagePreview } from "./image-preview.js";
-import { LANGUAGES, getLanguage, languageUrl, translatedPath, translateUi } from "./i18n.js";
-import { addHeadingPermalinks, initBackToTop, showPageTools, splitWikiHash } from "./page-tools.js";
+import { getLanguage, languageUrl, translatedPath, translateUi } from "./i18n.js";
+import { initBackToTop, showPageTools, splitWikiHash } from "./page-tools.js";
 
 const language = getLanguage(window.location.href);
 const t = (text) => translateUi(language, text);
@@ -70,18 +70,6 @@ function loadMarkdown(path) {
     }));
   }
   return state.markdownCache.get(path);
-}
-
-async function getTranslationAvailability(path) {
-  const index = await state.translationIndex;
-  return Object.fromEntries(await Promise.all(Object.keys(LANGUAGES).map(async (code) => {
-    if (code === "en") return [code, true];
-    if (Array.isArray(index?.[code])) return [code, index[code].includes(path)];
-    // Local development or older deployments without an index.
-    return loadMarkdown(translatedPath(path, code))
-      .then(() => [code, true])
-      .catch((error) => [code, error.status === 404 ? false : null]);
-  })));
 }
 
 function loadSection(item) {
@@ -146,8 +134,7 @@ function showNodes(nodes, path, sourcePath) {
   dom.content.replaceChildren(...nodes.map((node) => node.cloneNode(true)));
   addCodeCopyButtons(dom.content, t);
   imagePreview.enhance();
-  addHeadingPermalinks(dom.content, t);
-  showPageTools(dom.content, { path, sourcePath: sourcePath || dom.content.firstElementChild?.dataset.sourcePath || path, language, availability: getTranslationAvailability, t });
+  showPageTools(dom.content, { sourcePath: sourcePath || dom.content.firstElementChild?.dataset.sourcePath || path, t });
   placeUpdated();
 }
 

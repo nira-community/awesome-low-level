@@ -119,7 +119,6 @@ function assignHeadingIds(source, route = "") {
   source.querySelectorAll(HEADING_SELECTOR).forEach((heading, index) => {
     const id = index === 0 ? route : `${route}/heading-${index + 1}`;
     heading.id = id || "wiki-home-title";
-    heading.dataset.permalink = id;
   });
 }
 
