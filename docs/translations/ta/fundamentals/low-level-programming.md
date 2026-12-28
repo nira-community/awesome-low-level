@@ -1,7 +1,7 @@
 ## Low-Level Programming என்றால் என்ன?
 
 <p align="center">
-  <img width="4139" alt="Untitled-2026-08-25-2028" src="https://github.com/user-attachments/assets/8c9d045b-edb1-46d5-91dd-558e0dd53737" />
+  <img width="1800" alt="Stack" src="https://github.com/user-attachments/assets/16045354-e2ce-41f2-9e03-4bac5e952580" />
 </p>
 
 நாம் எழுதும் program-இல் variables, loops, functions எல்லாம் இருக்கும். ஆனால் CPU-க்கு இவை இந்த வடிவத்தில் புரியாது. அது புரிந்துகொள்வது நேரடியாக இயக்கக்கூடிய instructions-ஐ மட்டும்தான். மேலே உள்ள diagram, hardware-இலிருந்து நாம் code எழுதும் languages வரையிலான அடுக்குகளைக் காட்டுகிறது.
