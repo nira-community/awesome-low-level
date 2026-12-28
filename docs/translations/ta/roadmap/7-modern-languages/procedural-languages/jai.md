@@ -2,10 +2,10 @@
 
 <img width="180" alt="Jai" src="https://github.com/user-attachments/assets/eae9f0a0-0973-4358-a65f-a6bea61953de" />
 
-[Jai](https://en.wikipedia.org/wiki/Jai_(programming_language)) என்பது பிரெய்ட் மற்றும் தி விட்னஸ் ஆகியவற்றின் உருவாக்குநரான ஜொனாதன் ப்ளோவால் உருவாக்கப்பட்ட ஒரு மொழியாகும். இந்த மொழி முதன்மையாக programming என்ற விளையாட்டுக்காக உருவாக்கப்பட்டது, இருப்பினும் இது வழங்கும் பல வசதிகள் programming அமைப்புகளுக்கும் பயனுள்ளதாக உள்ளன. இதில் குப்பை சேகரிப்பான் இல்லை, மேலும் இதன் வடிவமைப்பு வேகமான தொகுப்பு மற்றும் தொகுப்பின் போது code-ஐ இயக்க முடிவது ஆகியவற்றை மையமாகக் கொண்டுள்ளது.
+[Jai](https://en.wikipedia.org/wiki/Jai_(programming_language))-ஐ Braid, The Witness games உருவாக்கின Jonathan Blow develop பண்ணினாரு. முதன்மையா game programming-க்காக design பண்ணப்பட்ட மொழி; அதுல இருக்கிற பல facilities systems programming-க்கும் பயன்படுது. Garbage collector கிடையாது. Fast compilation, compile ஆகும்போதே code execute பண்ணுற வசதிகள் அதன் design-ல முக்கியம்.
 
-> Jai இன்னும் மூடிய பீட்டாவில் உள்ளது, மேலும் அதன் compiler இன்னும் பொதுமக்களுக்குக் கிடைக்கவில்லை. 2027-ல் பொது வெளியீடு எதிர்பார்க்கப்படுகிறது.
+> Jai இன்னும் closed beta-ல இருக்கு; compiler பொதுவில் கிடைக்கல. Public release 2027-ல எதிர்பார்க்கப்படுது.
 
-**Resources / படிக்க வேண்டியவை**
+**Resources**
 
 - **[All about Jai](https://jaiprogramming.com/)**

@@ -1,7 +1,7 @@
 ### எந்த field-ஐ தேர்வு பண்ணுறது?
 
-நீங்க low-level programming-க்குப் புதியவர் என்றால், எந்தத் துறையில் செல்ல விரும்புகிறீர்கள் என்பதை அறிவது கடினமாக இருக்கலாம், ஏனெனில் பல துறைகள் ஒரே மொழிகளையும் கருத்துக்களையும் பயன்படுத்துகின்றன. இந்த நிலையில் ஒரு குறிப்பிட்ட பணிப் பகுதிக்கு உங்களை அர்ப்பணித்துக் கொள்ள வேண்டிய அவசியமில்லை. எதை ஆராய்வது என்பதைத் தீர்மானிக்கும்போது நீங்க கருத்தில் கொள்ளக்கூடிய சில விஷயங்கள் பின்வருமாறு.
+Low-level programming புதுசுனா எந்த field-க்கு போகணும்னு முடிவு பண்ணுறது கஷ்டம்தான். பல fields ஒரே languages, concepts பயன்படுத்துறதால நிறைய similarities தெரியும். இந்த stage-ல ஒரு field-ஐ மட்டும் தேர்வு பண்ணணும்னு அவசியமில்லை. என்ன explore பண்ணலாம்னு யோசிக்க இந்த விஷயங்களைப் பாருங்க:
 
-- [Programming languages](following-the-language-you-like.md): நீங்க விரும்பும் மொழிகள் பொதுவாப் பயன்படுத்தப்படும் துறைகளை ஆராயுங்கள்.
-- [Working directly with hardware](following-how-close-you-want-to-be-to-hardware.md): hardware, registers மற்றும் புற சாதனங்களுடன் பணிபுரிவதை விரும்புகிறீர்களா அல்லது operating system இடைமுகங்களைப் பயன்படுத்தி software-ஐ உருவாக்குவதை விரும்புகிறீர்களா என்று பரிசீலிக்கவும்.
-- [Projects and interests](following-your-interests.md): உங்களுக்கு ஆர்வமுள்ள ஒரு சிறிய திட்டத்தைக் கட்டமைப்பதன் மூலம் ஒரு துறையை ஆராயுங்கள்.
+- [Programming languages](following-the-language-you-like.md): உங்களுக்குப் பிடிச்ச language அதிகம் பயன்படுற fields.
+- [Working directly with hardware](following-how-close-you-want-to-be-to-hardware.md): hardware registers, peripherals-கூட வேலை பிடிக்குதா, இல்ல OS interfaces பயன்படுத்தி software எழுதுறது பிடிக்குதா?
+- [Projects and interests](following-your-interests.md): பிடிச்ச field-ல சின்ன project செய்து பாருங்க.

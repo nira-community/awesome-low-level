@@ -1,16 +1,16 @@
 #### 6. GPGPU & Parallel Computing
 
-graphics processors, ஒரு பெரிய எண்ணிக்கையிலான செயல்பாடுகளைப் பிரத்தியேகமாகச் செயல்படுத்தும் திறனுடன் வடிவமைக்கப்பட்டுள்ளன. இந்தத் திறன், செயல்பாடுகள் ஒரு படத்தை உருவாக்குவதோடு தொடர்புடையதாக இல்லாவிட்டாலும் பயனுள்ளதாக இருக்கும், இதுவே [GPGPU](https://en.wikipedia.org/wiki/General-purpose_computing_on_graphics_processing_units) அல்லது [GPU](https://en.wikipedia.org/wiki/Graphics_processing_unit)-இல் உள்ள பொது நோக்கக் computerத் திறன் (general-purpose computing) ஆகியவற்றின் முக்கிய நோக்கமாகும். ஒரு படத்தில் உள்ள ஒரு செயல்பாட்டைக் கருதுங்கள், அதில் ஒரு பிக்சலுக்கான கணக்கீட்டிற்கு அந்தக் குறிப்பிட்ட பிக்சலுக்கான data மட்டுமே தேவைப்படுகிறது. அனைத்து பிக்சல்களுக்கான செயல்பாடுகளையும் ஒன்றன்பின் ஒன்றாகச் பண்ண வேண்டிய அவசியமில்லை, எனவே அவற்றைப் பிரித்து இணையாகச் பண்ணலாம். சிமுலேஷன்கள் மற்றும் இயந்திரக் கற்றலில் இதேபோன்ற problemகள் எழுகின்றன, இருப்பினும் எல்லா algorithms-களையும் இந்த முறையில் பிரிக்க முடியாது.
+Graphics processor ஒரே நேரத்துல நிறைய operations செய்யக்கூடிய விதமா design பண்ணப்பட்டது. அந்த operations image உருவாக்குறதா இருக்கணும்னு இல்ல. [GPGPU](https://en.wikipedia.org/wiki/General-purpose_computing_on_graphics_processing_units), அதாவது [GPU](https://en.wikipedia.org/wiki/Graphics_processing_unit)-ல general-purpose computation, இதைப் பயன்படுத்துது. உதாரணத்துக்கு image-ல ஒவ்வொரு pixel-வோட calculation-க்கு அந்த pixel data மட்டும் தேவைப்படுதுன்னா ஒவ்வொரு pixel-ஆ வரிசையா கணக்கிட வேண்டியதில்லை. வேலையைப் பிரிச்சு parallel-ஆ execute பண்ணலாம். Simulations, machine learning-ல இதே மாதிரி problems வரும்; ஆனா எல்லா algorithms-ஐயும் இப்படி பிரிக்க முடியாது.
 
-இங்கு பொதுவாப் பயன்படுத்தப்படும் கருவிகளில் [CUDA](https://en.wikipedia.org/wiki/CUDA), [OpenCL](https://en.wikipedia.org/wiki/OpenCL), SYCL மற்றும் HIP ஆகியவை அடங்கும், இவை பெரும்பாலும் C++ உடன் இணைந்து பயன்படுத்தப்படுகின்றன. நீங்க [threads](https://en.wikipedia.org/wiki/Thread_(computing)), கெர்னல்கள், [shared memory](https://en.wikipedia.org/wiki/Shared_memory) மற்றும் [memory bandwidth](https://en.wikipedia.org/wiki/Memory_bandwidth) ஆகியவற்றைப் பற்றி அறிந்துகொள்ள வேணும். கணக்கீடுகளைச் செய்ய அதிக எண்ணிக்கையிலான அலகுகள் இருப்பது program-ஐ வேகமாக மாற்றும் என்பதற்கு அவசியமில்லை என்பதை நினைவில் கொள்ளுங்கள். அந்தக் கணக்கீடுகளுக்குத் தேவையான data செயலாக்க அலகுகளுக்குப் போதுமான வேகத்தில் வழங்கப்படாவிட்டால், செயல்பாட்டைச் பண்ணுறதுக்குப் பதிலாக data-க்காகக் காத்திருப்பதில் பெரும்பாலான நேரம் செலவிடப்படலாம்.
+[CUDA](https://en.wikipedia.org/wiki/CUDA), [OpenCL](https://en.wikipedia.org/wiki/OpenCL), SYCL, HIP மாதிரியான tools C++-கூட பயன்படும். [threads](https://en.wikipedia.org/wiki/Thread_(computing)), kernels, [shared memory](https://en.wikipedia.org/wiki/Shared_memory), [memory bandwidth](https://en.wikipedia.org/wiki/Memory_bandwidth) தெரிஞ்சுக்கோங்க. Calculations பண்ண நிறைய processing units இருந்தாலே program வேகமா ஆகிடாது. அவற்றுக்கு data சீக்கிரம் கொடுக்க முடியலனா calculation பண்ணுறதைவிட data வர்றதுக்காக காத்திருக்கவே நேரம் போகும்.
 
-**Resources / படிக்க வேண்டியவை**
+**Resources**
 
 - **[Awesome GPGPU](https://github.com/jslee02/awesome-gpgpu)**
 - **[Before GPU Engineering](https://before-gpu-engineering.github.io/BEFORE-GPU-ENGINEERING/toc.html)**
 - **[Awesome GPU](https://github.com/Jokeren/Awesome-GPU)**
 
-**Communities / சேர்ந்து கத்துக்குற இடங்கள்**
+**Communities**
 
 - **[r/CUDA](https://www.reddit.com/r/CUDA/)**
 - **[NVIDIA CUDA Developer Forums](https://forums.developer.nvidia.com/c/accelerated-computing/cuda/206)**

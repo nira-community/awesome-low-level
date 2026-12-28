@@ -1,12 +1,12 @@
 ### C programs-ஐ build & debug பண்ணுறது
 
-C programs-ல் வேலை பண்ணும்போது, நீங்க சந்திக்கும் இரண்டு முற்றிலும் மாறுபட்ட சூழ்நிலைகள் உள்ளன. சில நேரங்களில் program-ஐ உருவாக்கும்போது (building) ஏதோ தவறு ஏற்படுவதால், உங்களால ஒரு செயல்படுத்தக்கூடிய கோப்பை (executable) உருவாக்க முடிவதில்லை. மற்ற நேரங்களில், நீங்க ஒரு செயல்படுத்தக்கூடிய கோப்பைப் பெறுகிறீர்கள், ஆனால் அதை இயக்கும்போது நீங்க எதிர்பார்த்ததை அது செய்யாது. நீங்க வழக்கமாக ஒரு IDE-க்குள் உருவாக்கினாலும், ஒரு டெர்மினலில் இருந்து compiler மற்றும் debugger உடன் நேரடியாக வேலை பண்ணுறது எப்படி என்பதைக் கத்துக்குறது, இந்த இரண்டு சூழ்நிலைகளையும் புரிஞ்சுக்க உங்களுக்கு உதவும்.
+C program எழுதும்போது பொதுவா ரெண்டு வகையான problem வரும். Build ஆகும் போதே ஒரு தவறு வரலாம்; executable கிடைக்காது. இல்லனா build success, ஆனா run பண்ணும்போது எதிர்பார்த்த மாதிரி program வேலை செய்யாது. IDE பயன்படுத்திப் பழகியிருந்தாலும் terminal-ல compiler, debugger-ஐ நேரடியா பயன்படுத்தத் தெரிஞ்சிருந்தா ரெண்டையும் புரிஞ்சுக்க உதவும்.
 
-#### Source Code-இலிருந்து Program-க்கு
+#### Source Code-ல இருந்து Program வரைக்கும்
 
-நீங்க ஒரு C program-ஐ உருவாக்கும்போது, செயல்படுத்தக்கூடிய கோப்பைப் பெறுவதற்கு முன்பு பல செயல்பாடுகள் நடைபெறுகின்றன. முதலில், `#include` போன்ற [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) processes வழிமுறைகள் உள்ளன. பின்னர் compiler, அதன் விளைவாக வரும் source code-ஐ எடுத்து assembly-ஐ உருவாக்குகிறது. assembler இதை ஒரு ஆப்ஜெக்ட் கோப்பாக மாற்றுகிறது, இறுதியாக [linker](https://en.wikipedia.org/wiki/Linker_(computing)), ஆப்ஜெக்ட் கோப்புகளையும் தேவையான libraries-ஐயும் இணைத்து ஒரு செயல்படுத்தக்கூடிய கோப்பை உருவாக்குகிறது.
+C program build பண்ணும்போது நேரடியா executable கிடைக்கிறதில்லை; நடுவுல சில stages இருக்கு. முதல்ல [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) `#include` மாதிரி directives-ஐ process பண்ணும். அதன் பிறகு compiler source-ல இருந்து assembly generate பண்ணும். Assembler அதை object file-ஆ மாற்றும். கடைசியா [linker](https://en.wikipedia.org/wiki/Linker_(computing)) object files, required libraries-ஐ சேர்த்து executable உருவாக்கும்.
 
-இந்தக் கட்டளைகள் யூனிக்ஸ் போன்ற டெர்மினலில் GCC-ஐப் பயன்படுத்துகின்றன. Windows-இல், நீங்க WSL அல்லது ஒரு பொருத்தமான GCC டூல்கேனைப் பயன்படுத்திப் பின்தொடரலாம். `main.c` எனச் சேமிக்கப்பட்ட ஒரு சிறிய C program-உடன் ஆரம்பிங்க:
+கீழே GCC commands Unix-like terminal-க்கானவை. Windows-ல WSL அல்லது பொருத்தமான GCC toolchain பயன்படுத்தலாம். `main.c`-ல சின்ன C program save பண்ணி ஆரம்பிங்க:
 
 ```c
 #include <stdio.h>
@@ -26,22 +26,22 @@ gcc main.o -o main       # link the executable
 ./main
 ```
 
-நீங்க பொதுவா `gcc main.c -o main`-ஐக் கொண்டு அதே program-ஐ உருவாக்க முடியும். ஒவ்வொரு கட்டமும் எதை உருவாக்குகிறது என்பதைப் பார்க்க, இடைநிலைக் கோப்புகளைச் சரிபார்த்துப் பாருங்க, குறிப்பா [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md)-லிருந்து வரும் assembly-ஐ.
+பொதுவா `gcc main.c -o main` மூலமா இதே program-ஐ build பண்ணலாம். ஆனா தனித்தனி stages என்ன generate பண்ணுது என்று intermediate files-ஐ பார்த்துப் புரிஞ்சுக்கலாம். குறிப்பா [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md)-ல இருந்த assembly பற்றி பாருங்க.
 
-இந்த நிலைகளில் பிழை எதிலிருந்து வருகிறது என்பதை அறிவது, நீங்க எதைத் தேட வேண்டும் என்பது குறித்த ஒரு யோசனையைத் தருகிறது. example-ஆ, நீங்க ஒரு function-ஐ அறிவித்து, அதை உங்கள் code-இல் பயன்படுத்தினால், அந்த அழைப்பை தொகுக்க compiler-இடம் போதுமான தகவல்கள் இருக்கலாம். linker ஆனது, ஒரு ஆப்ஜெக்ட் கோப்பு அல்லது library-இல் உள்ள function-இன் உண்மையான வரையறையைக் கண்டறிய வேணும். அதற்கு அப்படி செய்ய முடியாவிட்டால், மூலக் கோப்பு வெற்றிகரமாக compiledிருந்தாலும், நீங்க ஒரு linker பிழையைப் பெறுவீர்கள். மேலும், program உருவாக்கப்பட்டு ஆனால் தவறாகச் செயல்பட்டால், அது செயல்படும்போது என்ன நடக்கிறது என்பதை நீங்க கவனிக்க வேணும்.
+Error எந்த stage-ல வருதுன்னு தெரிஞ்சா எதைப் பார்க்கணும்னு புரியும். Function declare பண்ணி code-ல call பண்ணினா compiler-க்கு அந்த call compile பண்ணத் தேவையான info இருக்கலாம். ஆனா linker அந்த function-வோட actual definition object file அல்லது library-ல கண்டுபிடிக்கணும். கிடைக்கலனா source compile ஆனாலும் linker error வரும். Build success ஆகி program தப்பா behave பண்ணுதுன்னா execution நேரத்துல என்ன நடக்குதுன்னு பார்க்கணும்.
 
-#### Debugging உங்கள் Code
+#### Code-ஐ Debug பண்ணுறது
 
-ஒரு program என்ன செய்கிறது என்பதை ஆராய்வதற்கான ஒரு வழி, code-இல் வெவ்வேறு இடங்களில் மதிப்புகளை அச்சிடுவதாகும். problem மேலும் சிக்கலாகும்போது, நீங்க program-ஐ ஒரு குறிப்பிட்ட instruction அல்லது code-இன் வரியில் நிறுத்தி, எல்லா இடங்களிலும் பிரின்ட் அறிக்கைகளைச் சேர்க்காமல் அதன் நிலையை ஆய்வு செய்ய விரும்பலாம். ஒரு debugger இதைச் செய்ய உங்களை அனுமதிக்கிறது. [call stack](https://en.wikipedia.org/wiki/Call_stack)-ஐப் பாருங்க இது உங்களை அனுமதிக்கிறது, program processorழந்தபோது ஒரு குறிப்பிட்ட function-ஐ எப்படி சென்றடைந்தது என்பதைக் கண்டறிய இது உதவும்.
+Code-ல பல இடத்துல values print பண்ணி program என்ன பண்ணுதுன்னு பார்க்கலாம். ஆனா problem complex ஆகும்போது நிறைய print statements சேர்க்காம ஒரு particular instruction அல்லது source line-ல program pause பண்ணிட்டு state inspect பண்ணணும்னு தோணலாம். Debugger இதுக்கு உதவும். [call stack](https://en.wikipedia.org/wiki/Call_stack)-ம் பார்க்கலாம்; program crash ஆன function வரைக்கும் எந்த calls வழியா வந்துச்சுன்னு கண்டுபிடிக்கலாம்.
 
-program மற்றும் debug தகவல்களைக் கொண்டு தொகுத்து, GDB-ஐத் ஆரம்பிங்க:
+Debug information-கூட program-ஐ compile பண்ணி GDB ஆரம்பிங்க:
 
 ```bash
 gcc -std=c17 -Wall -Wextra -g -O0 main.c -o main
 gdb ./main
 ```
 
-GDB-க்குள், இந்தக் கட்டளைகளை முயற்சி பண்ணுங்க:
+GDB-க்குள்ள இந்த commands முயற்சி பண்ணுங்க:
 
 ```text
 break main
@@ -51,11 +51,11 @@ print total
 quit
 ```
 
-பிரேக்பாயிண்ட், GDB-ஐ `main`-இல் நிறுத்தச் செய்கிறது. `total`-இல் உள்ள ஒதுக்கீடு செயல்படுத்தப்படும் வரை, `next`-ஐப் பயன்படுத்தி கட்டளைகளை ஒவ்வொன்றாக செயல்படுத்தவும். பின்னர் `print`, variable-இன் மதிப்பை ஆய்வு செய்ய உங்களை அனுமதிக்கிறது. கணக்கீட்டை மாற்றி, program-ஐ மீண்டும் உருவாக்கி, அதே படிகளை மீண்டும் பின்பற்றிப் பாருங்க.
+Breakpoint காரணமா `main`-ல GDB நிறுத்தும். `next` மூலம் ஒவ்வொரு statement-ஆ execute பண்ணி `total` assignment முடிஞ்சதும் `print` மூலம் variable value inspect பண்ணலாம். Calculation-ஐ மாற்றி rebuild பண்ணி இதே steps திரும்பிப் பாருங்க.
 
-> ஒரு பிழையை நீங்க சரிசெய்த பிறகு, அதே உள்ளீட்டை மீண்டும் முயற்சி பண்ணுங்க. பின்னர், வெற்று உள்ளீடு, ஒரு தனிப்பட்ட உறுப்பு, அல்லது உங்கள் program கையாள வேண்டிய மிகப்பெரிய மதிப்பு போன்ற வேறு சில நிகழ்வுகளையும் முயற்சி பண்ணுங்க. அந்த நிகழ்வுகளை சோதனைகளாக வைத்திருப்பது, அதே problem மீண்டும் ஏற்பட்டால் அதைக் கண்டறிய உதவும். எச்சரிக்கைகள் மற்றும் சுத்திகரிப்பான்களுக்கு [How to Stay Safe in C](../fundamentals/c/safety.md)-ஐப் பாருங்க.
+> Bug fix பண்ணியதும் அதே input திரும்ப test பண்ணுங்க. Empty input, ஒரு element மட்டும், program handle பண்ண வேண்டிய largest value போன்ற cases-ஐயும் test பண்ணுங்க. அந்த cases-ஐ tests-ஆ வச்சுக்கிட்டா அதே bug மீண்டும் வந்தாலும் கண்டுபிடிக்கலாம். Warnings, sanitizers பற்றி [How to Stay Safe in C](../fundamentals/c/safety.md)-ல இருக்கு.
 
-**Resources / படிக்க வேண்டியவை**
+**Resources**
 
 - **[GCC Command Options](https://gcc.gnu.org/onlinedocs/gcc/Invoking-GCC.html)**
 - **[Debugging with GDB](https://sourceware.org/gdb/current/onlinedocs/gdb.html/)**

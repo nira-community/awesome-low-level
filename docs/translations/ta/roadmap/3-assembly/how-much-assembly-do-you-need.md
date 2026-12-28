@@ -1,15 +1,15 @@
 ### எவ்வளவு Assembly தெரியணும்?
 
-நீங்க ஒரு architecture குறிப்பு கையேட்டைத் திறந்தால், அதில் instructions-களின் எண்ணிக்கை கணிசமாக அதிகமா இருப்பதைக் காண்பீர்கள், அவற்றில் பலவற்றை நீங்க நீண்ட காலத்திற்கு சந்திக்காமல் இருக்கலாம். அவை அனைத்தையும் மனப்பாடம் பண்ணணும் என்று நினைக்க வேண்டாம். நீங்க low-level programming-ல் காணும் assembly-களில் பெரும்பாலானவை ஒரு compiler-ஆல் உருவாக்கப்படுகின்றன. registers மற்றும் memory-ன் உள்ளடக்கங்களில் என்ன நடக்கிறது என்பதைப் பின்தொடர முடிவதும், உங்களுக்குப் புரியாத ஒன்றைச் சந்திக்கும்போது ஒரு instruction-ஐ எங்கே தேட வேண்டும் என்பதை அறிவதும் மிகவும் பயனுள்ளதாக இருக்கும்.
+Architecture reference manual திறந்தா எக்கச்சக்க instructions இருக்கும். எல்லாத்தையும் மனப்பாடம் பண்ணணும்னு இல்லை. Low-level programming-ல நாம பார்க்குற assembly-ல பெரும்பகுதி compiler generate பண்ணியது தான். Registers, memory values எப்படி மாறுதுன்னு follow பண்ணத் தெரிஞ்சா போதும்; புதுசா instruction வந்தா reference manual-ல பார்த்துப் புரிஞ்சுக்கலாம்.
 
-இதுக்கு மேல எவ்வளவு assembly தெரியணும்னு நீங்க வேலை பண்ணப் போற field-ஐப் பொறுத்தது. Graphics, game engine அல்லது network server-ல வேலை பண்ணுற ஒருத்தருக்கு particular problem-ஐ debug பண்ணும்போதோ performance-ஐ investigate பண்ணும்போதோ மட்டும் assembly பார்க்க வேண்டியிருக்கும். Kernel அல்லது firmware develop பண்ணும்போது processor-specific instructions-ஐ handle பண்ண வேண்டியிருக்கும். Compiler, security work-ல generate ஆன machine instructions-ஏ முக்கியமா இருக்கலாம்.
+அதுக்கு மேல தேவைப்படுற assembly உங்க field-ஐப் பொறுத்தது. Graphics, game engine, network server-ல particular bug debug பண்ணவோ performance பார்க்கவோ assembly தேவைப்படலாம். Kernel, firmware எழுதும்போது processor-specific instructions தேவைப்படும். Compiler, security fields-ல generate ஆகுற instructions-ஏ ஆர்வமான விஷயமா இருக்கலாம்.
 
-எதுவாக இருந்தாலும், இவற்றைப் பின்பற்றும் அளவுக்குப் படிங்க:
+எந்த field-ஆ இருந்தாலும் இந்த அளவுக்கு assembly படிக்க தெரிஞ்சிருக்கட்டும்:
 
-- Registers மற்றும் அவை எதுக்குப் பயன்படுத்தப்படுகின்றன
-- data-ஐ நகர்த்துகிறது (memory-இலிருந்து ஏற்றி memory-இல் சேமிக்கிறது)
-- அடிப்படை கணக்கு மற்றும் தர்க்கம் instructions
-- ஒப்பீடுகள் மற்றும் குதிப்புகள் (`if` அறிக்கைகள் மற்றும் loops எப்படி செயல்படுகின்றன)
-- [stack](https://en.wikipedia.org/wiki/Call_stack), மற்றும் functions அழைக்கப்பட்டுத் திரும்புவது
+- Registers எதுக்கு பயன்படுது
+- Data move பண்ணுறது (memory-ல இருந்து load, store)
+- Basic arithmetic, logic instructions
+- Comparisons, jumps (`if`, loops எப்படி நடக்குது)
+- [stack](https://en.wikipedia.org/wiki/Call_stack), functions எப்படி call, return ஆகுது
 
-ஒரு compiler என்ன உருவாக்குகிறது என்பதைப் படிப்பதற்கும், ஒரு [debugger](https://en.wikipedia.org/wiki/Debugger)-ல் code-ஐ படிப்படியாக இயக்கிப் பார்ப்பதற்கும், மற்றும் ஒரு processorழப்பைப் புரிந்துகொள்வதற்கும் இதுவே போதுமானது. assembly-ஐ கையால் எழுதுவது என்பது பூட் code, குறுக்கீட்டுக் கையாளிகள், அல்லது ஒரு இறுக்கமான performance நெறிமுறை போன்ற சில இடங்களில் மட்டுமே வருகிறது, மேலும் உங்களுக்கு உண்மையில் தேவைப்படும்போது அதை நீங்க கத்துக்கலாம்.
+இதெல்லாம் தெரிஞ்சா compiler generate பண்ணுற code படிக்கவும் [debugger](https://en.wikipedia.org/wiki/Debugger)-ல step பண்ணவும் crash புரிஞ்சுக்கவும் உதவும். Boot code, interrupt handlers, tight performance routines போன்ற சில இடங்களில் கையால் assembly எழுத வேண்டியிருக்கும். தேவைப்படும்போது அதைக் கத்துக்கலாம்.

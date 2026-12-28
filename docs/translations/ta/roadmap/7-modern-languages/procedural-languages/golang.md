@@ -2,10 +2,10 @@
 
 <img width="200" alt="Golang" src="https://github.com/user-attachments/assets/1c78d6d8-2e94-4362-8eaa-a77140415d78" />
 
-[Go](https://en.wikipedia.org/wiki/Go_(programming_language)), எளிமை மற்றும் வேகமான தொகுப்பு ஆகியவற்றைக் கருத்தில் கொண்டு கூகிளில் உருவாக்கப்பட்டது. programming வலையமைப்பில் நீங்க குறிப்பா அடிக்கடி பயன்படுத்தும் ஒரு அம்சம், [concurrency](https://en.wikipedia.org/wiki/Concurrent_computing)-க்கான கோவின் ஆதரவாகும். example-ஆ, ஒரு இணைப்பிலிருந்து data-க்காக ஒரு பணி காத்திருக்கும்போது, மற்ற பணிகளுக்கு வேலை இருக்கலாம். [Goroutines](https://en.wikipedia.org/wiki/Go_(programming_language)#Concurrency:_goroutines_and_channels) இந்தப் பணிகளை ஒரே நேரத்தில் தொடர அனுமதிக்கின்றன, மேலும் சேனல்கள் அவை ஒன்றுக்கொன்று data-ஐ அனுப்ப ஒரு வழியை வழங்குகின்றன. கோவில் குப்பை சேகரிப்புடன் கூடிய ஒரு runtime-ம் உள்ளது.
+[Go](https://en.wikipedia.org/wiki/Go_(programming_language)) Google-ல simplicity, fast compilation-ஐ மனசுல வச்சு develop பண்ணப்பட்டது. Network programming-ல குறிப்பா [concurrency](https://en.wikipedia.org/wiki/Concurrent_computing) support பயன்படும். ஒரு connection-ல data வரக் காத்திருக்குற task இருக்கும்போதே மத்த tasks-க்கு வேலை இருக்கலாம். [Goroutines](https://en.wikipedia.org/wiki/Go_(programming_language)#Concurrency:_goroutines_and_channels) மூலம் tasks concurrently progress ஆகும்; channels வழியா data அனுப்பிக்கலாம். Go-வோட runtime-ல garbage collection இருக்கு.
 
-> இங்குள்ள மற்ற சில மொழிகளுடன் ஒப்பிடும்போது, கோ குப்பை சேகரிப்பானைப் பயன்படுத்துவதால் உங்களுக்குக் குறைந்த அளவிலான கட்டுப்பாட்டை வழங்குகிறது. இருப்பினும், இது சர்வர்கள், கிளவுட் உள்கட்டமைப்பு மற்றும் networking கருவிகள் போன்ற அமைப்புகளை உருவாக்க பரவலாகப் பயன்படுத்தப்படுது. அதனால்தான் இது இந்த வழிகாட்டியில் சேர்க்கப்பட்டுள்ளது.
+> Garbage collector இருப்பதால இங்க இருக்கிற சில languages-ஐ விட Go-ல low-level control குறைவா இருக்கும். இருந்தாலும் servers, cloud infrastructure, network tools போன்ற systems உருவாக்கப் பரவலா பயன்படுது. அதனால தான் guide-ல இருக்கு.
 
-**Resources / படிக்க வேண்டியவை**
+**Resources**
 
 - **[Go Wiki](https://go.dev/wiki/Learn)**

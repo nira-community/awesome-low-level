@@ -1,9 +1,9 @@
 #### ரெண்டும் எங்க overlap ஆகுது?
 
-நீங்க ஒரு விளையாட்டில் வேலை செய்கிறீர்கள் என்று வைத்துக்கொள்வோம், அதன் ரெண்டரிங்கில் loop, memory-இலிருந்து data-ஐக் காத்திருப்பதற்காக கணிசமான நேரத்தைச் செலவிடுவதைக் காண்கிறீர்கள். data அமைக்கப்பட்டுள்ள விதத்தை நீங்க மாற்றலாம், இதன் மூலம் CPU cache வழியாக அதன் பெரும்பகுதியை அணுக முடியும். விளையாட்டின் இந்த குறிப்பிட்ட பகுதியில் நீங்க low-level programming செய்கிறீர்கள், இருப்பினும் நாம பொதுவா விளையாட்டைத் தானே அமைப்புகள் software ஆக வகைப்படுத்த மாட்டோம்.
+Game-ல rendering loop memory-ல இருந்து data வர்றதுக்காக நிறைய நேரம் காத்திருக்குதுன்னு வச்சுக்கோங்க. Data எப்படி அமைஞ்சிருக்குன்னு மாற்றி CPU cache-ல அதிக data கிடைக்க வைக்க முயற்சி பண்ணலாம். Game itself systems software இல்லை; ஆனா இந்த optimization low-level programming தான்.
 
-ஒரு தரவுத்தள சேவையகம் அல்லது ஒரு [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization)-ஐக் கருதுங்கள். இரண்டும் மற்ற software-கள் பயன்படுத்தக்கூடிய சேவைகளை வழங்குகின்றன. இந்த programs-களின் பெரும்பாலான பகுதிகள் CPU instructions அல்லது hardware registers-களுடன் நேரடியாகப் பரிவர்த்தனை பண்ண வேண்டாம், ஆனால் அந்தப் பகுதிகள் ஒரு அமைப்பின் பகுதியாக இன்னும் உருவாக்கப்பட்டு வருகின்றன.
+Database server அல்லது [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization)-ஐ எடுத்துக்கோங்க. மற்ற software பயன்படுத்த services கொடுக்குறது இவற்றோட வேலை. CPU instructions, hardware registers-ஐ நேரடியா கையாளாம நிறைய parts எழுத முடியும்; ஆனாலும் அந்த parts ஒரு system-வோட பகுதிகளா தான் உருவாக்கப்படுது.
 
-ஒரு kernel, சாதன ஓட்டுநர், அல்லது ஒரு சாதனத்தைக் கட்டுப்படுத்தும் software ஆகியவை, இந்த இரண்டும் சந்திக்கும் ஒரு சிறந்த example-ஆும். அத்தகைய software, மற்ற programs-களின் சார்பாக resources-ஐ நிர்வகிப்பதோடு, hardware-உடனும் நேரடியாகத் தொடர்பு கொள்ளலாம்.
+Kernel, device driver, device-ஐ control பண்ணுற firmware-ல இந்த ரெண்டு fields-உம் சந்திக்குது. Hardware-கூட நேரடியா interact பண்ணுற அதே software மற்ற programs-க்காக resources-ஐ manage பண்ணலாம்.
 
-எனவே, high-level program-இல் சில low-level வழக்கங்களை எழுதுவது முற்றிலும் சாத்தியமே. முழுத் திட்டத்திற்கும் ஒரே லேபிளை நீங்க தேர்ந்தெடுக்க வேண்டாம்.
+அதனால high-level program-க்கு நடுவுல சில low-level routines இருப்பது சாதாரணம். முழு project-க்கும் ஒரே label கொடுக்கணும்னு இல்லை.

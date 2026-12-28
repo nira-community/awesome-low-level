@@ -1,7 +1,7 @@
 #### Forth
 
-Forth என்பது stack-ஐ அடிப்படையாகக் கொண்ட programming மொழியாகும். C-இல் நீங்க பழகிய function-கால் syntax-ஐப் பயன்படுத்தி arguments-ஐ வெளிப்படையாக வழங்குவதற்குப் பதிலாக, செயல்பாடுகள் தங்கள் உள்ளீடுகளை ஒரு data stack-இலிருந்து எடுத்து, முடிவுகளை அந்த stack-இல் வைக்கின்றன. Forth ஒப்பீட்டளவில் ஒரு சுருக்கமான வடிவமைப்பைக் கொண்டுள்ளது, இது எம்பெட் செய்யப்பட்ட programming மற்றும் hardware கட்டுப்பாட்டில் பயன்படுத்தப்படுவதற்குக் காரணங்களில் ஒன்றாகும், அங்கு கிடைக்கும் resources மிகவும் குறைவாக இருக்கலாம்.
+Forth-ல data stack தான் முக்கியம். C-ல function call பண்ணும்போது arguments தனியா கொடுக்கிறோம் இல்லையா? Forth-ல operation அதுக்கான input-ஐ stack-ல இருந்து எடுக்கும்; result-ஐயும் அதுலயே வைக்கும். Language design compact-ஆ இருக்கிறதால resources குறைவான embedded systems, hardware control போன்ற இடங்கள்ல பயன்படுது.
 
-**Resources / படிக்க வேண்டியவை**
+**Resources**
 
 - **[Awesome Forth](https://github.com/lassik/awesome-forth)**

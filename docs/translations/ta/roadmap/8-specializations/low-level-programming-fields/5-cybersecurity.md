@@ -1,12 +1,12 @@
 #### 5. Cybersecurity
 
-சைபர் பாதுகாப்பு என்பது computer அமைப்புகளின் பாதுகாப்பைக் கையாள்கிறது, இதில் பலவீனங்கள் எங்கு எழக்கூடும் மற்றும் அவற்றிலிருந்து எப்படி பாதுகாப்பது என்பதைப் புரிந்துகொள்வதும் அடங்கும். குறைந்தநிலை பக்கத்தில் நமக்கு ஆர்வமுள்ள பெரும்பாலான விஷயங்கள், software compiledவுடன் அது உண்மையில் எப்படி செயல்படுகிறது என்பதைப் புரிந்துகொள்வதை உள்ளடக்கியது. தொடர்புடைய பகுதிகளுக்கான சில examples [reverse engineering](https://en.wikipedia.org/wiki/Reverse_engineering), [binary exploitation](https://en.wikipedia.org/wiki/Exploit_(computer_security)) மற்றும் [malware analysis](https://en.wikipedia.org/wiki/Malware_analysis) ஆகும்.
+Computer systems-ல weakness எங்க வரலாம், எப்படி பாதுகாக்கலாம் என்பதுதான் cybersecurity. Low-level பக்கம் நமக்கு முக்கியமா இருக்கிறது compile ஆன பிறகு software உண்மையில எப்படி behave பண்ணுது என்பதைப் புரிஞ்சுக்குறது. [reverse engineering](https://en.wikipedia.org/wiki/Reverse_engineering), [binary exploitation](https://en.wikipedia.org/wiki/Exploit_(computer_security)), [malware analysis](https://en.wikipedia.org/wiki/Malware_analysis) தொடர்புள்ள areas.
 
-நீங்க பொதுவா programming மொழிகளான C, C++, Python, மற்றும் Rust-ஐப் பயன்படுத்துவீர்கள். நீங்க Linux மற்றும் Windows இன்டர்னல்களையும் பயன்படுத்துவீர்கள். பொதுவான கருவிகளில் Ghidra, IDA Pro, Wireshark, மற்றும் Burp Suite ஆகியவை அடங்கும்.
+C, C++, Python, Rust பயன்படுத்துவாங்க. Linux, Windows internals தெரிஞ்சிருப்பதும் உதவும். Ghidra, IDA Pro, Wireshark, Burp Suite மாதிரி tools இந்த field-ல பயன்படும்.
 
-> ரிவர்ஸ் இன்ஜினியரிங் மற்றும் binary சுரண்டல் செய்ய, assembly-ஐ எப்படிப் படிப்பது என்று நீங்க தெரிந்து கொள்ள வேணும்.
+> Reverse engineering, binary exploitation புரிஞ்சுக்க assembly படிக்கத் தெரிஞ்சிருக்கணும்.
 
-**Resources / படிக்க வேண்டியவை**
+**Resources**
 
 - **[Pwn College](https://pwn.college/)**
 - **[SEED Labs](https://seedsecuritylabs.org/)**
@@ -15,7 +15,7 @@
 - **[Awesome Infosec](https://github.com/onlurking/awesome-infosec)**
 - **[Awesome List](https://github.com/0xor0ne/awesome-list)**
 
-**Communities / சேர்ந்து கத்துக்குற இடங்கள்**
+**Communities**
 
 - **[OWASP Chapters](https://owasp.org/chapters)**
 - **[OpenSSF Community](https://openssf.org/getinvolved/)**

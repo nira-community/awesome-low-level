@@ -1,10 +1,10 @@
 ## 1. Basic Electronics
 
-நாம செய்யவிருக்கும் பல விஷயங்கள் software-ஐ உள்ளடக்கியிருப்பதால், இது hardware-க்கு அருகில் செயல்படுவதால், இந்த hardware எப்படி செயல்படுகிறது என்பதைப் பற்றிச் சிறிது தெரிந்து கொள்வது உதவியாக இருக்கும். நாம மின் பொறியியலில் அதிக விவரமாகச் செல்லப் போவதில்லை அல்லது நமது சொந்த processor-ஐ வடிவமைக்கக் கத்துக்கப் போவதில்லை. தற்போதைக்கு, மின்னணுப் பாகங்களைப் பயன்படுத்தி bits-ஐ எப்படி பிரதிநிதித்துவப்படுத்தலாம், அவற்றின் மீது செயல்பாடுகளைச் பண்ணலாம் மற்றும் அந்தச் செயல்பாடுகளின் முடிவுகளைச் சேமிக்கலாம் என்பதில் நாம ஆர்வமாக உள்ளோம்.
+Hardware-க்கு நெருக்கமா software எழுதப் போறதால hardware எப்படி வேலை செய்யுதுன்னு கொஞ்சம் தெரிஞ்சிருக்கிறது நல்லது. Electrical engineering முழுசோ, சொந்த processor design பண்ணுறதோ இப்ப தேவையில்லை. Electronic components-ல bits-ஐ எப்படி represent பண்றோம், operations எப்படி நடக்குது, result எப்படி store ஆகுது என்பதைத்தான் பார்ப்போம்.
 
-digital சுற்றுகளைப் பார்க்கும்போது நீங்க சந்திக்கும் சில மின்சாரக் கருத்துக்கள் உள்ளன. [Voltage](https://en.wikipedia.org/wiki/Voltage) என்பது ஒரு மின் அழுத்த வேறுபாட்டைக் குறிக்கிறது, அதேசமயம் [current](https://en.wikipedia.org/wiki/Electric_current) என்பது மின்னேற்றத்தின் ஓட்டத்தைக் குறிக்கிறது. ஒரு digital சுற்று, `0` மற்றும் `1` என்ற இரண்டு தர்க்க நிலைகளைக் குறிக்க, குறிப்பிட்ட மின்னழுத்த வரம்புகளைப் பயன்படுத்துகிறது. டிரான்சிஸ்டர்கள் மின்னியல் சமிக்ஞைகளால் கட்டுப்படுத்தப்படும் சுவிட்சுகளாகச் செயல்பட முடியும், மேலும் அவற்றை சில குறிப்பிட்ட வழிகளில் அடுக்கமைப்பதன் மூலம் NAND, AND மற்றும் XOR போன்ற [logic gates](https://en.wikipedia.org/wiki/Logic_gate)-களை உருவாக்கலாம். ஒரு கேட் வெளியிடுவது, அது பெறும் உள்ளீடுகளைப் பொறுத்தது.
+Digital circuit படிக்கும்போது [Voltage](https://en.wikipedia.org/wiki/Voltage), [current](https://en.wikipedia.org/wiki/Electric_current) ரெண்டும் வரும். Voltage என்பது electrical potential difference; current என்பது electric charge-வோட flow. குறிப்பிட்ட voltage ranges மூலம் circuit `0`, `1` logic levels-ஐ represent பண்ணும். Electrical signal மூலம் control பண்ணக்கூடிய switch மாதிரி transistor-ஐ பயன்படுத்தலாம். Transistors-ஐ சில விதங்கள்ல connect பண்ணா NAND, AND, XOR மாதிரி [logic gates](https://en.wikipedia.org/wiki/Logic_gate) கிடைக்கும். ஒவ்வொரு gate-வோட input என்னவோ அதைப் பொறுத்து output வரும்.
 
-ஒரு லாஜிக் கேட் தனியாக, ஒப்பீட்டளவில் ஒரு எளிய செயல்பாட்டை மட்டுமே செய்ய முடியும். இருப்பினும், கேட்களை ஒன்றாக இணைப்பதன் மூலம், computerக்குப் பயனுள்ள செயல்பாடுகளைச் செய்யும் சுற்றுகளை நாம உருவாக்க முடியும். ஒரு ஃபோர்-bit அத்தர் ஒரு example-ஆும். இது இரண்டு binary மதிப்புகளை எடுத்து அவற்றைக் கூட்டுகிறது, மேலும் கூட்டுத்தொகையின் முடிவு தேவைப்பட்டால், அடுத்த bit நிலைக்கு ஒரு கேரியை அனுப்புகிறது:
+ஒவ்வொரு logic gate-உம் சின்ன operation தான் பண்ணும். ஆனா gates-ஐ இணைக்கும்போது computer-க்கு பயன்படுற பெரிய operations உருவாக்கலாம். உதாரணத்துக்கு four-bit adder, ரெண்டு binary values-ஐ add பண்ணும்; ஒரு position-ல carry வந்தா அடுத்த bit-க்கு அனுப்பும்:
 
 ```text
   0010  (2)
@@ -13,19 +13,19 @@ digital சுற்றுகளைப் பார்க்கும்போ�
   0101  (5)
 ```
 
-இது [combinational circuit](https://en.wikipedia.org/wiki/Combinational_logic)-இன் ஒரு எடுத்துக்காட்டாகும், அதாவது இந்தச் சுற்றின் வெளியீடு அதன் தற்போதைய உள்ளீடுகளை அடிப்படையாகக் கொண்டது. CPU-இல் உள்ள [arithmetic logic unit](https://en.wikipedia.org/wiki/Arithmetic_logic_unit) (ALU) ஆகியவை கணக்கீட்டு மற்றும் தர்க்கரீதியான செயல்பாடுகளைச் செய்ய இந்த வகையான சுற்றுகளைக் கொண்டுள்ளன. ஆனால், ஒரு கணக்கீட்டின் முடிவைப் பின்னர் மற்றொரு கணக்கீட்டில் பயன்படுத்த விரும்பினால், அந்த மதிப்பைச் சேமித்து வைக்கவும் நமக்கு ஒரு இடம் தேவை.
+இது ஒரு [combinational circuit](https://en.wikipedia.org/wiki/Combinational_logic). அந்த நேரத்துல circuit-க்கு கொடுக்கிற inputs-ஐ வைத்து output கிடைக்கும். CPU-ல [arithmetic logic unit](https://en.wikipedia.org/wiki/Arithmetic_logic_unit) (ALU) arithmetic, logic operations பண்ண இப்படிப்பட்ட circuits இருக்கு. ஆனா ஒரு calculation-வோட result அடுத்த operation-க்கு தேவைப்பட்டா அதை எங்காவது சேமிச்சு வைக்கணும் இல்லையா?
 
-இங்குதான் [sequential circuits](https://en.wikipedia.org/wiki/Sequential_logic) வருகின்றன, ஏனெனில் இந்த சுற்றுகளுக்கு ஒரு நிலை என்ற கருத்து உள்ளது. ஒரு [flip-flop](https://en.wikipedia.org/wiki/Flip-flop_(electronics)) ஆனது ஒரு bit-ஐத் தக்கவைத்துக் கொள்ள முடியும், மேலும் பல ஃபிளிப்-ஃப்ளாப்களை ஒன்றாகக் குழுமப்படுத்துவதன் மூலம், பல bits-களைத் தக்கவைத்துக் கொள்ளும் ஒரு register-ஐ உருவாக்க முடியும். ஒரு [clock signal](https://en.wikipedia.org/wiki/Clock_signal)-இன் ஓரம், register-ஐ ALU-இன் வெளியீட்டைச் சேமிக்கச் பண்ணலாம். அடுத்த செயல்பாட்டிற்கு அந்த மதிப்பு தேவைப்படும்போது, அது register-இல் இன்னும் கிடைக்கும். இந்த முறையில், ஒரு கணக்கீட்டின் முடிவைப் பின்தொடரும் செயல்பாடுகளில் பயன்படுத்தலாம்.
+அங்க தான் [sequential circuits](https://en.wikipedia.org/wiki/Sequential_logic) பயன்படும்; இவற்றால் state வைத்திருக்க முடியும். ஒரு [flip-flop](https://en.wikipedia.org/wiki/Flip-flop_(electronics)) ஒரு bit-ஐ hold பண்ணும். பல flip-flops சேர்த்தா பல bits store பண்ணுற register கிடைக்கும். [clock signal](https://en.wikipedia.org/wiki/Clock_signal)-வோட edge வரும்போது register ALU result-ஐ store பண்ணலாம். அடுத்த operation-க்கு அந்த result தேவைப்பட்டா register-ல கிடைக்கும்.
 
-அடுத்துச் செல்வதற்கு முன், இவற்றுடன் பழகிக்கொள்ளுங்கள்:
+அடுத்து போறதுக்கு முன்னாடி இதெல்லாம் புரிஞ்சிருக்கிறதா பாருங்க:
 
-- Binary எண்கள் மற்றும் அடிப்படை தர்க்க வாயில்கள்
-- கேட்டுகள் எப்படி அட்டர் மற்றும் பிற கலப்பு சுற்றுகளை உருவாக்குகின்றன
-- சேர்ப்பு மற்றும் தொடர் சுற்றுகள், registers, மற்றும் கடிகாரங்கள் ஆகியவற்றுக்கு இடையிலான வேறுபாடு
+- Binary numbers, basic logic gates
+- Gates சேர்ந்து adder, combinational circuits எப்படி உருவாகுது
+- Combinational, sequential circuits வித்தியாசம்; registers, clocks
 
-இந்தக் கருத்துக்கள் [computer fundamentals](2-computer-fundamentals.md), assembly, மற்றும் C-ல் மீண்டும் வரும். Nand2Tetris-இல் உள்ள ஆரம்பத் திட்டங்கள் லாஜிக் கேட்ஸ், கணக்கீடு மற்றும் memory-ஐ உள்ளடக்கியுள்ளன, எனவே அவை தொடங்குவதற்கு ஒரு நல்ல இடமாகும். உங்களுக்கு ஆர்வமிருந்தால், மின்சுற்றுகள் மற்றும் டிரான்சிஸ்டர்-நிலை சுற்று வடிவமைப்பைப் பற்றி பின்னர் ஆழமாகப் படிக்கலாம்.
+இதெல்லாம் [computer fundamentals](2-computer-fundamentals.md), assembly, C-ல திரும்ப வரும். Nand2Tetris ஆரம்ப projects-ல logic gates, arithmetic, memory கத்துக்கலாம். Electrical circuits, transistor-level design மேல ஆர்வம் இருந்தா பின்னாடி இன்னும் ஆழமா படிக்கலாம்.
 
-**Resources / படிக்க வேண்டியவை**
+**Resources**
 
 - **[Nand2Tetris](https://www.nand2tetris.org/)**
 - **[MIT OpenCourseWare: Circuits & Electronics](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/)**

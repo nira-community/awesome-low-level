@@ -1,10 +1,10 @@
 #### Objects-ஐ தாண்டி யோசிங்க
 
-நீங்க பெரும்பாலும் [object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming)-ஐப் பயன்படுத்தி programs எழுதியிருந்தால், ஒரு problem-ஐப் பொருட்களின் அடிப்படையில் சிந்திக்கப் பழகியிருக்கலாம். low-level programming-இல், நீங்க அடிக்கடி கருத்தில் கொள்ள வேண்டிய செயலாக்கத்தின் பிற அம்சங்கள் உள்ளன. memory-இல் data எப்படி அமைக்கப்பட்டுள்ளது? data எவ்வளவு காலம் வாழ வேண்டும்? நீங்க program-இன் [control flow](https://en.wikipedia.org/wiki/Control_flow)-இல் செல்லும்போது அதற்கு என்ன நேர்கிறது? problem-ஐப் பொறுத்து, program-ஐ கட்டமைக்க வேறு வழிகள் இருக்கலாம். அவை இந்த விஷயங்களைக் கையாள்வதை எளிதாக்குவதுடன், ஒரு abstraction-இன் செலவைப் புரிந்துகொள்வதையும் எளிதாக்கும்.
+[object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) பண்ணிப் பழகியிருந்தா ஒரு problem-ஐ objects-ஆ பார்க்குறது இயல்பா இருக்கும். Low-level programming-ல data எங்க இருக்கு, memory-ல எப்படி arrange ஆயிருக்கு, எவ்வளவு நேரம் valid-ஆ இருக்கணும், program [control flow](https://en.wikipedia.org/wiki/Control_flow) வழியா போகும்போது அதுக்கு என்ன ஆகுது என்பதையும் யோசிக்கணும். சில problems-க்கு வேற மாதிரி code-ஐ organize பண்ணினா இதைப் புரிஞ்சுக்கவும் abstraction cost தெரியவும் சுலபமா இருக்கும்.
 
-பிரச்சினையைப் பொறுத்து, நீங்க அதுக்குப் பதிலாக [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [functional](https://en.wikipedia.org/wiki/Functional_programming), அல்லது [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) programming நுட்பங்களைப் பயன்படுத்தலாம்.
+Problem-க்கு தகுந்த மாதிரி [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [functional](https://en.wikipedia.org/wiki/Functional_programming) அல்லது [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) programming techniques பயன்படுத்தலாம்.
 
-இதே பணி, Javaவில் பொருள் சார்ந்த பாணியிலும், C-இல் செயல்முறை சார்ந்த பாணியிலும் எழுதப்பட்டுள்ளது.
+ஒரே வேலையை Java-ல object-oriented style-லும் C-ல procedural style-லும் எழுதிப் பார்ப்போம்.
 
 **Java:**
 
@@ -43,12 +43,12 @@ int main(void) {
 }
 ```
 
-> **C ஏன் இப்படி எழுதப்பட்டுள்ளது?** C-இல் வகுப்புகள் அல்லது முறைகள் எதுவும் இல்லை. ஒரு [`struct`](https://en.wikipedia.org/wiki/Struct_(C_programming_language)), data-ஐக் குழுவாக்குகிறது, மேலும் நடத்தை அந்த data-இலிருந்து பிரிக்கப்பட்டு, சாதாரண functions-இல் அமைந்துள்ளது.
+> **C example ஏன் இப்படி இருக்கு?** C-ல classes, methods கிடையாது. [`struct`](https://en.wikipedia.org/wiki/Struct_(C_programming_language)) data-வை ஒண்ணா group பண்ணும்; அந்த data மேல வேலை செய்யற behavior தனி functions-ல இருக்கும்.
 >
-> `take_damage`, struct-இன் முகவரியான `&player`-ஐப் பெறுகிறது என்பதைக் கவனிங்க. C, [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value) arguments-ஐக் கடத்துகிறது, எனவே pointer இல்லாமல், function ஒரு நகலை மட்டுமே பெறும், மேலும் அசல் `health` பாதிக்கப்படாமல் இருக்கும்.
+> `take_damage`-க்கு `&player` கொடுத்திருப்பதை கவனிங்க. அது struct-வோட address. C arguments-ஐ [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value) pass பண்ணுறதால pointer கொடுக்கலனா function-க்கு copy தான் கிடைக்கும்; original `health` மாறாது.
 
-`main`-இல் இருக்கும் கட்டமைப்பைத் தனியாக ஒரு பிரதியை உருவாக்குவதற்குப் பதிலாக, pointer-ஐ function-க்கு அனுப்புவதன் மூலம் அதை மாற்றியமைக்க முடிகிறது. இந்த எடுத்துக்காட்டில், data-இலிருந்து செயல்பாட்டைப் பிரித்து வைத்திருப்பது பயனுள்ளதாக இருக்கு. function-இன் arguments, அது எந்த data-இல் செயல்படுகிறது என்பதையும், அந்த data-இன் நகலை நாம கொடுக்க வேண்டுமா அல்லது அசல் பொருளுக்கான அணுகலை வழங்க வேண்டுமா என்பதையும் காட்டுகின்றன. data-இன் பெரிய அளவுகளில், program-இன் நடத்தை மற்றும் performance ஆகிய இரண்டிற்குமே இதுபோன்ற முடிவுகள் முக்கியமானதாக இருக்கலாம்.
+Pointer அனுப்பும்போது `main`-ல இருக்கிற original struct-ஐ மாற்ற முடியும். Operation-ஐ தனியா function-ல வச்சிருக்கிறதால எந்த data மேல வேலை செய்கிறது, copy போதுமா இல்ல original-க்கு access வேணுமா என்பது arguments பார்த்தாலே தெரியும். Data பெரிய அளவுல இருந்தா இந்த முடிவுகள் behavior-க்கும் performance-க்கும் முக்கியம்.
 
-> OOP என்பது அவசியமாக மோசமானதோ அல்லது தவிர்க்கப்பட வேண்டியதோ அல்ல. இது C++-ல், குறிப்பா விளையாட்டு மேம்பாடு, graphics, உருவகப்படுத்துதல்கள் மற்றும் பெரிய software திட்டங்களில் அதிகமாப் பயன்படுத்தப்படுது. எல்லாப் பிரச்சனைகளுக்கும் இதுவே தீர்வு என்று மட்டும் நினைக்காதீர்கள்.
+> OOP மோசம்னு இதுக்கு அர்த்தமில்லை. Game development, graphics, simulations, பெரிய software projects-ல C++-கூட OOP நிறைய பயன்படுது. எல்லா problem-க்கும் அது மட்டும் தான் solution-னு நினைக்க வேண்டாம்.
 
-நீங்க புதிதாக இருந்து தொடங்க வேண்டாம். நீங்க இன்னும் பார்க்காத computer கருத்துக்கள் மற்றும் அடிப்படைகளில் மட்டும் கவனம் செலுத்துங்கள். memory representation, data representation மற்றும் program ஓட்டம் ஆகியவற்றில் நீங்க வசதியாக உணர்ந்தவுடன், மற்ற programming பாணிகளைப் பார்த்து, ஒவ்வொன்றும் எங்கு பொருத்தமாக இருக்கும் என்பதைக் காணலாம்.
+Programming-ஐ முதல்ல இருந்து படிக்கத் தேவையில்லை. இதுவரைக்கும் பார்க்காத computer fundamentals-ஐ படிங்க. Memory, data representation, program flow புரிஞ்சதும் மற்ற programming styles எங்க பொருந்துதுன்னு ஆராயலாம்.

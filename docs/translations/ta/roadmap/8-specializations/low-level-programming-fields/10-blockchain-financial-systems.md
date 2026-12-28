@@ -1,14 +1,14 @@
 #### 10. Blockchain Systems Programming
 
-பிளாக்செயின் அமைப்புகள் programming என்பது பல computerகளில் data-இன் பகிரப்பட்ட பதிவைப் பராமரிக்கப் பயன்படுத்தப்படும் software-ஐக் குறிக்கிறது. ஒரு வழக்கமான தரவுத்தளத்தில், என்னென்ன புதுப்பிப்புகளைச் பண்ணுறது என்பதைத் தீர்மானிக்கப் பொறுப்பான ஒரு மைய அதிகாரி இருக்கலாம். ஒரு பிளாக்செயினில் பங்கேற்பாளர்கள் ஒருவருக்கொருவர் சார்பற்றவர்களாக இருக்கலாம், ஆனாலும் அவர்கள் பதிவேட்டில் செய்யப்படும் மாற்றங்களைப் பற்றி ஒப்புக்கொள்ள வேணும். இதில் உள்ள கருத்துக்கள் கிரிப்டோகரன்சிகளில் பயன்படுத்தப்படுகின்றன, ஆனால் அவை அந்தப் பயன்பாட்டிற்கு மட்டுமே உரியவை அல்ல, மற்ற வகை [distributed ledgers](https://en.wikipedia.org/wiki/Distributed_ledger)-களிலும் அவை பொருந்தும்.
+பல machines-ல ஒரே shared data record-ஐ maintain பண்ணுற software தான் blockchain systems programming-ல முக்கியம். சாதாரண database-ல எந்த update accept பண்ணணும்னு முடிவு பண்ண central authority இருக்கலாம். Blockchain-ல participants independent-ஆ இருந்தாலும் record-ல என்ன changes பண்ணப்படணும்னு agree ஆகணும். Cryptocurrencies-ல இந்த concepts பயன்படுது; அது மட்டும் இல்லாம வேற வகையான [distributed ledgers](https://en.wikipedia.org/wiki/Distributed_ledger)-க்கும் பொருந்தும்.
 
-C++, Rust மற்றும் Go ஆகியவை இந்தத் துறையில் பயன்படுத்தப்படும் மொழிகளின் examples. பியர்-டு-பியர் networking, கிரிப்டோகிராஃபிக் ஹாஷ் functions, digital கையொப்பங்கள், [consensus](https://en.wikipedia.org/wiki/Consensus_(computer_science)) மற்றும் நிரந்தர சேமிப்பு போன்ற கருத்துக்களை நீங்க காண்பீர்கள். வலையமைப்பில் உள்ள வெவ்வேறு பங்கேற்பாளர்கள் தங்களுக்குக் கிடைக்கும் data-ஐத் தொடர்புகொண்டு சரிபார்க்கும் திறன் கொண்டிருக்க வேண்டும், மேலும் சில பங்கேற்பாளர்கள் தோல்வியடைந்தாலோ அல்லது பேரேட்டின் நிலையைப் பற்றி உடன்படாதாலோ என்ன நடக்கும் என்பதையும் அமைப்பு கருத்தில் கொள்ள வேணும். நிதிப் பயன்பாடுகளின் விஷயத்தில், எண் துல்லியம் மற்றும் data நிலைத்தன்மை போன்ற தலைப்புகளும் மிகவும் முக்கியமானவை.
+C++, Rust, Go இந்த field-ல பயன்படுத்துற சில languages. Peer-to-peer networking, cryptographic hash functions, digital signatures, [consensus](https://en.wikipedia.org/wiki/Consensus_(computer_science)), persistent storage concepts வரும். Network participants ஒருத்தரோடொருத்தர் communicate பண்ணி கிடைக்கிற data-வை verify பண்ணணும். சில participants fail ஆனா, ledger state பத்தி agree ஆகலனா system என்ன பண்ணும் என்பதும் முக்கியம். Financial applications-ல numerical precision, data consistency ரொம்ப முக்கியம்.
 
-**Resources / படிக்க வேண்டியவை**
+**Resources**
 
-விரைவில் சேர்க்கப்படும்.
+Resources பின்னாடி சேர்க்கப்படும்.
 
-**Communities / சேர்ந்து கத்துக்குற இடங்கள்**
+**Communities**
 
 - **[Cryptography Stack Exchange](https://crypto.stackexchange.com/)**
 - **[PostgreSQL Community](https://www.postgresql.org/community/)**

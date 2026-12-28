@@ -1,5 +1,5 @@
 #### 2. Computer Science foundation-ஐ உருவாக்குங்க
 
-programming பற்றி உங்களுக்கு ஓரளவு பரிச்சயம் ஏற்பட்டவுடன், CS50-ஐப் பார்க்கப் பரிந்துரைக்கிறோம். இந்தப் படிப்பு உங்களுக்கு programming-ஐயும் [computer science](https://en.wikipedia.org/wiki/Computer_science)-இன் சில அடிப்படைகளையும் அறிமுகப்படுத்துகிறது. பயிற்சிகளில், ஒரு problem-ஐ அணுகுவது எப்படி என்பதையும், அதை code-இல் கையாளக்கூடிய சிறிய problemகளாகப் பிரிப்பது எப்படி என்பதையும் நீங்க கண்டறிய வேணும். இதுவே நீங்க பிற்காலத்தில் அதிகம் செய்யவிருக்கும் ஒரு விஷயமாகும்.
+கொஞ்சம் code எழுதத் தெரிஞ்ச பிறகு CS50 course-ஐ பாருங்க. Programming மற்றும் [computer science](https://en.wikipedia.org/wiki/Computer_science)-வோட அடிப்படைகள் கிடைக்கும். Exercises-ல ஒரு problem-ஐ எங்க ஆரம்பிக்கிறது, அதைச் சின்னச் சின்ன problems-ஆ பிரிச்சு code-ல எப்படி தீர்க்கிறதுன்னு யோசிக்க வேண்டியிருக்கும். இதே திறன் தான் பின்னாடி அடிக்கடி தேவைப்படும்.
 
 - **[CS50: Introduction to Computer Science](https://pll.harvard.edu/course/cs50-introduction-computer-science)**

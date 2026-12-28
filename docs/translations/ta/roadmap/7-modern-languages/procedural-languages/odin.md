@@ -2,9 +2,9 @@
 
 <img width="150" alt="odin" src="https://github.com/user-attachments/assets/0d3d6347-2da6-4545-9a8c-391259d70d93" />
 
-Odin என்பது எளிமை மற்றும் data-சார்ந்த வடிவமைப்பிற்கு முக்கியத்துவம் அளிக்கும் ஒரு சிஸ்டம்ஸ் programming மொழியாகும். Memory கைமுறையாக நிர்வகிக்கப்படுகிறது, மேலும் ஒதுக்கீடுகள் செய்யப்பட வேண்டிய இடங்களில், அவற்றைச் செய்யும் code-க்கு நீங்க ஒரு ஒதுக்கியை அனுப்பலாம். Odin உள்ளமைக்கப்பட்ட [vector and matrix types](https://en.wikipedia.org/wiki/Linear_algebra)-களையும் வழங்குகிறது, நீங்க கேம்கள் அல்லது graphics பயன்பாடுகளில் பணியாற்ற விரும்பினால் அவை பயனுள்ளதாக இருக்கும்.
+Odin simplicity, data-oriented design-க்கு முக்கியத்துவம் கொடுக்கிற systems language. Memory management manual. Allocation தேவைப்படுற code-க்கு allocator அனுப்பி எந்த allocator பயன்படுத்தணும்னு control பண்ணலாம். Built-in [vector and matrix types](https://en.wikipedia.org/wiki/Linear_algebra) இருக்கு; games, graphics applications பண்ணும்போது இது பயனுள்ளது.
 
-**Resources / படிக்க வேண்டியவை**
+**Resources**
 
 - **[Odin Overview](https://odin-lang.org/docs/overview/)**
 - **[Odin Demo Program](https://github.com/odin-lang/Odin/blob/master/examples/demo/demo.odin)**

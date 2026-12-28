@@ -1,16 +1,16 @@
 #### 9. Audio Systems Programming
 
-ஆடியோ அமைப்புகள் programming என்பது, இசைப் பயன்பாடுகள் மற்றும் விளையாட்டுகளில் பண்ணுறது போல, ஒலியை நிகழ்நேரத்தில் பதிவு செய்தல், செயலாக்குதல் மற்றும் ஒலிபரப்புதல் ஆகியவற்றை உள்ளடக்கியது. example-ஆ, ஒரு ஆடியோ இன்ஜின், ஒலிகளைக் குறிக்கும் data-ஐ எடுத்து, சிக்னல்களைக் கலந்து, தேவையான எஃபெக்ட்களைப் பயன்படுத்தி, பிளேபேக்கிற்காக சாம்ப்ள்கள் கொண்ட ஒரு பஃப்ரை உருவாக்குகிறது. ஆடியோ சாதனத்திற்கு ஒரு குறிப்பிட்ட நேரத்தில் அடுத்த பஃபர் தேவை. நமது program அதுவரை அதை உருவாக்கவில்லை என்றால், ஆடியோவில் ஒரு இடைவெளியை நீங்க கேட்கலாம். இந்தக் காரணத்தினால்தான் ஆடியோ programming-இல் கணக்கீடுகள் எப்படி மற்றும் எப்போது செய்யப்படுகின்றன என்பது முக்கியமா இருக்கலாம்.
+Music applications, games-ல real time-ல sound record, process, play பண்ணுற software தான் audio systems programming. Audio engine sound data வாங்கி signals mix பண்ணி, effects apply பண்ணி, play பண்ண samples கொண்ட buffer உருவாக்கும். Audio device-க்கு அடுத்த buffer particular நேரத்துல தேவை. அந்த நேரத்துக்குள்ள program தயாராக்கலைன்னா sound-ல interruption கேட்கலாம். அதனால calculation எப்படி பண்ணுறது மட்டுமில்லாம எப்ப முடிக்கிறது என்பதும் முக்கியம்.
 
-C, C++ மற்றும் Rust ஆகியவை இந்தத் துறையில் பொதுவாப் பயன்படுத்தப்படுகின்றன. ஒரு ஆடியோ இன்ஜின் எப்படி செயல்படுகிறது என்பதைப் புரிந்துகொள்வதில் [sample rate](https://en.wikipedia.org/wiki/Sampling_(signal_processing)) மற்றும் அதன் [buffers](https://en.wikipedia.org/wiki/Data_buffer)-இன் அளவு ஆகிய இரண்டு விஷயங்கள் மிகவும் முக்கியமானவை. சாம்பிள் ரேட் ஒரு வினாடிக்கு எத்தனை சாம்பிள்களைக் கொடுக்கிறது, மேலும் ஃபிரேம்களில் உள்ள பஃபர் அளவு ஒரே நேரத்தில் எத்தனை ஃபிரேம்ஸ் ஆடியோ கையாளப்படுகின்றன என்பதைத் தெரிவிக்கிறது. ஒரு பெரிய பஃப்பரைக் கொண்டிருப்பது, அடுத்த பஃப்பருக்கான கணக்கீடுகளைச் செய்ய என்ஜினுக்கு அதிக நேரத்தை வழங்கக்கூடும், ஆனால் ஆடியோ வெளியீட்டை அடைய அதிக நேரம் எடுக்கும் என்பதையும் இது குறிக்கலாம், இது [latency](https://en.wikipedia.org/wiki/Latency_(engineering))-க்கு பங்களிக்கிறது. வடிகட்டுதல், கலத்தல் மற்றும் ஒலியை மாற்றுதல் ஆகியவற்றில் உள்ள உண்மையான செயல்பாடுகளைப் புரிஞ்சுக்க நீங்க [digital signal processing (DSP)](https://en.wikipedia.org/wiki/Digital_signal_processing)-ஐயும் ஆராய வேணும்.
+C, C++, Rust பொதுவா பயன்படுத்துவாங்க. Audio engine புரிஞ்சுக்க [sample rate](https://en.wikipedia.org/wiki/Sampling_(signal_processing)), [buffers](https://en.wikipedia.org/wiki/Data_buffer) size ரெண்டும் முக்கியம். Sample rate ஒரு second-க்கு எத்தனை samples என்று சொல்லும்; buffer size in frames எத்தனை audio frames ஒண்ணா handle ஆகுதுன்னு சொல்லும். Buffer பெருசா இருந்தா அடுத்த buffer calculations முடிக்க அதிக நேரம் கிடைக்கலாம்; ஆனா audio output வர்றதுக்கும் நேரம் அதிகமாகி [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) அதிகரிக்கலாம். Filtering, mixing, sound processing operations புரிஞ்சுக்க [digital signal processing (DSP)](https://en.wikipedia.org/wiki/Digital_signal_processing) படிக்கலாம்.
 
-சிஸ்டம் பக்கத்தில், நீங்க [ALSA](https://en.wikipedia.org/wiki/Advanced_Linux_Sound_Architecture), JACK, மற்றும் PipeWire போன்ற ஆடியோ API-களை Linux-ல், WASAPI-ஐ Windows-ல், மற்றும் Core Audio-வை macOS-ல் பயன்படுத்துவீர்கள், மேலும் miniaudio, PortAudio, மற்றும் JUCE போன்ற libraries-களையும் பயன்படுத்துவீர்கள்.
+System side-ல Linux-க்கு [ALSA](https://en.wikipedia.org/wiki/Advanced_Linux_Sound_Architecture), JACK, PipeWire; Windows-க்கு WASAPI; macOS-க்கு Core Audio இருக்குது. miniaudio, PortAudio, JUCE மாதிரி libraries-உம் பயன்படும்.
 
-**Resources / படிக்க வேண்டியவை**
+**Resources**
 
 - **[Awesome Audio DSP](https://github.com/BillyDM/Awesome-Audio-DSP)**
 
-**Communities / சேர்ந்து கத்துக்குற இடங்கள்**
+**Communities**
 
 - **[JUCE Forum](https://forum.juce.com/)**
 - **[KVR DSP and Plugin Development Forum](https://www.kvraudio.com/forum/viewforum.php?f=33)**
