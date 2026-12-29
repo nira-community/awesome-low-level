@@ -1,48 +1,85 @@
-# Contribution Guidelines
+# Contributing
 
-Anyone is welcome to contribute to Awesome Low Level. Fixing a mistake, improving an explanation or recommending a useful resource is just as valuable as adding a new section.
+Corrections, clearer explanations, useful resources and website improvements are all welcome. Choose the section that matches your change.
 
-## Learning guide
+- [Contributing to the content](#contributing-to-the-content)
+- [Contributing to the website](#contributing-to-the-website)
 
-Find the relevant Markdown file in `docs/` using the [table of contents](README.md).
+## Contributing to the content
 
-- If you're adding a page, give it a heading and add it to the root README's table of contents.
-- For a section with subsections, use a `README.md` for the parent and separate Markdown files for its children.
-- If you rename or move a page, update its navigation entry and affected links. See the [website documentation](www/README.md#add-content) for preserving existing URLs.
+Find the page in the [table of contents](README.md#table-of-contents) and edit its Markdown file in [docs/](docs/). You can preview a text correction directly on GitHub.
 
-### Writing
+### Writing guidelines
 
-Write as though you're explaining the subject to another programmer who hasn't worked with it before. Use natural English and standard technical terms. Explain why something works, use practical examples when helpful, and mention relevant limitations.
+Write for a programmer who is new to the topic. Explain why something works, give a practical example when it helps and mention any important limitations.
 
-- Follow the surrounding Markdown formatting and heading levels.
+- Use natural English and standard technical terms.
+- Follow the surrounding Markdown style and heading levels.
+- Link important technical terms to Wikipedia on first mention. Use relative links for other guide pages.
 - Use blockquotes (`>`) for additional notes.
-- Link important technical terms to Wikipedia on their first mention and use relative links for other wiki pages.
-- Avoid unnecessary descriptions, repetition and trailing horizontal rules.
+- Avoid repetition and trailing horizontal rules.
 
-### Resources
+### Adding or updating pages
 
-Prefer free, accurate and relevant resources. Avoid duplicates and promotional material. Arrange resources in a useful learning order and link directly to them under **Resources**:
+Start each new page with a heading. Add it to the [root README](README.md#table-of-contents), matching the indentation of neighboring entries. The website uses that indentation to group pages.
+
+For a section with several pages, put the introduction in a `README.md` and its child pages in the same directory. See [Getting Started](docs/getting-started/) for an example.
+
+When moving or renaming a page, update its table of contents entry and any links to it. To keep bookmarks working when a navigation label changes, record the original label under the page’s current path in `ORIGINAL_LABELS` in [toc.js](www/scripts/toc.js). Keep any earlier label already recorded there.
+
+### Recommending resources
+
+Prefer free, accurate resources that teach something relevant to the page. Check for duplicates, avoid promotional material and arrange links in a useful learning order.
+
+Add a direct link under **Resources**.
 
 ```md
 - **[Resource Name](https://example.com/)**
 ```
 
-To recommend a YouTube channel, add its handle to [recommended-creators.md](docs/recommended-creators.md). The website retrieves its metadata automatically.
+To recommend a YouTube channel, add its handle in alphabetical order to [Recommended Creators](docs/recommended-creators.md). The website fetches channel details automatically.
+
+```md
+- <https://www.youtube.com/@example>
+```
 
 ### Translations
 
-English is the main version of the guide. Write translations naturally for readers of that language rather than translating sentences word for word. Preserve technical meaning, code examples and link destinations. See [translation structure](www/README.md#translations).
+Use the English page as your source. Write naturally in the target language and preserve the technical meaning, code examples and link destinations.
 
-## Website development
+Mirror the English path under `docs/translations/<language>/`. For example, the Tamil translation of `docs/about.md` belongs at [docs/translations/ta/about.md](docs/translations/ta/about.md).
 
-The website source is in `www/`. See the [website documentation](www/README.md) for project structure and local development instructions. Preview affected pages in a browser and update the documentation when a feature changes.
+- Use `home.md` for the translated homepage and `labels.json` for navigation labels.
+- For a completed Hindi page, add its English source path to `hindiPages` in [translations.js](www/scripts/translations.js). This keeps English drafts out of the published Hindi selection.
+
+The website falls back to English when a translation is unavailable.
+
+## Contributing to the website
+
+### Getting started
+
+Follow the [local preview instructions](www/README.md#run-locally). The page structure is in [index.html](www/index.html), behavior in [scripts/](www/scripts/) and styles in [style/](www/style/).
+
+### Development guidelines
+
+- Follow the existing module structure and keep each change focused.
+- Reuse existing code where practical. Explain why any new dependency is needed.
+- Preserve existing URLs, keyboard navigation and layouts on small screens.
+- Put translated interface text in [locales/](www/scripts/locales/).
+- Update relevant documentation when behavior changes. Leave generated files and metadata out of commits.
+
+### Testing
+
+Use the [development commands](www/README.md#development) to run the checks. Add or update tests for changed behavior.
+
+For interface changes, run the browser tests and preview the affected pages on desktop and mobile. Check keyboard controls and language switching where relevant.
 
 ## Using AI
 
-Write explanations yourself and make sure you understand the subject. AI can help with grammar and clarity, but avoid submitting entire AI-generated sections.
+Write guide explanations yourself and make sure you understand the subject. AI can help with grammar and clarity, but avoid submitting entire AI-generated sections. Review and verify any AI-assisted changes before submitting them.
 
-## Before opening a pull request
+## Submitting a pull request
 
+- Keep the pull request focused and explain what changed and why.
 - Check technical accuracy, spelling, formatting and links.
-- [Preview your changes locally](www/README.md#run-locally), including affected translations or website features.
-- Keep the pull request focused and briefly explain what changed and why.
+- Mention what you previewed or tested and any limitations reviewers should know about.
