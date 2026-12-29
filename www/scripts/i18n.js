@@ -63,7 +63,6 @@ export function initLanguage(dom, language, t) {
       "#tocExpandAll",
       "#tocHide",
       "#community .box-title",
-      ".cm-primary",
       ".cm-label",
     ]) {
       document.querySelectorAll(selector).forEach((node) => {

@@ -10,8 +10,6 @@ export function initCommunity(dom, language, t) {
     "Source on {host}",
     labels,
   );
-  document.querySelector(".cm-btn[data-repository]").textContent =
-    (language === "en" ? "★ " : "") + t("Star on {host}", labels);
   let latest;
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: "long" });
   const numberFormat = new Intl.NumberFormat(language, { notation: "compact" });

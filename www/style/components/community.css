@@ -12,45 +12,10 @@
     border-bottom: 1px solid var(--line);
 }
 
-.cm-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+.cm-website {
+    align-self: flex-start;
     margin-top: auto;
-}
-
-.cm-btn {
-    display: grid;
-    place-items: center;
-    flex: 1 1 8rem;
-    min-width: 0;
-    min-height: 40px;
-    padding: 7px 10px;
-    text-align: center;
-    overflow-wrap: anywhere;
-    background: var(--bg-raised);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    color: var(--ink);
     font-size: var(--fs-s);
-    font-weight: 500;
-    text-decoration: none;
-}
-
-.cm-btn:hover {
-    border-color: var(--ink);
-    color: var(--ink);
-}
-
-.cm-primary,
-.cm-primary:hover {
-    background: var(--ink);
-    border-color: var(--bg);
-    color: var(--bg);
-}
-
-.cm-primary:hover {
-    filter: brightness(1.12);
 }
 
 .cm-stats {

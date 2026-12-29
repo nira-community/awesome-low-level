@@ -357,8 +357,12 @@ try {
     await page.waitForSelector("#cmStats b");
     assert.equal(await page.locator("#cmStats b").count(), 3);
     const avatars = await page.locator("#cmAvatars").boundingBox();
-    const actions = await page.locator(".cm-actions").boundingBox();
-    assert(actions.y >= avatars.y + avatars.height);
+    const website = page.locator("#community .cm-website");
+    assert((await website.boundingBox()).y >= avatars.y + avatars.height);
+    assert.equal(
+      await website.getAttribute("href"),
+      "https://nira-community.github.io/web/",
+    );
     assert.equal(
       await page.locator(".cm-more").getAttribute("href"),
       repository.contributors,
@@ -369,7 +373,7 @@ try {
     );
     assert.equal(
       await page.locator("#community a[data-repository]").count(),
-      2,
+      1,
     );
     for (const link of await page.locator('a[data-repository="url"]').all())
       assert.equal(await link.getAttribute("href"), repository.url);
