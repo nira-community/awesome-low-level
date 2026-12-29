@@ -4,7 +4,12 @@
     min-width: min(260px, 100%);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+}
+
+.community .box-head {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
 }
 
 .cm-actions {

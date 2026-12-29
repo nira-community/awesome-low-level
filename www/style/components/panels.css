@@ -8,6 +8,23 @@
     scroll-margin-top: 16px;
 }
 
+/* Match the two cards until opening a branch makes the contents longer. */
+.hub:has(.toc-box:not(.collapsed, [hidden]) + .community:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+}
+
+@media (min-width: 800px) {
+    .hub:has(.toc-box:not(.collapsed, [hidden]) + .community:not([hidden])) {
+        grid-template-columns: 11fr 9fr;
+    }
+
+    .toc-box:has(.expanded) + .community {
+        align-self: start;
+    }
+}
+
 .box {
     padding: 10px 14px 12px;
     background: var(--bg-panel);

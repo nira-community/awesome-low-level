@@ -195,6 +195,17 @@ try {
   await page.waitForSelector(".creator-directory");
   await page.goto(base + "?lang=hi");
   await page.waitForSelector("#wiki-home-title");
+  const contents = page.locator("#tocBox");
+  const community = page.locator("#community");
+  await page.waitForSelector("#cmStats b");
+  const initial = await contents.boundingBox();
+  const card = await community.boundingBox();
+  assert(initial.width > card.width);
+  assert.equal(initial.height, card.height);
+  await page.click("#tocExpandAll");
+  assert((await contents.boundingBox()).height > initial.height);
+  assert((await community.boundingBox()).height <= card.height);
+  await page.click("#tocExpandAll");
   await audit();
   delay = 200;
   const started = page.waitForRequest((req) =>
@@ -238,6 +249,11 @@ try {
       ),
     );
     assert.equal(await page.locator("#languageSelect").inputValue(), lang);
+    const mobileContents = await contents.boundingBox();
+    assert(
+      (await community.boundingBox()).y >=
+        mobileContents.y + mobileContents.height,
+    );
     await page.click("#tocExpandAll");
     assert.equal(await page.locator("#toc a:visible").count(), ids.length);
     assert(
