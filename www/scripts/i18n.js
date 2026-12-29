@@ -46,7 +46,6 @@ export function initLanguage(dom, language, t) {
   });
   if (language !== "en") {
     for (const selector of [
-      ".source-link",
       "#tocBox .box-title",
       "#tocExpandAll",
       "#tocHide",
@@ -60,8 +59,6 @@ export function initLanguage(dom, language, t) {
       });
     }
     dom.content.querySelector(".status").textContent = t("Loading guide.");
-    document.querySelector(".cm-actions .cm-btn:not(.cm-primary)").textContent =
-      t("Star on GitHub");
     dom.tocBox.setAttribute("aria-label", t("Contents"));
     dom.community.setAttribute("aria-label", t("Community"));
     dom.languageSelect.setAttribute("aria-label", t("Wiki language"));

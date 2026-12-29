@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { repository } from "../www/scripts/config.js";
 import { LANGUAGES } from "../www/scripts/i18n.js";
 import { chromium } from "playwright-core";
 import { existsSync } from "node:fs";
@@ -52,6 +53,21 @@ try {
       failedPath = null;
       return route.fulfill({ status: 404 });
     }
+    if (path.endsWith("community.json"))
+      return route.fulfill({
+        json: {
+          source: repository.fileBase,
+          stats: { stars: 12, forks: 3, watching: 2 },
+          contributors: [
+            {
+              login: "reader",
+              profile: repository.origin + "/reader",
+              avatar: repository.origin + "/avatar.png",
+            },
+          ],
+          history: { docs: "2026-01-01" },
+        },
+      });
     if (path.endsWith("creator-tags.json"))
       return route.fulfill({
         json: {
@@ -108,6 +124,15 @@ try {
     complete: await page.evaluate(() => performance.now()),
     peak,
   });
+  assert.equal(
+    await page.locator(".page-edit").getAttribute("href"),
+    repository.editBase + "docs/roadmap/README.md",
+  );
+  await page.waitForSelector(".meta a");
+  assert.equal(
+    await page.locator(".meta a").getAttribute("href"),
+    repository.historyBase + "docs",
+  );
   await audit();
   delay = 0;
   await page.locator(".code-copy").first().click();
@@ -162,6 +187,27 @@ try {
       .locator("#toc a")
       .evaluateAll((links) => links.map((a) => a.hash.slice(1)));
     assert(ids.includes("how-to-refer-"));
+    await page.waitForSelector("#cmStats b");
+    assert.equal(await page.locator("#cmStats b").count(), 3);
+    assert.equal(
+      await page.locator(".cm-more").getAttribute("href"),
+      repository.contributors,
+    );
+    assert.equal(
+      await page.locator("#cmAvatars a").first().getAttribute("href"),
+      repository.origin + "/reader",
+    );
+    for (const key of ["url", "issue", "contribute"]) {
+      for (const link of await page
+        .locator("a[data-repository=" + key + "]")
+        .all())
+        assert.equal(await link.getAttribute("href"), repository[key]);
+    }
+    assert(
+      (await page.locator(".source-link").textContent()).includes(
+        repository.host,
+      ),
+    );
     assert.equal(await page.locator("#languageSelect").inputValue(), lang);
     await page.click("#tocExpandAll");
     assert.equal(await page.locator("#toc a:visible").count(), ids.length);

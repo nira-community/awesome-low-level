@@ -1,4 +1,4 @@
-import { EDIT_BASE } from "./config.js";
+import { repository } from "./config.js";
 
 export function splitWikiHash(hash) {
   let id = hash.replace(/^#/, "");
@@ -24,7 +24,7 @@ export function showPageTools(root, { sourcePath, t }) {
   row.className = "page-tools";
   const edit = doc.createElement("a");
   edit.className = "page-edit";
-  edit.href = EDIT_BASE + sourcePath;
+  edit.href = repository.editBase + sourcePath;
   edit.target = "_blank";
   edit.rel = "noopener";
   edit.textContent = t("Edit this page");

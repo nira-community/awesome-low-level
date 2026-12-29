@@ -1,6 +1,6 @@
-import { REPO, REPO_URL } from "./config.js";
+import { REPO, repository } from "./config.js";
 import { escapeHtml } from "./dom-utils.js";
-import { fetchReadme, getContentBase } from "./github.js";
+import { fetchReadme, getContentBase } from "./data.js";
 import { parseReadme } from "./markdown.js";
 import { buildTocItems, createToc } from "./toc.js";
 import { getLanguage, translateUi, initLanguage } from "./i18n.js";
@@ -55,8 +55,8 @@ async function loadReadme() {
         () => location.reload(),
       );
       const link = document.createElement("a");
-      link.href = REPO_URL + "#readme";
-      link.textContent = t("Source on GitHub");
+      link.href = repository.url + "#readme";
+      link.textContent = t("Source on {host}", { host: repository.host });
       dom.content.append(link);
       return;
     }

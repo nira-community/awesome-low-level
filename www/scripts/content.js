@@ -1,5 +1,5 @@
 import { cachedLoader, loadInOrder } from "./cache.js";
-import { fetchGuideJson, fetchMarkdown, getContentBase } from "./github.js";
+import { fetchGuideJson, fetchMarkdown, getContentBase } from "./data.js";
 import { translatedPath } from "./i18n.js";
 import { parseSection, parseHome } from "./markdown.js";
 import { isPublished } from "./translations.js";

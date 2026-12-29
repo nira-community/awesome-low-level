@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "refresh:community": "node scripts/refresh-community.mjs",
     "build": "node scripts/build-site.mjs",
     "test:browser": "npm run build && node scripts/check-browser.mjs dist",
     "lint": "eslint www/scripts scripts tests",

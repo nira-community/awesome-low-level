@@ -1,4 +1,4 @@
-import { RAW_BASE } from "./config.js";
+import { repository } from "./config.js";
 
 let contentBase;
 
@@ -6,7 +6,7 @@ export async function fetchReadme() {
   const candidates = [
     new URL("guide/", document.baseURI),
     new URL("..", document.baseURI),
-    new URL(RAW_BASE),
+    new URL(repository.rawBase),
   ];
   let lastError;
   for (const base of candidates) {
@@ -51,32 +51,15 @@ export async function fetchGuideJson(path) {
 }
 
 export function getContentBase() {
-  return contentBase ?? RAW_BASE;
+  return contentBase ?? repository.rawBase;
 }
 
-async function fetchCommunityData(file) {
-  const url = new URL(`data/${file}.json`, document.baseURI);
+export async function fetchCommunityData() {
+  const url = new URL("data/community.json", document.baseURI);
   url.search = new URL(import.meta.url).search;
   const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Metadata is unavailable: ${file}`);
-  }
-  return response.json();
-}
-
-export async function fetchLastUpdated() {
-  const history = await fetchCommunityData("guide-history");
-  const entries = ["README.md", "docs"]
-    .map((path) => ({ path, date: new Date(history[path] || "") }))
-    .filter(({ date }) => Number.isFinite(date.getTime()))
-    .sort((a, b) => b.date - a.date);
-  return entries[0] ?? null;
-}
-
-export function fetchRepoStats() {
-  return fetchCommunityData("repository-stats");
-}
-
-export function fetchContributors() {
-  return fetchCommunityData("contributors");
+  if (!response.ok) return null;
+  const snapshot = await response.json();
+  // Never show metadata cached for another host, repository or branch.
+  return snapshot.source === repository.fileBase ? snapshot : null;
 }

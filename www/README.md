@@ -29,9 +29,13 @@ npm ci --ignore-scripts
 
 Browser tests use Edge on Windows and Chrome elsewhere. Set `BROWSER_CHANNEL` to `msedge` or `chrome` to switch browsers.
 
+## Repository host
+
+Set `provider` to `github` or `codeberg` in [config.js](scripts/config.js). Update the owner, repository name and branch if they change. Run `npm run refresh:community` before building to include repository statistics, contributors and update dates.
+
 ## Deployment
 
-[GitHub Actions](../.github/workflows/deploy.yml) checks changes, builds the site and publishes `dist/` to GitHub Pages. The production build includes local copies of the browser libraries.
+[GitHub Actions](../.github/workflows/deploy.yml) checks changes, builds the site and publishes `dist/` to GitHub Pages. The production build includes local copies of the browser libraries. To move hosting, publish the same `dist/` directory through the new host’s deployment workflow.
 
 ## Contributing
 

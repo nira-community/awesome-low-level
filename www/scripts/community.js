@@ -1,12 +1,17 @@
-import { HISTORY_URL, REPO_URL } from "./config.js";
+import { repository } from "./config.js";
 import { escapeHtml, isHeading } from "./dom-utils.js";
-import {
-  fetchContributors,
-  fetchLastUpdated,
-  fetchRepoStats,
-} from "./github.js";
+import { fetchCommunityData } from "./data.js";
 
 export function initCommunity(dom, language, t) {
+  for (const link of document.querySelectorAll("a[data-repository]"))
+    link.href = repository[link.dataset.repository];
+  const labels = { host: repository.host };
+  document.querySelector(".source-link").textContent = t(
+    "Source on {host}",
+    labels,
+  );
+  document.querySelector(".cm-btn[data-repository]").textContent =
+    (language === "en" ? "★ " : "") + t("Star on {host}", labels);
   let latest;
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: "long" });
   const numberFormat = new Intl.NumberFormat(language, { notation: "compact" });
@@ -21,35 +26,33 @@ export function initCommunity(dom, language, t) {
     meta.className = "meta";
     meta.innerHTML =
       `${t("Last updated")} ${dateFormat.format(latest.date)}` +
-      ` · <a href="${HISTORY_URL}${latest.path}" target="_blank" rel="noopener">${t("history")}</a>`;
+      ` · <a href="${repository.historyBase}${latest.path}" target="_blank" rel="noopener">${t("history")}</a>`;
 
     first.after(meta);
   }
 
   function renderStats(repo) {
     const stats = [
-      [repo.stargazers_count, "stars"],
-      [repo.forks_count, "forks"],
-      [repo.subscribers_count, "watching"],
+      [repo.stars, "stars"],
+      [repo.forks, "forks"],
+      [repo.watching, "watching"],
     ];
     dom.stats.innerHTML = stats
+      .filter(([count]) => Number.isFinite(count))
       .map(
         ([count, label]) =>
           `<span><b>${numberFormat.format(count)}</b> ${t(label)}</span>`,
       )
       .join("");
-    dom.stats.hidden = false;
+    dom.stats.hidden = !dom.stats.childElementCount;
   }
 
   function renderContributors(people) {
     const links = people.map((person) => {
       const login = escapeHtml(person.login);
-      const avatar = new URL(person.avatar_url);
-      const profile = new URL(person.html_url);
-      if (
-        profile.origin !== "https://github.com" ||
-        avatar.protocol !== "https:"
-      )
+      const avatar = new URL(person.avatar);
+      const profile = new URL(person.profile);
+      if (profile.origin !== repository.origin || avatar.protocol !== "https:")
         return "";
       avatar.searchParams.set("s", "56");
       return (
@@ -61,26 +64,25 @@ export function initCommunity(dom, language, t) {
     });
     const linkLabel = t(people.length ? "all" : "View contributors");
     links.push(
-      `<a class="cm-more" href="${REPO_URL}/graphs/contributors" ` +
+      `<a class="cm-more" href="${repository.contributors}" ` +
         `target="_blank" rel="noopener">${linkLabel} →</a>`,
     );
     dom.avatars.innerHTML = links.join("");
     dom.contributors.hidden = false;
   }
 
-  fetchLastUpdated()
-    .then((entry) => {
-      if (entry) {
-        latest = entry;
+  fetchCommunityData()
+    .then((data) => {
+      if (data) {
+        latest = ["README.md", "docs"]
+          .map((path) => ({ path, date: new Date(data.history?.[path] || "") }))
+          .filter((entry) => Number.isFinite(entry.date.getTime()))
+          .sort((a, b) => b.date - a.date)[0];
         placeUpdated();
+        renderStats(data.stats);
       }
+      renderContributors(data?.contributors ?? []);
     })
-    .catch((error) => console.warn(error));
-  fetchRepoStats()
-    .then(renderStats)
-    .catch((error) => console.warn(error));
-  fetchContributors()
-    .then(renderContributors)
     .catch(() => renderContributors([]));
   return placeUpdated;
 }

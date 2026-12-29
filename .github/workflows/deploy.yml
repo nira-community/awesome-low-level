@@ -79,7 +79,7 @@ jobs:
         id: creators
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: node scripts/refresh-creator-tags.mjs
+        run: CREATOR_OUTPUT="$GITHUB_OUTPUT" node scripts/refresh-creator-tags.mjs
 
       - name: Save creator metadata
         if: steps.creators.outputs.changed == 'true'
@@ -92,26 +92,11 @@ jobs:
       - name: Refresh community information
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p www/data
-          if ! gh api "repos/$GITHUB_REPOSITORY" \
-            --jq '{stargazers_count, forks_count, subscribers_count}' \
-            > www/data/repository-stats.json; then
-            rm -f www/data/repository-stats.json
-          fi
-          if ! gh api "repos/$GITHUB_REPOSITORY/contributors?per_page=12" \
-            --jq 'map({login, avatar_url, html_url})' \
-            > www/data/contributors.json; then
-            rm -f www/data/contributors.json
-          fi
-          readme_date=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=README.md&per_page=1" \
-            --jq '.[0].commit.committer.date // empty') || readme_date=""
-          docs_date=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=docs&per_page=1" \
-            --jq '.[0].commit.committer.date // empty') || docs_date=""
-          jq -n --arg readme "$readme_date" --arg docs "$docs_date" \
-            '{"README.md": $readme, docs: $docs}' > www/data/guide-history.json
+        run: npm run refresh:community
 
       - name: Build Pages site
+        env:
+          SITE_VERSION: ${{ github.run_id }}-${{ github.run_attempt }}
         run: npm run build
 
       - name: Upload Pages artifact

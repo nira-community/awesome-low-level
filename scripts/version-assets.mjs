@@ -4,8 +4,7 @@ import { join } from "node:path";
 // Run on the Pages artifact only. Each module URL carries the same version,
 // including lazy imports and the modules that request generated metadata.
 export async function versionAssets(root, version) {
-  if (!/^\d+-\d+$/.test(version))
-    throw new Error("Expected a run ID and attempt number");
+  if (!/^[\w.-]+$/.test(version)) throw new Error("Invalid site version");
 
   async function versionReferences(file, pattern) {
     const text = await readFile(file, "utf8");

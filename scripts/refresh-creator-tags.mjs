@@ -233,8 +233,8 @@ async function main() {
   if (changed) {
     await writeFile(output, nextText);
   }
-  if (process.env.GITHUB_OUTPUT) {
-    await appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
+  if (process.env.CREATOR_OUTPUT) {
+    await appendFile(process.env.CREATOR_OUTPUT, `changed=${changed}\n`);
   }
   console.log(`Loaded metadata for ${Object.keys(creators).length} channels.`);
   const unmatched = Object.entries(creators)

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; media-src 'self' https:; connect-src 'self' https://raw.githubusercontent.com https://en.wikipedia.org">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; media-src 'self' https:; connect-src 'self' https://raw.githubusercontent.com https://codeberg.org https://en.wikipedia.org">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Awesome Low Level</title>
     <meta name="description"
@@ -49,8 +49,8 @@
                     <select id="languageSelect" aria-label="Wiki language">
                     </select>
                 </label>
-                <a class="source-link" href="https://github.com/nira-community/awesome-low-level" target="_blank"
-                    rel="noopener">Source on GitHub</a>
+                <a class="source-link" data-repository="url" target="_blank"
+                    rel="noopener">Source</a>
             </div>
         </div>
     </header>
@@ -77,8 +77,8 @@
                 <div class="cm-actions">
                     <a class="cm-btn cm-primary" href="https://discord.gg/jpTEZaX5EN" target="_blank"
                         rel="noopener">Join the Discord</a>
-                    <a class="cm-btn" href="https://github.com/nira-community/awesome-low-level" target="_blank"
-                        rel="noopener">★ Star on GitHub</a>
+                    <a class="cm-btn" data-repository="url" target="_blank"
+                        rel="noopener">★ Star</a>
                 </div>
                 <div class="cm-stats" id="cmStats" hidden></div>
 
@@ -88,9 +88,9 @@
                 </div>
 
                 <ul class="cm-links">
-                    <li><a href="https://github.com/nira-community/awesome-low-level/issues/new" target="_blank"
+                    <li><a data-repository="issue" target="_blank"
                             rel="noopener">Suggest a resource</a></li>
-                    <li><a href="https://github.com/nira-community/awesome-low-level?tab=contributing-ov-file"
+                    <li><a data-repository="contribute"
                             target="_blank" rel="noopener">Add a resource</a></li>
                 </ul>
             </section>

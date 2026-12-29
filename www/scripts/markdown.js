@@ -1,5 +1,5 @@
 /* global DOMPurify, marked, hljs */
-import { BLOB_BASE, HEADING_SELECTOR, RAW_BASE } from "./config.js";
+import { repository, HEADING_SELECTOR } from "./config.js";
 
 const ABSOLUTE_URL = /^(https?:)?\/\//i;
 
@@ -47,9 +47,14 @@ function resolveUrl(value, base) {
   }
 }
 
-function prepareLinks(root, path, routesByPath, contentBase = RAW_BASE) {
-  const linkBase = BLOB_BASE + path;
-  const imageBase = RAW_BASE + path;
+function prepareLinks(
+  root,
+  path,
+  routesByPath,
+  contentBase = repository.rawBase,
+) {
+  const linkBase = repository.fileBase + path;
+  const imageBase = repository.rawBase + path;
   root.querySelectorAll("a[href]").forEach((anchor) => {
     const href = anchor.getAttribute("href");
     if (href.startsWith("#") || /^mailto:/i.test(href)) {
@@ -61,8 +66,8 @@ function prepareLinks(root, path, routesByPath, contentBase = RAW_BASE) {
       anchor.removeAttribute("href");
       return;
     }
-    const linkedPath = url.href.startsWith(BLOB_BASE)
-      ? url.href.slice(BLOB_BASE.length).split(/[?#]/)[0]
+    const linkedPath = url.href.startsWith(repository.fileBase)
+      ? url.href.slice(repository.fileBase.length).split(/[?#]/)[0]
       : null;
     if (routesByPath.has(linkedPath)) {
       anchor.href = "#" + routesByPath.get(linkedPath);

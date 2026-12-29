@@ -2,21 +2,14 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { buildTranslationIndex } from "./build-translation-index.mjs";
 import { versionAssets } from "./version-assets.mjs";
 
-const version = process.env.GITHUB_RUN_ID
-  ? `${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`
-  : "0-0";
+const version = process.env.SITE_VERSION || String(Date.now());
 const root = "dist";
 const guide = root + "/guide";
 await mkdir(guide, { recursive: true });
 for (const dir of ["assets", "scripts", "style"]) {
   await cp("www/" + dir, root + "/" + dir, { recursive: true });
 }
-for (const name of [
-  "creator-tags",
-  "repository-stats",
-  "contributors",
-  "guide-history",
-])
+for (const name of ["creator-tags", "community"])
   await cp(
     "www/data/" + name + ".json",
     root + "/data/" + name + ".json",
