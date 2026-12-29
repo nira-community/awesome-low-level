@@ -10,7 +10,7 @@ Try working through the design yourself and look up functions or concepts as you
 
 You can start a project while you're still partway through a course. An explanation of allocation may make more sense when you've just reached a place in your code where you need to allocate memory.
 
-Keep the first version small enough that you have time to experiment with it. You can return to the implementation when you know more and see what you would change.
+**Keep the first version small** enough that you have time to experiment with it. You can return to the implementation when you know more and see what you would change.
 
 If you're building a dynamic array, get it working with a few elements first. Then try adding enough elements to make it resize several times, or try it with an empty array. Small exercises like these are also a way to practice an individual concept on its own.
 

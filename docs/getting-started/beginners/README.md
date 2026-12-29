@@ -8,4 +8,4 @@ This is the order we suggest.
 2. [Build your computer science foundation](2-build-your-computer-science-foundation.md) once you're comfortable with the basics.
 3. [Explore a structured path](3-go-deeper-with-a-structured-path.md) if you want to study computer science in more depth.
 
-Once you're comfortable writing small programs, you can begin the [low-level roadmap](../../roadmap/README.md) and study more computer science alongside it.
+Once you're comfortable **writing small programs**, you can begin the [low-level roadmap](../../roadmap/README.md) and study more computer science alongside it.

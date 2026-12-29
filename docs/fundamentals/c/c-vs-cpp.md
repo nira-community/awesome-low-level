@@ -26,4 +26,4 @@ You can begin with either language. Think about which one lets you work on the t
 
 If you'd like to work on a game engine or another project that already uses C++, learning C++ first gives you somewhere to apply it right away.
 
-Whichever language you use, pay attention to pointers, object lifetimes, memory layout, and the interfaces your program uses to talk to the system. Those ideas carry over from one language to the other.
+Whichever language you use, pay attention to *pointers, object lifetimes, memory layout*, and the interfaces your program uses to talk to the system. Those ideas carry over from one language to the other.

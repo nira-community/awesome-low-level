@@ -34,4 +34,4 @@ free(ages);
 
 > `malloc()` requests enough space for five integers from the [heap](https://en.wikipedia.org/wiki/C_dynamic_memory_allocation). If the allocation succeeds, `ages` points to its beginning. The first loop writes values into the new memory so the second loop has initialized integers to read.
 >
-> When the loops are done, `free(ages)` releases the allocation. In a real program, check whether `malloc()` succeeded before using the pointer, and stop using the memory once it's been freed. [How to Stay Safe in C](../../fundamentals/c/safety.md) covers these habits.
+> When the loops are done, `free(ages)` releases the allocation. In a real program, **check whether `malloc()` succeeded** before using the pointer, and stop using the memory once it's been freed. [How to Stay Safe in C](../../fundamentals/c/safety.md) covers these habits.

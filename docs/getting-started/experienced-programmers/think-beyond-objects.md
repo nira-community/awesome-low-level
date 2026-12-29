@@ -45,7 +45,7 @@ int main(void) {
 
 > C groups the player's data in a [`struct`](https://en.wikipedia.org/wiki/Struct_(C_programming_language)) and puts the operation in a plain function. When `main` passes `&player`, it gives `take_damage` the address of that struct.
 >
-> C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value). The function receives a copy of the address, which still points to the original player.
+> C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value). The function receives *a copy of the address*, which still points to the original player.
 
 The function signature shows what kind of data the operation works on and whether the caller supplies a value or an address. When a program moves or modifies larger amounts of data, that choice can affect both its behavior and how much work it has to do.
 

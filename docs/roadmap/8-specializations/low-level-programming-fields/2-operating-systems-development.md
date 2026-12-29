@@ -1,6 +1,6 @@
 #### 2. Operating Systems Development
 
-When your application opens a file, it asks the [operating system](https://en.wikipedia.org/wiki/Operating_system) for it through an interface. The operating system has to find the data, communicate with the storage device, and handle other programs using that device at the same time. Developing a small OS gives you a chance to see how programs get access to the machine's resources.
+When your application opens a file, it asks the [operating system](https://en.wikipedia.org/wiki/Operating_system) for it through an interface. The operating system has to find the data, communicate with the storage device, and handle other programs using that device at the same time. Developing a small OS gives you a chance to see how programs get *access to the machine's resources*.
 
 OS development often involves C, Rust, and assembly. You'll run into memory management, [process scheduling](<https://en.wikipedia.org/wiki/Scheduling_(computing)>), interrupts, system calls, [file systems](https://en.wikipedia.org/wiki/File_system), and [device drivers](https://en.wikipedia.org/wiki/Device_driver). These subjects meet whenever a process waits for a file read and the scheduler lets another process run in the meantime. QEMU and GDB can help you inspect what's happening while the OS itself has few debugging facilities.
 

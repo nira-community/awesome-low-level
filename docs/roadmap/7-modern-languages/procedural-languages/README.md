@@ -1,3 +1,3 @@
 ### General-Purpose Systems Languages
 
-When you try a new systems language, look at who is responsible for releasing a resource. In C++ you can use RAII so the lifetime of a resource follows the lifetime of an object. In Rust the compiler checks rules for ownership and borrowing, while Go uses a garbage collector in its runtime. How much control you need depends on what you're building and the resources it uses.
+When you try a new systems language, look at *who is responsible for releasing a resource*. In C++ you can use RAII so the lifetime of a resource follows the lifetime of an object. In Rust the compiler checks rules for ownership and borrowing, while Go uses a garbage collector in its runtime. How much control you need depends on what you're building and the resources it uses.

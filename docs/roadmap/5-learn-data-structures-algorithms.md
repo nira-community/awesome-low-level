@@ -10,9 +10,9 @@ Once you're comfortable with the basics, try [stacks](https://en.wikipedia.org/w
 
 Before moving on from a topic, solve a small problem with what you've learned. Try explaining why your solution works and what happens with unusual inputs.
 
-If you search for a value in a list, linear search can end up checking every element. On sorted data, binary search eliminates half the remaining range at each step. [Big O notation](https://en.wikipedia.org/wiki/Big_O_notation) describes how the time or space an algorithm uses grows as the input gets larger.
+If you search for a value in a list, linear search can end up checking every element. On sorted data, binary search eliminates half the remaining range at each step. [Big O notation](https://en.wikipedia.org/wiki/Big_O_notation) describes *how the time or space an algorithm uses grows* as the input gets larger.
 
-Actual running time also depends on how the implementation uses the machine. Two algorithms with the same time complexity can make very different use of the CPU cache, as the array and linked list example shows. If performance matters for your program, measure both implementations on the same input.
+Actual running time also depends on how the implementation uses the machine. Two algorithms with the same time complexity can make very different use of the CPU cache, as the array and linked list example shows. If performance matters for your program, **measure both implementations on the same input**.
 
 > You can learn the ideas in any language. Working through some examples in C gives you a chance to see how allocation and memory layout affect the data structures you build.
 

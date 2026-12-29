@@ -1,6 +1,6 @@
 #### 5. Cybersecurity
 
-Low-level security work often starts with understanding what compiled software actually does. That can involve [reverse engineering](https://en.wikipedia.org/wiki/Reverse_engineering) to investigate a program, [malware analysis](https://en.wikipedia.org/wiki/Malware_analysis) to understand suspicious behavior, or learning how weaknesses associated with [binary exploitation](https://en.wikipedia.org/wiki/Exploit_(computer_security)) affect the way we protect software.
+Low-level security work often starts with understanding **what compiled software actually does**. That can involve [reverse engineering](https://en.wikipedia.org/wiki/Reverse_engineering) to investigate a program, [malware analysis](https://en.wikipedia.org/wiki/Malware_analysis) to understand suspicious behavior, or learning how weaknesses associated with [binary exploitation](https://en.wikipedia.org/wiki/Exploit_(computer_security)) affect the way we protect software.
 
 You'll use much of what you learn about C, C++, Python, and Rust, along with the internals of Linux or Windows. Tools such as Ghidra and IDA Pro let you examine compiled programs. Wireshark and Burp Suite help with inspecting network traffic and web requests, respectively.
 

@@ -13,7 +13,7 @@ for (size_t i = 0; i < count; i++) {
 }
 ```
 
-> This `sizeof` expression works when `numbers` is an array whose size is known in that scope. An ordinary array parameter is adjusted to a pointer, so `sizeof` on that parameter gives the pointer's size. Pass the array length alongside it.
+> This `sizeof` expression works when `numbers` is an array whose size is known in that scope. An ordinary array parameter is adjusted to a pointer, so `sizeof` on that parameter gives the pointer's size. **Pass the array length alongside it.**
 
 **2. Check the index before using it.** An index from input, a file, or the network may fall outside the array. This function reports an error as soon as the index reaches or exceeds the length.
 

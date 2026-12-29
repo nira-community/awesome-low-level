@@ -1,6 +1,6 @@
 ### What Does C Expect From You?
 
-In C, you keep track of how long an allocation lives and whether a pointer still refers to valid memory. Mistakes can lead to [invalid memory accesses](https://en.wikipedia.org/wiki/Segmentation_fault), [buffer overflows](https://en.wikipedia.org/wiki/Buffer_overflow), [memory leaks](https://en.wikipedia.org/wiki/Memory_leak), and [stale pointers](https://en.wikipedia.org/wiki/Stale_pointer_bug). Some of these cause [undefined behavior](https://en.wikipedia.org/wiki/Undefined_behavior), which means the language places no requirements on what happens.
+In C, you keep track of how long an allocation lives and whether a pointer still refers to valid memory. Mistakes can lead to [invalid memory accesses](https://en.wikipedia.org/wiki/Segmentation_fault), [buffer overflows](https://en.wikipedia.org/wiki/Buffer_overflow), [memory leaks](https://en.wikipedia.org/wiki/Memory_leak), and [stale pointers](https://en.wikipedia.org/wiki/Stale_pointer_bug). Some of these cause [**undefined behavior**](https://en.wikipedia.org/wiki/Undefined_behavior), which means the language places no requirements on what happens.
 
 Look at the loop condition in this example and consider the value of `i` the last time through.
 

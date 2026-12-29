@@ -1,6 +1,6 @@
 ### How Much Assembly Do You Need?
 
-Open an architecture manual and you'll find instructions you may go years without seeing. Start with the ones a compiler emits for code you already know. Follow how each instruction changes registers or memory, and use the reference when you see one you can't identify.
+Open an architecture manual and you'll find instructions you may go years without seeing. Start with the ones a compiler emits for *code you already know*. Follow how each instruction changes registers or memory, and use the reference when you see one you can't identify.
 
 The assembly you need depends on the software you work on. With a game engine, renderer, or network server, you may mostly see it while debugging or measuring performance. Kernels and firmware can need processor-specific instructions. In compiler and security work, the generated instructions themselves are often what you're investigating.
 

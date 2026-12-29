@@ -6,7 +6,7 @@
 
 The CPU executes instructions. When you write a function or a loop, other software has to express that work in a form the processor can run. The diagram above shows some of the layers between the code you write and the circuits that carry it out.
 
-The processor's instruction set architecture (ISA) defines the instructions its circuits can execute. [Machine code](https://en.wikipedia.org/wiki/Machine_code) encodes those instructions in binary. Assembly gives them readable names so you can work with them directly.
+The processor's **instruction set architecture (ISA)** defines the instructions its circuits can execute. [Machine code](https://en.wikipedia.org/wiki/Machine_code) encodes those instructions in binary. Assembly gives them readable names so you can work with them directly.
 
 Most programs are easier to express in a language that lets you describe the work in larger steps. [Compilers](https://en.wikipedia.org/wiki/Compiler) translate source code into machine code or another representation. [Interpreters](<https://en.wikipedia.org/wiki/Interpreter_(computing)>) run programs through a runtime. These tools take care of much of the work of expressing your program in individual machine instructions.
 
@@ -14,7 +14,7 @@ In [low-level programming](https://en.wikipedia.org/wiki/Low-level_programming_l
 
 You'll see assembly and C used for this work, alongside C++, Rust, Zig, and Odin. Each gives you different ways to manage what your program does at the machine level.
 
-> If you're just starting out, look at what each example asks the programmer to specify. The C syntax will make more sense once you've worked through the basics.
+> If you're just starting out, look at *what each example asks the programmer to specify*. The C syntax will make more sense once you've worked through the basics.
 
 Suppose you want to add up a sequence of numbers. In a [high-level language](https://en.wikipedia.org/wiki/High-level_programming_language) such as Python, the built-in `sum()` function goes through the sequence and adds the values for you.
 

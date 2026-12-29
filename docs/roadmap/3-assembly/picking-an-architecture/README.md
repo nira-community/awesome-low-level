@@ -1,6 +1,6 @@
 ### Picking an Architecture
 
-When you learn assembly, pick one instruction set architecture to work with first. The available registers and instructions vary by ISA. The rules for passing arguments can also vary by operating system, as with System V on Linux and Microsoft x64 on Windows. Once you've worked with one architecture, you'll recognize many of the same ideas in the others.
+When you learn assembly, pick **one instruction set architecture** to work with first. The available registers and instructions vary by ISA. The rules for passing arguments can also vary by operating system, as with System V on Linux and Microsoft x64 on Windows. Once you've worked with one architecture, you'll recognize many of the same ideas in the others.
 
 Your computer or the kind of device you'd like to program can help you decide where to start.
 

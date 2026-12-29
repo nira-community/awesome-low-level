@@ -1,5 +1,5 @@
 #### Working Directly with Hardware
 
-Think about which part of making a device work interests you. If you want to interact with the device itself, it helps to study digital logic and [computer architecture](https://en.wikipedia.org/wiki/Computer_architecture) in more detail. If you prefer to work through operating system interfaces, you can focus on what those interfaces let the program do.
+Think about which part of making a device work interests you. If you want to *interact with the device itself*, it helps to study digital logic and [computer architecture](https://en.wikipedia.org/wiki/Computer_architecture) in more detail. If you prefer to *work through operating system interfaces*, you can focus on what those interfaces let the program do.
 
 An embedded programmer might set registers on a peripheral and work out how to meet its timing requirements. A network programmer might ask the operating system to send data over a connection while the driver handles the adapter. Both jobs depend on the device, and the distance between the code and the hardware changes what you spend time thinking about. [Why We Stop at Embedded](../../../fundamentals/low-level-vs-systems/why-we-stop-at-embedded.md) explains where hardware design sits in relation to this guide.

@@ -1,6 +1,6 @@
 ### Building and Debugging C Programs
 
-When a C program goes wrong, first work out whether the build failed or the executable behaved unexpectedly. Building and debugging from the terminal gives you a way to inspect both, even if you normally use an IDE.
+When a C program goes wrong, first work out **whether the build failed or the executable behaved unexpectedly**. Building and debugging from the terminal gives you a way to inspect both, even if you normally use an IDE.
 
 #### From Source Code to a Program
 
@@ -28,7 +28,7 @@ gcc main.o -o main       # link the executable
 
 Normally you can run all these steps with `gcc main.c -o main`. Here, you can open the intermediate files one at a time. If you want to look more closely at the assembly, see [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md).
 
-Knowing which stage failed helps you decide where to look. A declaration may give the compiler enough information to compile a function call. If the linker can't find the function's definition in an object file or library, the build will still fail. When the build succeeds and the behavior is wrong, you can investigate what happens during the run.
+Knowing *which stage failed* helps you decide where to look. A declaration may give the compiler enough information to compile a function call. If the linker can't find the function's definition in an object file or library, the build will still fail. When the build succeeds and the behavior is wrong, you can investigate what happens during the run.
 
 #### Debugging Your Code
 
