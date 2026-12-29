@@ -1,6 +1,6 @@
 #### Ante
 
-Ante is a functional programming language based on ideas from [ML](https://en.wikipedia.org/wiki/ML_(programming_language))-style languages, with an approach to memory management inspired by Rust. It is worth having a look at if you want to see how functional programming can be used while still retaining control over when resources in the program are released.
+Ante is a functional language that takes ideas from the [ML](https://en.wikipedia.org/wiki/ML_(programming_language)) family and an approach to memory management from Rust. It's worth a look if you'd like to see how a functional language lets you control when resources are released.
 
 **Resources**
 

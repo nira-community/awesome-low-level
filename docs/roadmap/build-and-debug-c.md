@@ -1,12 +1,12 @@
 ### Building and Debugging C Programs
 
-There are two quite different situations you will come across when working on C programs. Sometimes you are unable to produce an executable because something went wrong when building the program. Other times you get an executable but it does not do what you expect when you run it. Learning how to work with the compiler and debugger directly from a terminal can help you understand both of these situations, even if you normally develop within an IDE.
+When a C program goes wrong, first work out whether the build failed or the executable behaved unexpectedly. Building and debugging from the terminal gives you a way to inspect both, even if you normally use an IDE.
 
 #### From Source Code to a Program
 
-When you build a C program, several steps take place before you get the executable. First, the [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) processes directives such as `#include`. The compiler then takes the resulting source code and produces assembly. The assembler converts this into an object file, and finally the [linker](https://en.wikipedia.org/wiki/Linker_(computing)) combines the object files and required libraries to produce an executable.
+The [preprocessor](https://en.wikipedia.org/wiki/C_preprocessor) handles directives such as `#include`. The compiler translates the preprocessed source to assembly, and the assembler turns that into an object file. The [linker](https://en.wikipedia.org/wiki/Linker_(computing)) puts the object files and libraries together to make an executable.
 
-These commands use GCC in a Unix-like terminal. On Windows, you can follow along using WSL or a suitable GCC toolchain. Start with a small C program saved as `main.c`:
+The example uses GCC in a Unix-like terminal. On Windows, you can use WSL or a suitable GCC toolchain. Save this program as `main.c` and run the commands below to see what each stage produces.
 
 ```c
 #include <stdio.h>
@@ -26,22 +26,22 @@ gcc main.o -o main       # link the executable
 ./main
 ```
 
-You can usually build the same program with `gcc main.c -o main`. Try checking out the intermediate files to see what each stage produces, especially the assembly from [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md).
+Normally you can run all these steps with `gcc main.c -o main`. Here, you can open the intermediate files one at a time. If you want to look more closely at the assembly, see [Read What the Compiler Writes](3-assembly/read-what-the-compiler-writes.md).
 
-Knowing which stage produced the error helps you decide what to look for. For instance, if you declare a function and make use of it in your code, the compiler may have enough information to compile the call. The linker will still need to find the actual definition of the function in an object file or library. If it cannot do so, you will get a linker error even though the source compiled successfully. And if the program builds but behaves incorrectly, you then need to look at what happens during execution.
+Knowing which stage failed helps you decide where to look. A declaration may give the compiler enough information to compile a function call. If the linker can't find the function's definition in an object file or library, the build will still fail. When the build succeeds and the behavior is wrong, you can investigate what happens during the run.
 
 #### Debugging Your Code
 
-One way of investigating what a program is doing is to print values at different points in the code. As the problem becomes more involved, you might want to stop the program at a certain instruction or line of code and inspect its state without adding print statements everywhere. A debugger allows you to do this. It also lets you look at the [call stack](https://en.wikipedia.org/wiki/Call_stack), which can help you find out how execution reached a certain function when the program crashed.
+Printing a value can be enough when you know what to check. A debugger lets you stop at a particular line or instruction, inspect the program's state, and use the [call stack](https://en.wikipedia.org/wiki/Call_stack) to see how it reached that point.
 
-Compile the program with debug information and start GDB:
+Build the program with debug information, then open the executable in GDB.
 
 ```bash
 gcc -std=c17 -Wall -Wextra -g -O0 main.c -o main
 gdb ./main
 ```
 
-Inside GDB, try these commands:
+Enter these commands at the GDB prompt.
 
 ```text
 break main
@@ -51,9 +51,9 @@ print total
 quit
 ```
 
-The breakpoint causes GDB to stop execution at `main`. Use `next` to execute the statements one at a time until the assignment to `total` has been executed. `print` then allows you to inspect the value of the variable. Try changing the calculation, rebuilding the program and following the same steps again.
+The breakpoint at `main` tells GDB where to stop after `run`. Use `next` to get past the assignment, then `print total` to inspect the value. Change the calculation, rebuild, and repeat the steps to see the result.
 
-> After you fix a bug, try the same input again. Then try a few other cases, like empty input, one element, or the largest value your program is meant to handle. Keeping those cases as tests helps you catch the same problem if it comes back. Check out [How to Stay Safe in C](../fundamentals/c/safety.md) for warnings and sanitizers.
+> After a fix, run the program again with the input that failed. Then try a few cases such as empty input, one element, or the largest value the program accepts. Keeping those cases as tests helps catch the problem if it returns. [How to Stay Safe in C](../fundamentals/c/safety.md) covers warnings and sanitizers you can use alongside those tests.
 
 **Resources**
 

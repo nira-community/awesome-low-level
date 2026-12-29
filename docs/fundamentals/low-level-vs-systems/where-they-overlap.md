@@ -1,9 +1,9 @@
 #### Where They Overlap
 
-Suppose you are working on a game and find that it spends a considerable amount of time waiting for data from memory in its rendering loop. You might change the way the data is arranged so that more of it can be accessed through the CPU cache. That optimization is an example of low-level programming, even though we would not usually classify the game itself as systems software.
+Suppose a game spends much of its rendering time waiting for data from memory. Changing the layout so the CPU finds more of that data in the cache is an example of low-level programming inside a game.
 
-Consider a database server or a [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization). Both provide services which other software can use. Large parts of these programs need not deal directly with the CPU instructions or hardware registers, but those parts are still being developed as part of a system.
+A database server or a [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization) provides services that other programs depend on. Much of the code in either project can use existing libraries and operating system interfaces.
 
-A kernel, device driver, or firmware that controls a device is a good example of where the two meet. Such software may manage resources on behalf of other programs while also interacting directly with the hardware.
+The two kinds of work often meet in kernels, device drivers, and firmware. A kernel, for instance, can manage resources on behalf of applications while dealing directly with the hardware.
 
-It is quite possible, then, to write a few low-level routines in an otherwise high-level program. You don't need to choose one label for the entire project.
+Within a single project, you can choose how close to the machine each part needs to work. A handful of low-level routines may be all the project needs.

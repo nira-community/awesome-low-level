@@ -1,7 +1,7 @@
 #### Following Your Interests
 
-If you got into low-level programming with the intention of developing a particular project, do not feel that you have to go through the entire roadmap before you can work on it. Try to figure out which part of that project you could implement with your current knowledge. You will probably encounter things which require you to go off and read about another subject before continuing with that part.
+If you came here with a project in mind, pick a part of it that you can start with what you already know. As you run into something you haven't studied, look it up and come back to the project with a reason to try it.
 
-Say you started developing a game engine because you were interested in how engines work. While developing it, you may discover that you quite enjoy working on the audio system but have very little interest in writing the renderer. In such a case there is nothing stopping you from spending more of your time on audio programming instead of trying to finish the rest of the engine.
+Say you start working on a game engine and find that you enjoy the audio work more than developing the renderer. You could take what you've learned about the audio system and use it to build a small project focused on sound.
 
-You may also come to the conclusion that the field itself is not particularly interesting to you once you have worked on a project in it. This does not mean that the time was wasted, as many of the fundamentals you have put into practice will still be useful in the next field you decide to explore.
+Sometimes a project shows you that you'd rather do something else. The next area you explore can still benefit from the time you spent working with data, memory, or whatever other fundamentals the project brought up.

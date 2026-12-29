@@ -1,8 +1,8 @@
 #### 8. Game Engine Development
 
-If you have ever tried writing a game from scratch, you may have found that much of your time goes into writing things which are not specific to the game itself. You need code for displaying objects on the screen, playing audio, getting input from the player and perhaps simulating [physics](https://en.wikipedia.org/wiki/Physics_engine). If you were to write another game, you would probably want to make use of much of that code again. A [game engine](https://en.wikipedia.org/wiki/Game_engine) provides these reusable systems along with other facilities such as memory management. When developing an engine you are concerned with how those systems work and how they are used together.
+If you write a game from scratch, some of the code you develop will be useful for the next game too. You might reuse the code that draws objects, plays audio, reads player input, or handles [physics](https://en.wikipedia.org/wiki/Physics_engine). A [game engine](https://en.wikipedia.org/wiki/Game_engine) puts these systems together and gives games a common way to use them.
 
-C++ is commonly used to develop engines, although there are engines that use C# or Rust, and you may also encounter Lua for scripting. Some of the concepts worth looking into include rendering, physics, [entity-component systems (ECS)](https://en.wikipedia.org/wiki/Entity_component_system), memory allocators, multithreading and asset pipelines. There is quite a bit of overlap with graphics and audio programming, since working on those systems can be a substantial part of developing a game engine.
+C++ is common in engines, alongside examples in C# and Rust. You may also see Lua used for scripting. Look into [entity-component systems (ECS)](https://en.wikipedia.org/wiki/Entity_component_system), asset pipelines, allocators, and multithreading, as well as rendering and physics. You can spend much of your time in one part of an engine, which is one reason this field overlaps with graphics and audio programming.
 
 **Resources**
 

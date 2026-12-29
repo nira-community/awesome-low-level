@@ -1,10 +1,10 @@
 ## How to Learn
 
-While learning to program, you may spend hours trying to understand why something doesn't work or read about the same concept several times before it makes sense. This happens to experienced programmers as well. Much of learning to program involves getting used to the process of investigating these problems yourself.
+You may spend an afternoon working out why a program does something unexpected, or need to come back to the same idea several times before it makes sense. That happens to experienced programmers too. As you learn, you'll get more comfortable investigating what happened and deciding what to try next.
 
-When studying something new, try to write some code which makes use of what you've just learned. For example, after reading about pointers, try writing a function which takes a pointer and modifies the value it points to without having the example in front of you. If you are unsure how to go about it, refer to the material again. You may find that some of the things which made sense when you were reading the code are the very things you are having difficulty expressing in your own code.
+Put new ideas to use as you come across them. After reading about pointers, for example, see if you can write a function that takes a pointer and changes the value it points to. Start with what you remember, then refer back to the material when you get stuck. You may find a part of the example that seemed clear until you had to write it yourself.
 
-You will also find that some things you learned a few months ago are harder to remember when you need them again. There is no need to memorize every compiler flag or function in a library, since much of that information can be looked up. It is more useful to understand what these things do and when you need them. Make a few notes as you learn, particularly when you encounter a problem and work out its cause. You may find yourself referring to those notes in a completely different project.
+Keep a few notes on problems you solved and what helped you solve them. A compiler flag or a library function is easy to look up when you need it. A note about why you used it can save you some work when you face a similar problem months later.
 
 **Resources**
 

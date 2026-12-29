@@ -1,6 +1,6 @@
 # Recommended Creators
 
-The following are some creators whose work we recommend. Some deal with low-level programming in general while others focus on particular areas, so have a look at the ones covering subjects that interest you.
+These are some of the creators we recommend. Some cover low-level programming broadly, while others spend more time on a particular subject. Start with the ones whose work is closest to what you'd like to learn.
 
 <!-- CONTRIBUTOR'S NOTE: Make sure to arrange Creators in Alphabetical order.  -->
 

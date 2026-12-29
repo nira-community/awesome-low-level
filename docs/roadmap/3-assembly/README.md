@@ -1,14 +1,14 @@
 ## 3. Assembly
 
-In the computer fundamentals section, we considered how the CPU fetches and executes instructions. What does one of these instructions actually look like? Each instruction has a particular binary encoding. When programming with these instructions, it would be rather inconvenient to have to work with those encodings ourselves. [Assembly language](https://en.wikipedia.org/wiki/Assembly_language) allows us to express the instructions in a readable form, with the instructions available to us depending on the architecture we are using.
+In computer fundamentals, we looked at how the CPU fetches and executes instructions. What does one of those instructions look like? Each has a binary encoding, and [assembly language](https://en.wikipedia.org/wiki/Assembly_language) gives it a readable form. The processor you're working with determines which instructions are available.
 
-The instruction set architecture (ISA) defines things such as the instructions the CPU supports, the registers available to the programmer and the rules for accessing memory. When you refer to an instruction by its name (or mnemonic) in assembly, you are describing an operation from that ISA. The assembler is responsible for producing the corresponding machine code.
+The instruction set architecture (ISA) describes what the CPU supports, including its instructions, registers, and rules for accessing memory. When you write an instruction by name, or mnemonic, the assembler produces the corresponding machine code.
 
-While most assembly instructions correspond directly to machine instructions, an assembler also provides additional features, such as labels, directives, macros, and sometimes pseudo-instructions that expand into real instructions.
+Assemblers also let you name positions in the code with labels, give the assembler directions with directives, and reuse assembly text with macros. Some support pseudo-instructions that expand into one or more machine instructions.
 
-For now, spend some time getting familiar with what the registers are used for, how data is moved between registers and memory, and how the flow of execution is changed. There is no need to write entire applications in assembly at this point. When you get to C, you will be able to see some of these instructions in the assembly generated from your own programs.
+Start by looking at what the registers hold, which instructions read or write memory, and how an instruction changes where execution goes next. Once you've written a little C, you can look for the same things in the assembly your compiler produces.
 
-Here's a small C function and the x86-64 assembly (Intel syntax) that [GCC](https://en.wikipedia.org/wiki/GNU_Compiler_Collection) produces for it with optimization turned on:
+The example pairs a small C function with x86-64 assembly in Intel syntax. It's the kind of output [GCC](https://en.wikipedia.org/wiki/GNU_Compiler_Collection) can produce when optimization is enabled.
 
 ```c
 int add(int a, int b) {
@@ -22,9 +22,9 @@ add:
     ret                    ; return to the caller
 ```
 
-> **Reading it:** The names `a` and `b` are nowhere to be seen in the generated assembly. So how does the function know which values to add? On x86-64 Linux the [System V calling convention](https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI) specifies that the first two integer arguments are passed in the appropriate parts of `rdi` and `rsi`, and an `int` result is returned in `eax`. The code calling the function and the function itself both follow these rules.
+> The generated code uses registers in place of the names `a` and `b`. On x86-64 Linux, the [System V calling convention](https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI) puts the first two integer arguments in the appropriate parts of `rdi` and `rsi`. The function returns its `int` result in `eax`. The caller and the function agree on those locations.
 >
-> `lea` computes an effective address without accessing memory; here the compiler uses it to add the two arguments. The `ret` instruction returns control to the caller, and this small function doesn't need a stack frame.
+> `lea` computes an effective address without reading memory. Here it adds the arguments in one instruction. `ret` then passes control back to the caller. The function is small enough to work without a stack frame.
 
 **Resources**
 
