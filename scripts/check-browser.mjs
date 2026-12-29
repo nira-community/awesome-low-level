@@ -145,6 +145,53 @@ try {
   );
   await audit();
   delay = 0;
+  const edit = page.locator("#roadmap .edit-section");
+  await edit.click();
+  const draft = page.locator("#draft");
+  assert((await draft.inputValue()).startsWith("# Roadmap"));
+  await audit();
+  const revision = "# Roadmap\n\n**Example** <script>throw Error()</script>";
+  await draft.fill(revision);
+  await page.waitForSelector("#draftOutput strong");
+  assert.equal(await page.locator("#draftOutput script").count(), 0);
+  await page.click("#changesTab");
+  assert((await page.locator("#draftOutput .added").count()) > 0);
+  await page.click("#copyDraft");
+  assert.equal(await page.evaluate(() => window.copied), revision);
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await ready();
+  await edit.click();
+  assert.equal(await draft.inputValue(), revision);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => {
+    const key = Object.keys(localStorage).find((k) =>
+      k.startsWith("nira:draft:"),
+    );
+    localStorage.setItem(
+      key,
+      JSON.stringify({
+        ...JSON.parse(localStorage.getItem(key)),
+        original: "older version",
+      }),
+    );
+  });
+  await edit.click();
+  assert.equal(
+    await page.locator("#changesTab").getAttribute("aria-pressed"),
+    "true",
+  );
+  page.once("dialog", (alert) => alert.accept());
+  await page.click("#discardDraft");
+  assert.notEqual(await draft.inputValue(), revision);
+  await page.keyboard.press("Escape");
+  const child = page.locator("#content > [data-source-path]").nth(1);
+  await child.locator(".edit-section").click();
+  assert.equal(
+    await page.locator("#openSource").getAttribute("href"),
+    repository.editBase + (await child.getAttribute("data-source-path")),
+  );
+  await page.keyboard.press("Escape");
   const outline = page.locator(".article-nav details");
   assert(await outline.evaluate((el) => el.open));
   const nested = outline.locator('a[href*="/section/"]').first();
@@ -223,6 +270,14 @@ try {
   for (const lang of ["en", ...translations]) {
     await page.goto(base + "?lang=" + lang);
     await page.waitForSelector("#wiki-home-title");
+    await page.click("#wiki-home-title .edit-section");
+    assert(!(await draft.inputValue()).includes("## Table of Contents"));
+    assert(
+      await page
+        .locator("#editor")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+    await page.keyboard.press("Escape");
     const ids = await page
       .locator("#toc a")
       .evaluateAll((links) => links.map((a) => a.hash.slice(1)));
@@ -268,6 +323,14 @@ try {
       await nav(id);
       const title = page.locator("#content > .view-title");
       const source = await title.getAttribute("data-source-path");
+      if (id === "how-to-refer-") {
+        await title.locator(".edit-section").click();
+        assert.equal(
+          await page.locator("#openSource").getAttribute("href"),
+          repository.editBase + source,
+        );
+        await page.keyboard.press("Escape");
+      }
       if (lang === "en") englishPaths.set(id, source);
       const english = englishPaths.get(id);
       const localized = translatedPath(english, lang);

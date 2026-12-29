@@ -40,6 +40,7 @@
     <link rel="stylesheet" href="style/components/footer.css" />
     <link rel="stylesheet" href="style/responsive.css" />
     <link rel="stylesheet" href="style/reader.css" />
+    <link rel="stylesheet" href="style/editor.css" />
 </head>
 
 <body>
@@ -67,6 +68,40 @@
     </header>
 
     <div id="progress" hidden aria-hidden="true"></div>
+    <dialog class="reader-dialog editor" id="editor" aria-labelledby="editorTitle">
+        <div class="dialog-head">
+            <h2 id="editorTitle"></h2>
+            <button class="close-dialog" data-label="Close">×</button>
+        </div>
+        <div class="editor-path"></div>
+        <div class="editor-actions">
+            <button data-format="**" data-label="Bold"><b>B</b></button>
+            <button data-format="*" data-label="Italic"><i>I</i></button>
+            <button data-format="&#96;" data-label="Inline code">&lt;/&gt;</button>
+            <button data-format="[" data-label="Link">↗</button>
+            <a id="writingGuide" target="_blank" rel="noopener" data-text="Writing guidelines"></a>
+        </div>
+        <div class="editor-panes">
+            <div>
+                <label for="draft">Markdown</label>
+                <textarea id="draft" spellcheck="true"></textarea>
+            </div>
+            <div>
+                <div class="editor-actions">
+                    <button id="previewTab" data-text="Preview" aria-pressed="true"></button>
+                    <button id="changesTab" data-text="Changes" aria-pressed="false"></button>
+                </div>
+                <div id="draftOutput" tabindex="0" class="content"></div>
+            </div>
+        </div>
+        <p id="draftStatus" role="status"></p>
+        <p data-text="Copy your section, open the file and replace only the matching section. Review the changes and submit a pull request there."></p>
+        <div class="editor-actions">
+            <button id="discardDraft" data-text="Discard draft"></button>
+            <button id="copyDraft" data-text="Copy section"></button>
+            <a id="openSource" target="_blank" rel="noopener"></a>
+        </div>
+    </dialog>
     <dialog class="reader-dialog" id="searchDialog" aria-labelledby="searchTitle">
         <div class="dialog-head">
             <h2 id="searchTitle" data-text="Search and bookmarks"></h2>

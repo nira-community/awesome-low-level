@@ -7,7 +7,13 @@ Corrections, clearer explanations, useful resources and website improvements are
 
 ## Contributing to the content
 
-Find the page in the [table of contents](README.md#table-of-contents) and edit its Markdown file in [docs/](docs/). You can preview a text correction directly on GitHub.
+On the website, select the pencil beside a heading to edit the Markdown up to the next heading. Check the file path, especially when a translation falls back to English.
+
+1. Write your edit and review **Preview** and **Changes**. Drafts stay in your browser when local storage is available.
+2. Select **Copy section**, then open the source file using the link beside it.
+3. Check for newer edits, replace only the matching section including its heading, and submit a pull request on the repository host. You can discard the local draft afterwards.
+
+For larger changes, find the page in the [table of contents](README.md#table-of-contents) and edit its Markdown file in [docs/](docs/) directly.
 
 ### Writing guidelines
 

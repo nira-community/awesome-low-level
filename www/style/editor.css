@@ -1,0 +1,78 @@
+.edit-section {
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    margin-inline-start: 6px;
+    padding: 6px;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+.edit-section:is(:hover, :focus-visible),
+.editor button[aria-pressed=true] {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+.editor {
+    width: min(68rem, 96vw);
+    max-height: 94dvh;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+}
+.editor .dialog-head { margin-bottom: 0; }
+.editor-path, .editor p {
+    font-size: var(--fs-s);
+    color: var(--muted);
+    margin: 6px 0 12px;
+}
+.editor-path { font-family: monospace; }
+.editor-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: var(--fs-s);
+}
+.editor-actions a { margin-left: auto; }
+.editor button { min-width: 36px; }
+.editor button:disabled { opacity: .6; cursor: default; }
+.editor-panes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+}
+.editor-panes > div { display: grid; grid-template-rows: auto 1fr; min-width: 0; grid-template-columns: minmax(0,1fr); gap: 8px; }
+.editor-panes label { padding: 0; border: none; }
+#draft, #draftOutput {
+    display: block;
+    margin: 0;
+    height: clamp(14rem, 46dvh, 34rem);
+    width: 100%;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--ink-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: auto;
+    resize: none;
+}
+#draft { font: 1rem/1.55 monospace; }
+#draftOutput > :first-child { margin-top: 0; }
+#draftOutput p { color: inherit; font-size: inherit; }
+#draftOutput pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#draftOutput .added { color: var(--accent); }
+#draftOutput .removed { color: var(--hl-deletion); }
+#openSource { background: var(--ink); color: var(--bg); border-radius: var(--radius); padding: 6px 12px; text-decoration: none; }
+@media (max-width: 760px) {
+    .editor { padding: 14px; }
+    .editor-panes { grid-template-columns: minmax(0,1fr); }
+    #draft, #draftOutput { height: max(12rem, 30dvh); }
+    .editor-actions a { margin-left: 0; }
+    .edit-section { padding: 9px; }
+}
+@media print {
+    .edit-section { display: none; }
+}

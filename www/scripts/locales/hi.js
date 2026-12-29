@@ -1,4 +1,27 @@
 export default {
+  "Edit {heading}": "{heading} संपादित करें",
+  Bold: "मोटा अक्षर",
+  Italic: "तिरछा अक्षर",
+  "Inline code": "इनलाइन कोड",
+  Link: "लिंक",
+  "Writing guidelines": "लेखन के दिशानिर्देश",
+  Preview: "पूर्वावलोकन",
+  Changes: "बदलाव",
+  "No changes": "कोई बदलाव नहीं",
+  "Draft saved on this device": "मसौदा इस डिवाइस पर सहेजा गया",
+  "Draft restored": "मसौदा बहाल किया गया",
+  "Discard draft": "मसौदा हटाएँ",
+  "Discard this draft?": "यह मसौदा हटाएँ?",
+  "Copy section": "अनुभाग कॉपी करें",
+  "Section copied": "अनुभाग कॉपी किया गया",
+  "Open in {host}": "{host} पर खोलें",
+  "Storage unavailable. Copy your draft before leaving.":
+    "सहेज नहीं सके। जाने से पहले मसौदा कॉपी करें।",
+  "Copy the selected text manually.": "चुना हुआ पाठ स्वयं कॉपी करें।",
+  "Source changed since your last draft. Check Changes before copying.":
+    "आपके मसौदे के बाद मूल फ़ाइल बदली है। कॉपी करने से पहले बदलाव देखें।",
+  "Copy your section, open the file and replace only the matching section. Review the changes and submit a pull request there.":
+    "अनुभाग कॉपी करें, फ़ाइल खोलें और केवल उसी अनुभाग को बदलें। बदलाव जाँचकर वहीं पुल रिक्वेस्ट भेजें।",
   Search: "खोजें",
   "Search and bookmarks": "खोज और बुकमार्क",
   "Reading settings": "पढ़ने की सेटिंग",

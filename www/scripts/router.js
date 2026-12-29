@@ -1,5 +1,6 @@
 import { addArticleNavigation, reserveOutline } from "./article-nav.js";
 import { initReader } from "./reader.js";
+import { initEditor } from "./editor.js";
 import { REPO } from "./config.js";
 import { addCodeCopyButtons } from "./code-copy.js";
 import { createWikiPreview } from "./wiki-preview.js";
@@ -30,6 +31,7 @@ export function initRouter({
 }) {
   const loadSections = createSectionLoader(routesByPath, language, t);
   const reader = initReader({ content: dom.content, itemsById, language, t });
+  const editor = initEditor(t);
   let currentRequest;
   let lastRoute = null;
   const wikiPreview = createWikiPreview(dom.content, t);
@@ -40,6 +42,7 @@ export function initRouter({
     if (first) inFallback = false;
     const fragment = document.createDocumentFragment();
     for (const source of sources) {
+      const addEdit = editor.forSource(source, path);
       const fallback =
         source.firstElementChild?.lang === "en" && language !== "en";
       for (const node of source.children) {
@@ -49,7 +52,9 @@ export function initRouter({
           node.classList.contains("translation-notice")
         )
           continue;
-        fragment.append(node.cloneNode(true));
+        const copy = node.cloneNode(true);
+        addEdit(copy);
+        fragment.append(copy);
       }
       inFallback = fallback;
     }
@@ -142,6 +147,7 @@ export function initRouter({
   }
 
   function route() {
+    editor.close();
     wikiPreview.hide();
     imagePreview.close();
 

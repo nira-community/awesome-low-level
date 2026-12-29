@@ -113,8 +113,12 @@ function prepareLinks(
   });
 }
 
-function renderMarkdown(markdown) {
+// Keep the exact source alongside the cached template, outside the DOM.
+export const sourceMarkdown = new WeakMap();
+
+export function renderMarkdown(markdown) {
   const source = document.createElement("div");
+  sourceMarkdown.set(source, markdown);
   source.append(
     DOMPurify.sanitize(marked.parse(markdown, { gfm: true }), {
       RETURN_DOM_FRAGMENT: true,
