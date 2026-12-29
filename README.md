@@ -2,7 +2,7 @@
 
 A community-maintained guide to low-level programming, from hardware and C to systems software and specialized fields.
 
-New to the subject? Start with Getting Started and follow the core roadmap. If you already know the basics, use the language and specialization sections as a reference. You don't need to read the entire guide in order.
+New to the subject? Start with Getting Started and follow the core roadmap. If you already know the basics, use the language and specialization sections as a reference. You don't need to read the entire wiki in order.
 
 ---
 
