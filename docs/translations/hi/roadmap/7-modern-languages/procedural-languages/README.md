@@ -1,3 +1,0 @@
-### General-Purpose Systems Languages
-
-When looking at another systems language, it can be quite useful to see how the language handles things which you were previously responsible for in C. In C++, for example, you can manage resources yourself or make use of RAII to associate the lifetime of a resource with that of an object. In Rust, much of the management of object lifetimes is based on ownership and borrowing rules which the compiler checks. Go, on the other hand, has a garbage-collected runtime. Which approach you would prefer depends largely on what you want to build and how much control you need over the resources used by the program.

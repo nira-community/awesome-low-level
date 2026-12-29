@@ -1,7 +1,7 @@
 import { mkdir, readdir, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { LANGUAGES } from "../www/scripts/i18n.js";
-import { isPublished } from "../www/scripts/translations.js";
 
 export async function buildTranslationIndex(guide) {
   const directory = "docs/translations";
@@ -19,7 +19,8 @@ export async function buildTranslationIndex(guide) {
       .filter((file) => file.endsWith(".md"))
       .map((file) => file.replaceAll("\\", "/"))
       .map((file) => (file === "home.md" ? "README.md" : `docs/${file}`))
-      .filter((path) => isPublished(language, path))
+      // Translation folders can also contain contributor notes.
+      .filter((path) => existsSync(path))
       .sort();
   }
 

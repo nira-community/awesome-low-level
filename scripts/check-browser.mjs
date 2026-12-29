@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { repository } from "../www/scripts/config.js";
-import { LANGUAGES } from "../www/scripts/i18n.js";
+import { LANGUAGES, translatedPath } from "../www/scripts/i18n.js";
 import { chromium } from "playwright-core";
 import { existsSync } from "node:fs";
 import { resolve, sep } from "node:path";
@@ -180,7 +180,9 @@ try {
   assert((await page.evaluate(() => window.aborts)) > before);
   delay = 0;
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const lang of Object.keys(LANGUAGES)) {
+  const englishPaths = new Map();
+  const translations = Object.keys(LANGUAGES).filter((lang) => lang !== "en");
+  for (const lang of ["en", ...translations]) {
     await page.goto(base + "?lang=" + lang);
     await page.waitForSelector("#wiki-home-title");
     const ids = await page
@@ -221,11 +223,14 @@ try {
     let deepLink = false;
     for (const id of ids) {
       await nav(id);
-      if (id === "how-to-refer-")
-        assert.equal(
-          (await page.locator(".translation-notice").count()) > 0,
-          lang === "hi",
-        );
+      const title = page.locator("#content > .view-title");
+      const source = await title.getAttribute("data-source-path");
+      if (lang === "en") englishPaths.set(id, source);
+      const english = englishPaths.get(id);
+      const localized = translatedPath(english, lang);
+      const fallback = lang !== "en" && !existsSync(localized);
+      assert.equal(source, fallback ? english : localized, lang + " " + id);
+      assert.equal((await title.getAttribute("lang")) === "en", fallback);
       if (!deepLink) {
         const anchor = await page.evaluate(
           () => document.querySelector('#content [id*="/heading-"]')?.id,

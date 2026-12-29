@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { cachedLoader, loadInOrder } from "../www/scripts/cache.js";
-import { isPublished } from "../www/scripts/translations.js";
 import { translateUi } from "../www/scripts/i18n.js";
 import { indexGuide } from "../www/scripts/navigation.js";
 
@@ -66,15 +65,13 @@ test("an aborted page can be loaded again immediately", async () => {
   await assert.rejects(stale, { name: "AbortError" });
   assert.equal(await retry, "page");
 });
-test("translated labels preserve canonical routes and English drafts fall back", () => {
+test("translated labels preserve canonical routes", () => {
   const path = "docs/getting-started/README.md";
   const item = { path, id: "how-to-refer-", children: [] };
   const { itemsById, routesByPath } = indexGuide([item], { [path]: "Label" });
   assert.equal(itemsById.get("how-to-refer-").text, "Label");
   assert.equal(routesByPath.get(path), "how-to-refer-");
   assert.equal(routesByPath.get("README.md"), "");
-  assert.equal(isPublished("hi", path), false);
-  assert.equal(isPublished("hi", "docs/fundamentals/c/README.md"), true);
   assert.equal(
     translateUi("hi", "Filter by {topic}", { topic: "C++" }),
     "C++ के अनुसार फ़िल्टर करें",

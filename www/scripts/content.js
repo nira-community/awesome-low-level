@@ -2,7 +2,6 @@ import { cachedLoader, loadInOrder } from "./cache.js";
 import { fetchGuideJson, fetchMarkdown, getContentBase } from "./data.js";
 import { translatedPath } from "./i18n.js";
 import { parseSection, parseHome } from "./markdown.js";
-import { isPublished } from "./translations.js";
 
 const MAX_SECTIONS = 40;
 const MAX_PARALLEL = 6;
@@ -60,7 +59,7 @@ export function createSectionLoader(routesByPath, language, t) {
   }, MAX_SECTIONS);
 
   async function loadItem(item, signal) {
-    if (language !== "en" && isPublished(language, item.path)) {
+    if (language !== "en") {
       const index = await available;
       if (!index || index.has(item.path)) {
         const path = translatedPath(item.path, language);

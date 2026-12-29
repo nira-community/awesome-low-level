@@ -5,7 +5,6 @@ import { execFileSync } from "node:child_process";
 import { dirname, join, normalize } from "node:path";
 import { marked } from "marked";
 import { LANGUAGES, translatedPath } from "../www/scripts/i18n.js";
-import { isPublished } from "../www/scripts/translations.js";
 
 const read = (path) => readFileSync(path, "utf8").trim();
 const paths = [...read("README.md").matchAll(/\]\((docs\/[^)]+\.md)\)/g)].map(
@@ -74,15 +73,11 @@ for (const [code, { messages }] of Object.entries(LANGUAGES)) {
       assert.deepEqual(params(messages[key]), params(key), key);
     }
   });
-  test(code + " published translations exist and track source links", () => {
+  test(code + " available translations track source links", () => {
     const drift = [];
     for (const path of ["README.md", ...paths]) {
-      if (!isPublished(code, path)) continue;
       const translatedFile = translatedPath(path, code);
-      if (!existsSync(translatedFile)) {
-        console.warn("Missing translation: " + translatedFile);
-        continue;
-      }
+      if (!existsSync(translatedFile)) continue;
       if (changed.has(path) && !changed.has(translatedFile))
         console.warn(
           "Review translation after source change: " + translatedFile,

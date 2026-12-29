@@ -49,10 +49,9 @@ Use the English page as your source. Write naturally in the target language and 
 
 Mirror the English path under `docs/translations/<language>/`. For example, the Tamil translation of `docs/about.md` belongs at [docs/translations/ta/about.md](docs/translations/ta/about.md).
 
-- Use `home.md` for the translated homepage and `labels.json` for navigation labels.
-- For a completed Hindi page, add its English source path to `hindiPages` in [translations.js](www/scripts/translations.js). This keeps English drafts out of the published Hindi selection.
+Use `home.md` for the translated homepage and `labels.json` for navigation labels.
 
-The website falls back to English when a translation is unavailable.
+Add a page only when its translation is ready. The website picks up the file automatically and shows the English original while the file is missing.
 
 ## Contributing to the website
 
