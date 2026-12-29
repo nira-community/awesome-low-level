@@ -37,7 +37,7 @@
 .wiki-preview-title {
     margin: 0 0 4px;
     font-weight: 600;
-    color: var(--white);
+    color: var(--ink);
 }
 
 .wiki-preview-status,

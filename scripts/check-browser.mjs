@@ -1,15 +1,18 @@
 import assert from "node:assert/strict";
 import { repository } from "../www/scripts/config.js";
 import { LANGUAGES, translatedPath } from "../www/scripts/i18n.js";
-import { chromium } from "playwright-core";
+import { chromium, firefox, webkit } from "playwright-core";
 import { existsSync } from "node:fs";
 import { resolve, sep } from "node:path";
 
-const browser = await chromium.launch({
-  channel:
-    process.env.BROWSER_CHANNEL ||
-    (process.platform === "win32" ? "msedge" : "chrome"),
-});
+const engine = { firefox, webkit }[process.env.BROWSER_CHANNEL];
+const browser = engine
+  ? await engine.launch()
+  : await chromium.launch({
+      channel:
+        process.env.BROWSER_CHANNEL ||
+        (process.platform === "win32" ? "msedge" : "chrome"),
+    });
 const root = resolve(process.argv[2] || "dist");
 const origin = "http://localhost";
 const base = origin + "/wiki/index.html";
@@ -255,6 +258,24 @@ try {
       const fallback = lang !== "en" && !existsSync(localized);
       assert.equal(source, fallback ? english : localized, lang + " " + id);
       assert.equal((await title.getAttribute("lang")) === "en", fallback);
+      const notices = await page.evaluate(() => {
+        const sources = [
+          ...document.querySelectorAll("#content > [data-source-path]"),
+        ];
+        return {
+          expected: sources.filter(
+            (node, i) => node.lang === "en" && sources[i - 1]?.lang !== "en",
+          ).length,
+          actual: document.querySelectorAll("#content > .translation-notice")
+            .length,
+        };
+      });
+      assert.equal(
+        notices.actual,
+        lang === "en" ? 0 : notices.expected,
+        lang + " " + id,
+      );
+
       if (id === "how-to-refer-") {
         assert.equal(await outline.evaluate((el) => el.open), false);
         await outline.locator("summary").click();
@@ -287,8 +308,60 @@ try {
     assert(deepLink);
     console.log(lang, ids.length, "routes");
   }
+  await page.goto(base + "#roadmap");
+  await ready();
+  await page.click(".bookmark");
+  await page.click(".share");
+  await page.waitForFunction(() =>
+    window.copied?.endsWith("/share/en/roadmap/"),
+  );
+  assert(
+    await page
+      .locator(".page-tools")
+      .getByText(/min read/)
+      .count(),
+  );
+  await page.click("#openSettings");
+  await page.selectOption('[name="theme"]', "light");
+  await page.selectOption('[name="size"]', "large");
+  await page.selectOption('[name="measure"]', "narrow");
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await ready();
+  await audit();
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
+  assert.equal(
+    await page.locator(".bookmark").getAttribute("aria-pressed"),
+    "true",
+  );
+  await page.keyboard.press("Control+k");
+  await page.waitForSelector(".results a[href='#roadmap']");
+  await page.fill("#searchDialog input", "registers");
+  await page.waitForSelector(".results a span");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#searchDialog", { state: "hidden" });
+  await ready();
+  await nav("how-to-refer-");
+  await page.evaluate(() => window.scrollTo(0, 650));
+  await page.waitForFunction(() => window.scrollY >= 600);
+  await page.waitForTimeout(350);
+  await nav("why-we-made-this-");
+  await page.goBack();
+  await page.waitForSelector("#how-to-refer-");
+  await page.waitForFunction(() => window.scrollY >= 600);
+  await page.emulateMedia({ media: "print" });
+  assert.equal(await page.locator(".topbar").isVisible(), false);
+  await page.emulateMedia({ media: "screen" });
+  await page.goto(base + "?lang=en");
+  await page.waitForSelector(".hub");
+  await page.evaluate(() => window.scrollTo(0, 350));
+  await page.waitForFunction(() => window.scrollY === 350);
+  await page.waitForTimeout(350);
+  await nav("roadmap");
+  await page.goBack();
+  await page.waitForFunction(() => window.scrollY === 350);
   blockLibrary = true;
-  await page.goto(base + "?lang=en#roadmap");
+  await page.goto(base + "?lang=en&retry=1#roadmap");
   await page.waitForSelector("#retry");
   assert.equal(await page.locator("#content a").count(), 1);
   assert.equal(await page.locator("#content .view-title").count(), 0);

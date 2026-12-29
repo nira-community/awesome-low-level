@@ -1,4 +1,5 @@
 import { addArticleNavigation, reserveOutline } from "./article-nav.js";
+import { initReader } from "./reader.js";
 import { REPO } from "./config.js";
 import { addCodeCopyButtons } from "./code-copy.js";
 import { createWikiPreview } from "./wiki-preview.js";
@@ -28,15 +29,29 @@ export function initRouter({
   routesByPath,
 }) {
   const loadSections = createSectionLoader(routesByPath, language, t);
+  const reader = initReader({ content: dom.content, itemsById, language, t });
   let currentRequest;
   let lastRoute = null;
   const wikiPreview = createWikiPreview(dom.content, t);
   const imagePreview = createImagePreview(dom.content, t);
 
+  let inFallback = false;
   function display(sources, path, first = true) {
+    if (first) inFallback = false;
     const fragment = document.createDocumentFragment();
     for (const source of sources) {
-      for (const node of source.children) fragment.append(node.cloneNode(true));
+      const fallback =
+        source.firstElementChild?.lang === "en" && language !== "en";
+      for (const node of source.children) {
+        if (
+          fallback &&
+          inFallback &&
+          node.classList.contains("translation-notice")
+        )
+          continue;
+        fragment.append(node.cloneNode(true));
+      }
+      inFallback = fallback;
     }
     addCodeCopyButtons(fragment, t);
     imagePreview.enhance(fragment);
@@ -65,16 +80,18 @@ export function initRouter({
     dom.community.hidden = false;
 
     display([home.source], home.path);
+    reader.home();
     dom.content.after(dom.hub);
     setTocOpen(true);
     // Keep the last section visible in the tree when returning to the guide.
     toc.setCurrent(lastRoute, { currentPage: false });
 
+    if (Number.isFinite(history.state?.readingY)) return reader.jump();
     if (scrollToHeading(dom.content, heading)) return;
     if (lastRoute && !heading) {
       dom.hub.scrollIntoView();
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
   }
 
@@ -87,7 +104,7 @@ export function initRouter({
     setTocOpen(false);
     toc.setCurrent(item.id);
 
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
     dom.content.innerHTML = `<p class="status" role="status">${t("Loading section.")}</p>`;
     const { signal } = request;
     dom.content.setAttribute("aria-busy", "true");
@@ -113,6 +130,7 @@ export function initRouter({
       renderCreators?.(dom.content, t);
       addArticleNavigation(dom.content, item.id, t, signal);
       scrollToHeading(dom.content, heading);
+      reader.enter(item, heading);
     } catch (error) {
       if (!signal.aborted) {
         request.abort();
@@ -134,8 +152,11 @@ export function initRouter({
       item.id === lastRoute &&
       target.heading &&
       scrollToHeading(dom.content, target.heading)
-    )
+    ) {
+      reader.jump();
       return;
+    }
+    reader.leave();
     currentRequest?.abort();
     currentRequest = null;
     dom.content.removeAttribute("aria-busy");

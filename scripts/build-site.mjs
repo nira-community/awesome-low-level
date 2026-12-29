@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { buildTranslationIndex } from "./build-translation-index.mjs";
+import { buildReading } from "./build-reading.mjs";
 import { versionAssets } from "./version-assets.mjs";
 
 const version = process.env.SITE_VERSION || String(Date.now());
@@ -38,6 +39,9 @@ for (const [pkg, entry, license] of libraries) {
   await cp(dir + "/" + license, root + "/vendor/" + file + ".LICENSE.txt");
   html = html.replace(url, "vendor/" + file);
 }
+html = html.replace('<html lang="en">', '<html lang="en" data-built>');
 html = html.replace(/script-src [^;]+;/, "script-src 'self';");
 await writeFile(root + "/index.html", html);
 await versionAssets(root, version);
+
+await buildReading(root, version);

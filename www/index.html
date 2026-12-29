@@ -5,6 +5,10 @@
     <meta charset="UTF-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; media-src 'self' https:; connect-src 'self' https://raw.githubusercontent.com https://codeberg.org https://en.wikipedia.org">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Awesome Low Level">
+    <meta property="og:description" content="A learning guide to low-level programming, from hardware and C to systems software.">
+    <meta name="twitter:card" content="summary">
     <title>Awesome Low Level</title>
     <meta name="description"
         content="A curated collection of resources for learning low-level programming from the ground up" />
@@ -35,6 +39,7 @@
     <link rel="stylesheet" href="style/syntax.css" />
     <link rel="stylesheet" href="style/components/footer.css" />
     <link rel="stylesheet" href="style/responsive.css" />
+    <link rel="stylesheet" href="style/reader.css" />
 </head>
 
 <body>
@@ -45,6 +50,11 @@
                 <span class="brand-tag">Awesome Low Level</span>
             </a>
             <div class="topbar-actions">
+                <button id="openSearch" class="reader-button" data-label="Search" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog" disabled>
+                    <svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                    <span data-text="Search">Search</span><kbd aria-hidden="true" data-keys="Ctrl K"></kbd>
+                </button>
+                <button id="openSettings" class="reader-button" data-label="Reading settings" aria-haspopup="dialog" disabled>Aa</button>
                 <label class="language-control" for="languageSelect">
                     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
                     <select id="languageSelect" aria-label="Wiki language">
@@ -56,6 +66,38 @@
         </div>
     </header>
 
+    <div id="progress" hidden aria-hidden="true"></div>
+    <dialog class="reader-dialog" id="searchDialog" aria-labelledby="searchTitle">
+        <div class="dialog-head">
+            <h2 id="searchTitle" data-text="Search and bookmarks"></h2>
+            <button class="close-dialog" data-label="Close">×</button>
+        </div>
+        <input type="search" data-label="Search the guide" autocomplete="off">
+        <p role="status"></p>
+        <div class="results"></div>
+    </dialog>
+    <dialog class="reader-dialog" id="readingSettings" aria-labelledby="settingsTitle">
+        <div class="dialog-head">
+            <h2 id="settingsTitle" data-text="Reading settings"></h2>
+            <button class="close-dialog" data-label="Close">×</button>
+        </div>
+        <label><span data-text="Theme"></span><select name="theme">
+            <option value="dark" data-text="Dark"></option>
+            <option value="light" data-text="Light"></option>
+        </select></label>
+        <label><span data-text="Text size"></span><select name="size">
+            <option value="normal">17 px</option><option value="large">19 px</option><option value="largest">21 px</option>
+        </select></label>
+        <label><span data-text="Line spacing"></span><select name="spacing">
+            <option value="normal" data-text="Default"></option><option value="compact">1.55</option><option value="relaxed">2.0</option>
+        </select></label>
+        <label><span data-text="Reading width"></span><select name="measure">
+            <option value="normal" data-text="Default"></option>
+            <option value="narrow" data-text="Narrow"></option>
+            <option value="wide" data-text="Wide"></option>
+        </select></label>
+        <button id="offline" hidden data-text="Download guide for offline reading"></button>
+    </dialog>
     <main class="wrap page">
         <nav class="crumbs" id="crumbs" aria-label="Breadcrumb" hidden></nav>
 

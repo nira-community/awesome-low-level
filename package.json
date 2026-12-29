@@ -6,7 +6,7 @@
     "test": "node --test",
     "refresh:community": "node scripts/refresh-community.mjs",
     "build": "node scripts/build-site.mjs",
-    "test:browser": "npm run build && node scripts/check-browser.mjs dist",
+    "test:browser": "npm run build && node scripts/check-browser.mjs dist && node scripts/check-offline.mjs",
     "lint": "eslint www/scripts scripts tests",
     "format": "prettier --write www/scripts scripts tests",
     "check": "npm run lint && prettier --check www/scripts scripts tests && npm test"

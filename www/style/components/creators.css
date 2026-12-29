@@ -21,7 +21,6 @@
     border-radius: var(--radius);
     background: var(--bg-panel);
     color: var(--ink);
-    color-scheme: dark;
     font: inherit;
 }
 

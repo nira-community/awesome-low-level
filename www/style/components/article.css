@@ -14,7 +14,7 @@
 }
 
 .content :is(h1, h2, h3, h4, h5, h6) {
-    color: var(--white);
+    color: var(--ink);
     font-family: var(--font-sans);
     line-height: 1.4;
     text-wrap: pretty;
@@ -75,7 +75,7 @@
     font-weight: 600;
     line-height: 1.3;
     text-wrap: balance;
-    color: var(--white);
+    color: var(--ink);
     text-transform: none;
     letter-spacing: normal;
 }
@@ -172,7 +172,7 @@
     font-family: var(--font-mono);
     font-size: 0.875em;
     padding: 1px 5px;
-    color: #d3e5ff;
+    color: var(--inline-code);
     background: var(--code-bg);
     border: 1px solid var(--line);
     border-radius: var(--radius);
