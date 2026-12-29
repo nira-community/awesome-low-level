@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { routeIdFor } from "../www/scripts/toc.js";
+import { headingHash } from "../www/scripts/article-nav.js";
 import { splitWikiHash } from "../www/scripts/page-tools.js";
 import { scrollToHeading } from "../www/scripts/navigation.js";
 import { refreshSnapshot } from "../scripts/refresh-creator-tags.mjs";
@@ -45,6 +46,17 @@ test("legacy hashes, repeated titles and heading links", () => {
     heading: "roadmap/heading-2",
   });
   assert.equal(splitWikiHash("#%zz").route, "%zz");
+});
+
+test("permalinks keep nested sections in the open reading view", () => {
+  for (const id of ["roadmap/heading-2", "assembly", "assembly/heading-2"]) {
+    const hash = headingHash("roadmap", id);
+    assert.deepEqual(splitWikiHash(hash), { route: "roadmap", heading: id });
+  }
+  assert.equal(
+    headingHash("roadmap", "roadmap/heading-2"),
+    "#roadmap/heading-2",
+  );
 });
 
 test("heading navigation only focuses targets in the active article", () => {

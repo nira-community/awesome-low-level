@@ -48,6 +48,8 @@ export function addCodeCopyButtons(root, t = (text) => text) {
     const pre = code.parentElement;
     if (pre.parentElement?.classList.contains("code-block")) continue;
 
+    // Long lines can scroll horizontally on narrow screens.
+    pre.tabIndex = 0;
     const wrapper = doc.createElement("div");
     wrapper.className = "code-block";
 
@@ -86,6 +88,15 @@ export function addCodeCopyButtons(root, t = (text) => text) {
       }
     });
 
+    const language = [...code.classList]
+      .find((name) => name.startsWith("language-"))
+      ?.slice(9);
+    if (language) {
+      const label = doc.createElement("span");
+      label.className = "code-language";
+      label.textContent = language;
+      wrapper.append(label);
+    }
     pre.before(wrapper);
     wrapper.append(pre, button, status);
   }

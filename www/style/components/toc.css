@@ -4,6 +4,59 @@
     max-width: 100%;
 }
 
+.toc-box.collapsed {
+    min-width: 0;
+    flex-basis: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.collapsed .box-title {
+    display: none;
+}
+
+.collapsed .toc-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    font-size: var(--fs-s);
+}
+
+.collapsed .toc-tool::before {
+    content: "";
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -5px, 0 5px;
+}
+
+.collapsed .toc-tool::after {
+    content: none;
+}
+
+.page:has(.crumbs:not([hidden]) + .hub .collapsed) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-content: start;
+}
+
+.page:has(.collapsed) .crumbs {
+    align-self: center;
+    margin: 0 0 16px;
+}
+
+.crumbs:not([hidden]) + .hub:has(.collapsed) {
+    margin: 0 0 16px;
+}
+
+.content,
+.pager {
+    grid-column: 1 / -1;
+}
+
 .toc-tool {
     padding: 0;
     border: 0;

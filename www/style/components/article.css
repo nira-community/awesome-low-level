@@ -1,12 +1,28 @@
-/* article */
+/* Let diagrams and code use the full article width. */
+.content {
+    position: relative;
+    font: 400 1.0625rem/1.75 var(--font-reading);
+}
+
+.content > :is(p, ul, ol, blockquote) {
+    max-width: 72ch;
+}
+
+.content:lang(hi),
+.content:lang(ta) {
+    line-height: 1.85;
+}
+
 .content :is(h1, h2, h3, h4, h5, h6) {
     color: var(--white);
-    line-height: 1.3;
+    font-family: var(--font-sans);
+    line-height: 1.4;
+    text-wrap: pretty;
     scroll-margin-top: 24px;
 }
 
 .content :is(h1, h2) {
-    font-weight: 500;
+    font-weight: 600;
     padding-bottom: 4px;
     border-bottom: 1px solid var(--line-strong);
 }
@@ -23,17 +39,17 @@
 
 .content h2 {
     font-size: var(--fs-lg);
-    margin: 36px 0 12px;
+    margin: 44px 0 16px;
 }
 
 .content h3 {
-    font-size: var(--fs-md);
-    margin: 26px 0 8px;
+    font-size: 1.3125rem;
+    margin: 36px 0 12px;
 }
 
 .content h4 {
-    font-size: var(--fs-sm);
-    margin: 20px 0 6px;
+    font-size: var(--fs-md);
+    margin: 28px 0 10px;
 }
 
 .content h5 {
@@ -52,12 +68,13 @@
 /* page title on home, topic title in a section */
 .content>h1:first-child,
 .content .view-title {
-    margin: 0 0 16px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--line-strong);
+    margin: 0 0 8px;
+    padding-bottom: 0;
+    border: 0;
     font-size: var(--fs-2xl);
-    font-weight: 500;
-    line-height: 1.2;
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
     color: var(--white);
     text-transform: none;
     letter-spacing: normal;
@@ -68,22 +85,21 @@
     text-underline-offset: 3px;
 }
 
-.content .meta {
-    margin: -8px 0 18px;
-    font-size: var(--fs-xs);
-    color: var(--muted);
+.content .view-title:focus-visible {
+    outline: none;
+    position: relative;
 }
 
-.content .meta a {
-    color: var(--muted);
-}
-
-.content .meta a:hover {
-    color: var(--accent);
+.content .view-title:focus-visible::before {
+    content: "";
+    position: absolute;
+    inset: 0.2em auto 0.2em -12px;
+    width: 3px;
+    background: var(--accent);
 }
 
 .content p {
-    margin: 0 0 14px;
+    margin: 0 0 18px;
     overflow-wrap: break-word;
 }
 
@@ -120,7 +136,7 @@
 }
 
 .content :is(ul, ol) {
-    margin: 0 0 14px;
+    margin: 0 0 18px;
     padding-left: 1.6em;
 }
 
@@ -129,7 +145,7 @@
 }
 
 .content li {
-    margin-bottom: 4px;
+    margin-bottom: 7px;
 }
 
 .content li::marker {
@@ -142,11 +158,10 @@
 
 .content blockquote {
     margin: 0 0 18px;
-    padding: 10px 16px;
+    padding: 14px 18px;
     background: var(--bg-panel);
-    border: 1px solid var(--line-strong);
     border-left: 3px solid var(--accent);
-    font-size: var(--fs-s);
+    font-size: 1rem;
 }
 
 .content blockquote p:last-child {
@@ -155,8 +170,9 @@
 
 .content code {
     font-family: var(--font-mono);
-    font-size: 0.85em;
+    font-size: 0.875em;
     padding: 1px 5px;
+    color: #d3e5ff;
     background: var(--code-bg);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -171,9 +187,11 @@
 
 .content pre code {
     display: block;
-    padding: 14px 16px !important;
+    padding: 18px 20px;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
     border: 0;
-    line-height: 1.55;
+    line-height: 1.65;
 }
 
 .content .code-block {
@@ -190,14 +208,27 @@
     border: 0;
 }
 
+.code-language {
+    display: block;
+    padding: 10px 20px;
+    font: 500 var(--fs-xs)/1.6 var(--font-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+}
+
+.content .code-language + pre {
+    margin-right: 0;
+}
+
 .content .code-copy {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: 2px;
+    right: 4px;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     padding: 0;
     border: 1px solid transparent;
     border-radius: var(--radius);

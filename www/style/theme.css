@@ -4,7 +4,7 @@
     --bg-panel: #14181b;
     --bg-raised: #181d21;
     --ink: #ffffffde;
-    --ink-soft: #cecece;
+    --ink-soft: #d4d4d4;
     --muted: #9a9a9a;
     --line: #2b2b2b;
     --line-strong: #3a3f44;
@@ -15,6 +15,7 @@
     --shadow: rgba(0, 0, 0, 0.6);
     --white: #ffffff;
 
+    --font-reading: "Source Sans 3", var(--font-sans);
     --font-sans: "Outfit", "Noto Sans Tamil", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -29,13 +30,13 @@
 
     --page-w: 960px;
     --gutter: 56px;
-    --radius: 2px;
+    --radius: 4px;
 
     --hl-keyword: #82aaff;
     --hl-string: #98c379;
     --hl-number: #e5c07b;
     --hl-func: #c5a3e8;
     --hl-attr: #82aaff;
-    --hl-comment: #84909a;
+    --hl-comment: #9aaab4;
     --hl-deletion: #e08a8a;
 }

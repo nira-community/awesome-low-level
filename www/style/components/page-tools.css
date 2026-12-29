@@ -1,7 +1,21 @@
 .page-tools {
-    margin: 0 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: baseline;
+    margin: 0 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
     color: var(--muted);
-    font-size: var(--fs-xs);
+    font: 400 var(--fs-s)/1.6 var(--font-reading);
+}
+
+.page-tools a {
+    color: var(--ink-soft);
+}
+
+.page-tools a:hover {
+    color: var(--accent);
 }
 
 .back-to-top {

@@ -1,5 +1,5 @@
 import { repository } from "./config.js";
-import { escapeHtml, isHeading } from "./dom-utils.js";
+import { escapeHtml } from "./dom-utils.js";
 import { fetchCommunityData } from "./data.js";
 
 export function initCommunity(dom, language, t) {
@@ -16,19 +16,19 @@ export function initCommunity(dom, language, t) {
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: "long" });
   const numberFormat = new Intl.NumberFormat(language, { notation: "compact" });
   function placeUpdated() {
-    const first = dom.content.firstElementChild;
-    if (!latest || !first || !isHeading(first)) {
+    const tools = dom.content.querySelector(".page-tools");
+    if (!latest || !tools) {
       return;
     }
     dom.content.querySelector(".meta")?.remove();
 
-    const meta = document.createElement("p");
+    const meta = document.createElement("span");
     meta.className = "meta";
     meta.innerHTML =
       `${t("Last updated")} ${dateFormat.format(latest.date)}` +
       ` · <a href="${repository.historyBase}${latest.path}" target="_blank" rel="noopener">${t("history")}</a>`;
 
-    first.after(meta);
+    tools.prepend(meta);
   }
 
   function renderStats(repo) {

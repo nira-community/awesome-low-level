@@ -116,7 +116,14 @@ try {
   await page.goto(base + "#roadmap");
   await page.waitForSelector("#roadmap");
   const first = await page.evaluate(() => performance.now());
+  const initialWidth = await page
+    .locator("#content")
+    .evaluate((el) => el.clientWidth);
   await ready();
+  assert.equal(
+    await page.locator("#content").evaluate((el) => el.clientWidth),
+    initialWidth,
+  );
   assert(peak <= 6);
   assert.equal(await page.locator("#content #roadmap").count(), 1);
   console.log({
@@ -135,6 +142,23 @@ try {
   );
   await audit();
   delay = 0;
+  const outline = page.locator(".article-nav details");
+  assert(await outline.evaluate((el) => el.open));
+  const nested = outline.locator('a[href*="/section/"]').first();
+  const hash = await nested.getAttribute("href");
+  const target = hash.split("/section/")[1];
+  await nested.click();
+  await page.waitForFunction((id) => document.activeElement.id === id, target);
+  await page.waitForSelector('.article-nav [aria-current="location"]');
+  await page.reload();
+  await ready();
+  assert.equal(await page.evaluate(() => document.activeElement.id), target);
+  assert.equal(await page.locator(".view-title").getAttribute("id"), "roadmap");
+  assert.equal(
+    await page.locator('.permalink[href="' + hash + '"]').count(),
+    1,
+  );
+  assert((await page.locator(".code-language").count()) > 0);
   await page.locator(".code-copy").first().click();
   assert(
     await page.evaluate(
@@ -231,6 +255,15 @@ try {
       const fallback = lang !== "en" && !existsSync(localized);
       assert.equal(source, fallback ? english : localized, lang + " " + id);
       assert.equal((await title.getAttribute("lang")) === "en", fallback);
+      if (id === "how-to-refer-") {
+        assert.equal(await outline.evaluate((el) => el.open), false);
+        await outline.locator("summary").click();
+        const firstLink = outline.locator("a").first();
+        const href = await firstLink.getAttribute("href");
+        await firstLink.click();
+        await page.waitForFunction((hash) => location.hash === hash, href);
+        assert.equal(await outline.evaluate((el) => el.open), false);
+      }
       if (!deepLink) {
         const anchor = await page.evaluate(
           () => document.querySelector('#content [id*="/heading-"]')?.id,

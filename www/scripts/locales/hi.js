@@ -1,4 +1,7 @@
 export default {
+  Home: "मुखपृष्ठ",
+  "On this page": "इस पृष्ठ पर",
+  "Link to {heading}": "{heading} का लिंक",
   "Rendering libraries unavailable.":
     "पेज दिखाने के लिए ज़रूरी लाइब्रेरी उपलब्ध नहीं हैं।",
   "Wiki language": "विकी की भाषा",

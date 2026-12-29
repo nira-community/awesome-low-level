@@ -34,7 +34,7 @@ body {
 }
 
 ::selection {
-    background: var(--accent-soft);
+    background: #25558a;
     color: var(--white);
 }
 

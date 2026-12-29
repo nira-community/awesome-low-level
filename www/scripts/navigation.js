@@ -33,7 +33,7 @@ export function showNavigation(dom, item, t) {
   }
 
   dom.crumbs.innerHTML = [
-    `<a href="#">${t("Contents")}</a>`,
+    `<a href="#">${t("Home")}</a>`,
     ...trail.map(
       (parent) => `<a href="#${parent.id}">${escapeHtml(parent.text)}</a>`,
     ),

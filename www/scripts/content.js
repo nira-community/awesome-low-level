@@ -74,6 +74,14 @@ export function createSectionLoader(routesByPath, language, t) {
     }
     return load(item.path, signal, item);
   }
-  return (item, signal, emit) =>
-    loadInOrder([...subtree(item)], MAX_PARALLEL, loadItem, emit, signal);
+  return (item, signal, emit) => {
+    const pages = [...subtree(item)];
+    return loadInOrder(
+      pages,
+      MAX_PARALLEL,
+      loadItem,
+      (batch) => emit(batch, pages.length),
+      signal,
+    );
+  };
 }

@@ -12,7 +12,9 @@ export function splitWikiHash(hash) {
     ? { route: id, heading: null }
     : {
         route: id.slice(0, separator),
-        heading: id,
+        heading: id.startsWith("/section/", separator)
+          ? id.slice(separator + "/section/".length)
+          : id,
       };
 }
 
@@ -36,8 +38,11 @@ export function initBackToTop(button, t) {
   const win = button.ownerDocument.defaultView;
   button.title = t("Back to top");
   button.setAttribute("aria-label", button.title);
+  let lastY = win.scrollY;
   function update() {
-    button.hidden = win.scrollY < 400;
+    const narrow = win.innerWidth < 960;
+    button.hidden = win.scrollY < 400 || (narrow && win.scrollY > lastY);
+    lastY = win.scrollY;
   }
   win.addEventListener("scroll", update, { passive: true });
   button.addEventListener("click", () => {

@@ -1,3 +1,4 @@
+import { addArticleNavigation, reserveOutline } from "./article-nav.js";
 import { REPO } from "./config.js";
 import { addCodeCopyButtons } from "./code-copy.js";
 import { createWikiPreview } from "./wiki-preview.js";
@@ -53,7 +54,7 @@ export function initRouter({
 
   function setTocOpen(open) {
     dom.tocBox.classList.toggle("collapsed", !open);
-    dom.tocHide.textContent = t(open ? "hide" : "show");
+    dom.tocHide.textContent = t(open ? "hide" : "Contents");
     dom.tocHide.setAttribute("aria-expanded", open);
   }
 
@@ -91,15 +92,15 @@ export function initRouter({
     const { signal } = request;
     dom.content.setAttribute("aria-busy", "true");
     let first = true;
-    function append(sources) {
+    function append(sources, pageCount) {
       display(sources, item.path, first);
       if (!first) return;
       first = false;
+      reserveOutline(dom.content, pageCount);
       const title = dom.content.firstElementChild;
       title.classList.add("view-title");
       title.tabIndex = -1;
       title.focus({ preventScroll: true });
-      scrollToHeading(dom.content, heading);
     }
     try {
       const [, renderCreators] = await Promise.all([
@@ -108,7 +109,10 @@ export function initRouter({
           ? loadCreators(signal)
           : null,
       ]);
-      if (!signal.aborted) renderCreators?.(dom.content, t);
+      if (signal.aborted) return;
+      renderCreators?.(dom.content, t);
+      addArticleNavigation(dom.content, item.id, t, signal);
+      scrollToHeading(dom.content, heading);
     } catch (error) {
       if (!signal.aborted) {
         request.abort();

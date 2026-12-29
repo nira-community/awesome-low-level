@@ -1,0 +1,119 @@
+.content .permalink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.5rem;
+    vertical-align: middle;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity 120ms ease;
+}
+
+.content :is(h1, h2, h3, h4, h5, h6):hover .permalink,
+.content .permalink:focus-visible {
+    opacity: 1;
+}
+
+.content .permalink:is(:hover, :focus-visible) {
+    color: var(--accent);
+}
+
+@media (hover: none) {
+    .content .permalink {
+        opacity: 1;
+    }
+}
+
+.article-nav {
+    margin: 0 0 24px;
+    font: 400 var(--fs-s)/1.45 var(--font-sans);
+}
+
+.article-nav:empty {
+    min-height: calc(1.45em + 26px);
+}
+
+.page-tools:has(+ .article-nav) {
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.article-nav details {
+    position: relative;
+    border-block: 1px solid var(--line-strong);
+}
+
+.article-nav summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 12px 0;
+}
+
+.article-nav a,
+.article-nav a:visited {
+    display: block;
+    padding: 10px 12px;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--line);
+    text-decoration: none;
+}
+
+.article-nav a.nested {
+    padding-left: 28px;
+    font-size: var(--fs-xs);
+}
+
+.article-nav a:is(:hover, :focus-visible, [aria-current]) {
+    color: var(--accent);
+    border-color: currentColor;
+    text-decoration: none;
+}
+
+.article-nav a:focus-visible {
+    outline-offset: -2px;
+}
+
+@media (min-width: 70rem) {
+    body:has(.article-nav) {
+        --page-w: 70rem;
+        --outline-width: 15rem;
+        --outline-gap: 3rem;
+    }
+
+    .page:has(.article-nav) {
+        padding-right: calc(var(--outline-width) + var(--outline-gap) + var(--gutter));
+    }
+
+    .page-tools:has(+ .article-nav) {
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .article-nav {
+        position: absolute;
+        inset: 0 auto 0 calc(100% + var(--outline-gap));
+        width: var(--outline-width);
+        margin: 0;
+    }
+
+    .article-nav details {
+        position: sticky;
+        top: 22px;
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        border: 0;
+    }
+
+    .article-nav summary {
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+    }
+
+    .article-nav a {
+        padding: 6px 14px;
+    }
+}

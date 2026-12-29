@@ -1,4 +1,7 @@
 export default {
+  Home: "முகப்பு",
+  "On this page": "இந்தப் பக்கத்தில்",
+  "Link to {heading}": "{heading} பகுதிக்கான இணைப்பு",
   "Rendering libraries unavailable.":
     "பக்கத்தைக் காட்டத் தேவையான நூலகங்கள் கிடைக்கவில்லை.",
   "Wiki language": "விக்கி மொழி",
