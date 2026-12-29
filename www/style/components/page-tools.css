@@ -2,7 +2,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 4px 16px;
-    align-items: baseline;
+    align-items: center;
     margin: 0 0 24px;
     padding-bottom: 16px;
     border-bottom: 1px solid var(--line);
@@ -16,6 +16,51 @@
 
 .page-tools a:hover {
     color: var(--accent);
+}
+
+.page-actions {
+    display: flex;
+    position: relative;
+    gap: 6px;
+    margin-inline-start: auto;
+}
+
+.content .tool-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: var(--bg-raised);
+    color: var(--ink-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.content .tool-icon:is(:hover, :focus-visible, [aria-pressed=true]) {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.bookmark[aria-pressed=true] svg { fill: currentColor; }
+.share-feedback:not(:empty) {
+    position: absolute;
+    top: calc(100% + 4px);
+    inset-inline-end: 0;
+    z-index: 1;
+    white-space: nowrap;
+    background: var(--bg-raised);
+    color: var(--ink);
+    padding: 4px 8px;
+    border: 1px solid var(--line-strong);
+}
+
+@media (hover: none), (max-width: 620px) {
+    .content .tool-icon { width: 40px; height: 40px; }
 }
 
 .back-to-top {

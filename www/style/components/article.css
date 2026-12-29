@@ -117,7 +117,7 @@
 }
 
 /* small arrow on external links */
-.content a[target="_blank"]:not(:has(img), .wiki-term)::after {
+.content a[target="_blank"]:not(:has(img), .wiki-term, .tool-icon)::after {
     content: "↗";
     margin-left: 2px;
     font-size: 0.7em;

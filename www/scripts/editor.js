@@ -2,6 +2,7 @@
 import { HEADING_SELECTOR, repository } from "./config.js";
 import { renderMarkdown, sourceMarkdown } from "./markdown.js";
 import { sections, changedLines } from "./edit-section.js";
+import { setToolIcon } from "./page-tools.js";
 
 export function initEditor(t) {
   const dialog = document.getElementById("editor");
@@ -198,11 +199,12 @@ export function initEditor(t) {
       const button = document.createElement("button");
       button.className = "edit-section";
       button.type = "button";
-      button.title = t("Edit {heading}", { heading: title });
-      button.setAttribute("aria-label", button.title);
+      setToolIcon(
+        button,
+        "pencil",
+        t("Edit section here — {heading}", { heading: title }),
+      );
       button.setAttribute("aria-haspopup", "dialog");
-      button.innerHTML =
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>';
       button.onclick = () => {
         parts ??= sections(
           markdown,

@@ -65,7 +65,8 @@ export default {
     "இந்த project <strong>CC0 1.0 Universal</strong> license-இல் வெளியிடப்பட்டுள்ளது. சட்டப்படி சாத்தியமான இடங்களில் இதன் உள்ளடக்கம் public domain-இல் உள்ளது.",
 
   "Back to top": "மேலே செல்ல",
-  "Edit this page": "இந்தப் பக்கத்தைத் திருத்த",
+  "Edit full file on {host}": "{host} தளத்தில் முழுக் கோப்பையும் திருத்து",
+  "Edit section here — {heading}": "இந்தப் பகுதியை இங்கே திருத்து — {heading}",
   "Image preview": "படத்தின் முன்னோட்டம்",
   "View image full screen": "படத்தை முழுத் திரையில் பார்க்க",
   "Close image preview": "படத்தின் முன்னோட்டத்தை மூடவும்",

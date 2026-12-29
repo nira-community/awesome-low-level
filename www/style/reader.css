@@ -113,18 +113,6 @@
 .reader-dialog select { width: 45%; min-height: 40px; }
 #offline { width: 100%; margin-top: 16px; padding: 10px; color: var(--accent); }
 #offline:disabled { color: var(--muted); cursor: default; }
-.page-tools button {
-    background: none;
-    border: none;
-    color: var(--ink-soft);
-    padding: 0;
-    cursor: pointer;
-    font: inherit;
-}
-.page-tools button:is(:hover, [aria-pressed=true]) { color: var(--accent); }
-.page-tools button:hover { text-decoration: underline; }
-.bookmark::before { content: "☆ "; }
-.bookmark[aria-pressed=true]::before { content: "★ "; }
 
 @media (max-width: 780px) {
     .reader-button :is(span,kbd), .language-control svg { display: none; }

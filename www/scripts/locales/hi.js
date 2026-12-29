@@ -64,7 +64,8 @@ export default {
     "यह project <strong>CC0 1.0 Universal</strong> license के अंतर्गत जारी किया गया है। जहाँ कानून अनुमति देता है, इसकी सामग्री public domain में है।",
 
   "Back to top": "ऊपर जाएँ",
-  "Edit this page": "इस पृष्ठ को संपादित करें",
+  "Edit full file on {host}": "{host} पर पूरी फ़ाइल संपादित करें",
+  "Edit section here — {heading}": "यहाँ अनुभाग संपादित करें — {heading}",
   "Image preview": "चित्र का पूर्वावलोकन",
   "View image full screen": "चित्र को पूरी स्क्रीन पर देखें",
   "Close image preview": "चित्र का पूर्वावलोकन बंद करें",

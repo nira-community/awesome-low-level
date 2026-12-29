@@ -146,6 +146,15 @@ try {
   await audit();
   delay = 0;
   const edit = page.locator("#roadmap .edit-section");
+  assert.equal(
+    await edit.getAttribute("aria-label"),
+    "Edit section here — Roadmap",
+  );
+  assert.equal(
+    await page.locator(".page-edit").getAttribute("aria-label"),
+    "Edit full file on " + repository.host,
+  );
+  assert.equal(await page.locator(".page-actions .tool-icon svg").count(), 3);
   await edit.click();
   const draft = page.locator("#draft");
   assert((await draft.inputValue()).startsWith("# Roadmap"));

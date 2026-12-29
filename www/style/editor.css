@@ -1,16 +1,6 @@
 .edit-section {
-    display: inline-grid;
-    place-items: center;
-    vertical-align: middle;
-    margin-inline-start: 6px;
-    padding: 6px;
-    background: transparent;
-    color: var(--muted);
-    border: 0;
-    border-radius: var(--radius);
-    cursor: pointer;
+    margin-inline-start: 10px;
 }
-.edit-section:is(:hover, :focus-visible),
 .editor button[aria-pressed=true] {
     background: var(--accent-soft);
     color: var(--accent);
@@ -108,8 +98,7 @@ html:has(.editor[open]) { overflow: hidden; }
     #draftOutput { grid-row: 2 / -1; }
     .editor-panes button, .editor-footer button { padding: 5px 8px; font-size: var(--fs-xs); }
     #draftStatus { flex-basis: 100%; font-size: var(--fs-xs); }
-    .edit-section { padding: 9px; }
 }
 @media print {
-    .edit-section { display: none; }
+    .content .edit-section { display: none; }
 }

@@ -1,5 +1,6 @@
 import { initSearch } from "./search.js";
 import { copyCode } from "./code-copy.js";
+import { setToolIcon } from "./page-tools.js";
 
 function storage() {
   const prefix = "nira:" + new URL(".", document.baseURI).pathname;
@@ -158,10 +159,11 @@ export function initReader({ content, itemsById, language, t }) {
     const resume = document.createElement("a");
     resume.href = "#" + last.id;
     resume.textContent = t("Continue reading · {title}", { title: last.text });
-    content.querySelector(".page-tools")?.append(resume);
+    content.querySelector(".page-actions")?.before(resume);
   }
   function enter(item, heading) {
     const tools = content.querySelector(".page-tools");
+    const actions = tools.querySelector(".page-actions");
     const intro = content.querySelector(
       ":scope > p:not(.translation-notice)",
     )?.textContent;
@@ -172,15 +174,16 @@ export function initReader({ content, itemsById, language, t }) {
       time.textContent = t("{minutes} min read", {
         minutes: Math.ceil(words / 200),
       });
-      tools.append(time);
+      actions.before(time);
     }
     const bookmark = document.createElement("button");
     bookmark.type = "button";
     bookmark.className = "bookmark";
+    setToolIcon(bookmark, "bookmark", t("Bookmark"));
     function update() {
       const saved = bookmarks().includes(item.id);
       bookmark.setAttribute("aria-pressed", String(saved));
-      bookmark.textContent = t(saved ? "Bookmarked" : "Bookmark");
+      bookmark.title = t(saved ? "Bookmarked" : "Bookmark");
     }
     bookmark.onclick = () => {
       const saved = bookmarks();
@@ -196,7 +199,11 @@ export function initReader({ content, itemsById, language, t }) {
     const share = document.createElement("button");
     share.type = "button";
     share.className = "share";
-    share.textContent = t("Share");
+    setToolIcon(share, "share", t("Share"));
+    const feedback = document.createElement("span");
+    feedback.setAttribute("role", "status");
+    feedback.className = "share-feedback";
+    let reset;
     share.onclick = async () => {
       const url = document.documentElement.hasAttribute("data-built")
         ? new URL("share/" + language + "/" + item.id + "/", document.baseURI)
@@ -204,13 +211,18 @@ export function initReader({ content, itemsById, language, t }) {
         : location.href;
       try {
         await copyCode(url);
-        share.textContent = t("Link copied");
-        setTimeout(() => (share.textContent = t("Share")), 1800);
+        clearTimeout(reset);
+        setToolIcon(share, "copied", t("Link copied"));
+        feedback.textContent = t("Link copied");
+        reset = setTimeout(() => {
+          setToolIcon(share, "share", t("Share"));
+          feedback.textContent = "";
+        }, 1800);
       } catch {
         window.prompt(t("Share"), url);
       }
     };
-    tools.append(bookmark, share);
+    actions.append(bookmark, share, feedback);
     const y = history.state?.readingY ?? (heading ? null : positions[item.id]);
     if (Number.isFinite(y)) window.scrollTo({ top: y, behavior: "instant" });
     current = { id: item.id, url: location.href, y: window.scrollY };
