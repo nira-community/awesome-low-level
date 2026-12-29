@@ -11,10 +11,17 @@
 
 /* phone */
 @media (max-width: 480px) {
-    .topbar-inner { gap: 8px; }
-    .topbar-actions { gap: 8px; }
-    .topbar-inner { flex-wrap: wrap; }
-    .topbar-actions { margin-left: auto; }
+    .topbar-inner,
+    .topbar-actions {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .topbar-actions {
+        max-width: 100%;
+        margin-left: auto;
+    }
+
     :root {
         --gutter: 16px;
         --fs-xl: 1.375rem;

@@ -1,4 +1,4 @@
-import { REPO } from "./config.js";
+import { REPO, REPO_URL } from "./config.js";
 import { escapeHtml } from "./dom-utils.js";
 import { fetchReadme, getContentBase } from "./github.js";
 import { parseReadme } from "./markdown.js";
@@ -35,14 +35,31 @@ const dom = {
 
 function renderError(message, error, retry) {
   dom.content.innerHTML =
-    `<p class="error">${escapeHtml(message)}<br>` +
+    `<p class="error" role="alert">${escapeHtml(message)}<br>` +
     `<small>${escapeHtml(error.message)}</small><br>` +
     `<button type="button" id="retry">${t("Try again")}</button></p>`;
+  getElement("retry").focus({ preventScroll: true });
   getElement("retry").addEventListener("click", retry, { once: true });
 }
 
 async function loadReadme() {
   try {
+    if (
+      !window.marked?.parse ||
+      !window.DOMPurify?.sanitize ||
+      !window.DOMPurify.isSupported
+    ) {
+      renderError(
+        t("Couldn't load the guide right now."),
+        new Error(t("Rendering libraries unavailable.")),
+        () => location.reload(),
+      );
+      const link = document.createElement("a");
+      link.href = REPO_URL + "#readme";
+      link.textContent = t("Source on GitHub");
+      dom.content.append(link);
+      return;
+    }
     const markdown = await fetchReadme();
     const { source, contents } = parseReadme(markdown, getContentBase());
     const items = buildTocItems(contents);

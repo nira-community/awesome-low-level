@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; media-src 'self' https:; connect-src 'self' https://raw.githubusercontent.com https://en.wikipedia.org">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Awesome Low Level</title>
     <meta name="description"
@@ -46,9 +47,6 @@
                 <label class="language-control" for="languageSelect">
                     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
                     <select id="languageSelect" aria-label="Wiki language">
-                        <option value="en" lang="en">English</option>
-                        <option value="ta" lang="ta">தமிழ்</option>
-                        <option value="hi" lang="hi">हिन्दी</option>
                     </select>
                 </label>
                 <a class="source-link" href="https://github.com/nira-community/awesome-low-level" target="_blank"
@@ -64,7 +62,7 @@
             <section class="box toc-box" id="tocBox" aria-label="Contents" hidden>
                 <div class="box-head">
                     <span class="box-title">Contents</span>
-                    <button type="button" class="toc-tool" id="tocExpandAll">expand all</button>
+                    <button type="button" class="toc-tool" id="tocExpandAll" aria-controls="toc">expand all</button>
                     <button type="button" class="toc-tool" id="tocHide" aria-controls="toc"
                         aria-expanded="true">hide</button>
                 </div>
@@ -99,7 +97,7 @@
         </div>
 
         <article class="content" id="content">
-            <p class="status">Loading guide…</p>
+            <p class="status" role="status">Loading guide…</p>
         </article>
 
         <nav class="pager" id="pager" aria-label="Section navigation" hidden></nav>

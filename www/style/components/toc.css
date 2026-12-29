@@ -68,6 +68,7 @@
     line-height: 1.45;
     border-radius: var(--radius);
     overflow-wrap: anywhere;
+    min-width: 0;
 }
 
 .toc-children a {
@@ -83,7 +84,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-.toc-row a:hover {
+.toc-row a:is(:hover, :focus-visible) {
     color: var(--accent);
     background: var(--bg-raised);
 }
@@ -105,7 +106,7 @@
 .toc-toggle,
 .toc-spacer {
     flex: none;
-    width: 20px;
+    width: 24px;
     height: calc(var(--fs-s) * 1.45 + 6px);
 }
 
@@ -120,7 +121,7 @@
     cursor: pointer;
 }
 
-.toc-toggle:hover {
+.toc-toggle:is(:hover, :focus-visible) {
     color: var(--accent);
     background: var(--bg-raised);
 }

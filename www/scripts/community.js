@@ -45,9 +45,15 @@ export function initCommunity(dom, language, t) {
     const links = people.map((person) => {
       const login = escapeHtml(person.login);
       const avatar = new URL(person.avatar_url);
+      const profile = new URL(person.html_url);
+      if (
+        profile.origin !== "https://github.com" ||
+        avatar.protocol !== "https:"
+      )
+        return "";
       avatar.searchParams.set("s", "56");
       return (
-        `<a href="${escapeHtml(person.html_url)}" target="_blank" ` +
+        `<a href="${escapeHtml(profile.href)}" target="_blank" ` +
         `rel="noopener" title="${login}">` +
         `<img src="${escapeHtml(avatar.href)}" alt="${login}" ` +
         'width="28" height="28" loading="lazy"></a>'

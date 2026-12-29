@@ -1,6 +1,6 @@
 # Awesome Low Level Website
 
-The wiki is a static HTML, CSS and JavaScript site hosted on GitHub Pages. It renders the Markdown learning guide directly, so there is no package installation or backend to maintain.
+The wiki is a static HTML, CSS and JavaScript site hosted on GitHub Pages. It renders the Markdown learning guide directly, and needs no backend. The source preview works without installing packages.
 
 ## Run locally
 
@@ -10,7 +10,7 @@ From the repository root, run:
 python -m http.server 8000
 ```
 
-Open [localhost:8000/www/](http://localhost:8000/www/). An internet connection is needed for the browser libraries and external assets.
+Open [localhost:8000/www/](http://localhost:8000/www/). This preview loads libraries from CDNs. The production build serves the same libraries locally. Fonts and external media still need a network connection.
 
 ## Project structure
 
@@ -58,10 +58,22 @@ Metadata is retrieved automatically during deployment.
 
 ## Deployment
 
-[GitHub Actions](../.github/workflows/deploy.yml) prepares the guide and metadata, then publishes `www/` to GitHub Pages. The optional `YOUTUBE_API_KEY` Actions secret is used to refresh creator metadata. Generated guide files and metadata should not be committed.
+[GitHub Actions](../.github/workflows/deploy.yml) prepares the guide and metadata, then publishes `dist/` to GitHub Pages. The optional `YOUTUBE_API_KEY` Actions secret is used to refresh creator metadata. Generated guide files and metadata should not be committed.
 
 ## Check changes
 
-Run `node --test` from the repository root with Node 22.7 or newer. No package installation is needed. The Pages workflow runs these tests before publishing. The asset versioning step rewrites the deployment copy of HTML and JavaScript in place, so run it only on a disposable copy.
+Use Node 22.13 or newer and run these from the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run test:browser
+```
+
+The first check runs ESLint, Prettier, unit tests and guide validation. It checks local Markdown destinations, label paths, UI placeholders and links missing from published translations. Pull requests also report English edits whose translations may need review. Remote links are not fetched.
+
+The browser check builds `dist/` and uses installed Edge on Windows or Chrome elsewhere. Set `BROWSER_CHANNEL` to `msedge` or `chrome` to override it. It checks every route at phone width, runs sample accessibility audits and exercises retries, navigation and previews with mocked network responses. Timings include simulated Markdown latency.
+
+Use `npm run format` to format JavaScript. Use `npm run build` to create the Pages artifact without publishing it. The build copies the pinned browser libraries and licenses, generates the translation index and versions assets in the output directory.
 
 Preview affected pages locally before opening a pull request. Check navigation, links, translations and mobile layout as appropriate. See the [contribution guidelines](../CONTRIBUTING.md).

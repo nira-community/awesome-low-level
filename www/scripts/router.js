@@ -6,12 +6,12 @@ import { showPageTools, splitWikiHash } from "./page-tools.js";
 import { showNavigation, scrollToHeading } from "./navigation.js";
 import { createSectionLoader } from "./content.js";
 
-async function loadCreators() {
+async function loadCreators(signal) {
   const [directory, metadata] = await Promise.all([
     import("./creators.js"),
     import("./creators/metadata.js"),
   ]);
-  const data = await metadata.fetchCreatorMetadata();
+  const data = await metadata.fetchCreatorMetadata(signal);
   return (root, t) => directory.createCreatorDirectory(root, data, t);
 }
 
@@ -26,16 +26,24 @@ export function initRouter({
   itemsById,
   routesByPath,
 }) {
-  const getSectionNodes = createSectionLoader(routesByPath, language, t);
-  let routeVersion = 0;
+  const loadSections = createSectionLoader(routesByPath, language, t);
+  let currentRequest;
   let lastRoute = null;
   const wikiPreview = createWikiPreview(dom.content, t);
   const imagePreview = createImagePreview(dom.content, t);
 
-  function showNodes(nodes, path) {
-    dom.content.replaceChildren(...nodes.map((node) => node.cloneNode(true)));
-    addCodeCopyButtons(dom.content, t);
-    imagePreview.enhance();
+  function display(sources, path, first = true) {
+    const fragment = document.createDocumentFragment();
+    for (const source of sources) {
+      for (const node of source.children) fragment.append(node.cloneNode(true));
+    }
+    addCodeCopyButtons(fragment, t);
+    imagePreview.enhance(fragment);
+    if (!first) {
+      dom.content.append(fragment);
+      return;
+    }
+    dom.content.replaceChildren(fragment);
     showPageTools(dom.content, {
       sourcePath: dom.content.firstElementChild?.dataset.sourcePath || path,
       t,
@@ -55,7 +63,7 @@ export function initRouter({
     dom.pager.hidden = true;
     dom.community.hidden = false;
 
-    showNodes([...home.source.children], home.path);
+    display([home.source], home.path);
     dom.content.after(dom.hub);
     setTocOpen(true);
     // Keep the last section visible in the tree when returning to the guide.
@@ -69,7 +77,7 @@ export function initRouter({
     }
   }
 
-  async function renderSection(item, version, heading) {
+  async function renderSection(item, request, heading) {
     document.title = `${item.text} · ${REPO.name}`;
     dom.community.hidden = true;
 
@@ -79,28 +87,35 @@ export function initRouter({
     toc.setCurrent(item.id);
 
     window.scrollTo(0, 0);
-    dom.content.innerHTML = `<p class="status">${t("Loading section.")}</p>`;
-    try {
-      const [nodes, renderCreators] = await Promise.all([
-        getSectionNodes(item, () => version === routeVersion),
-        item.path === "docs/recommended-creators.md" ? loadCreators() : null,
-      ]);
-      if (version !== routeVersion) {
-        return;
-      }
-      showNodes(nodes, item.path);
-      if (renderCreators) {
-        renderCreators(dom.content, t);
-      }
+    dom.content.innerHTML = `<p class="status" role="status">${t("Loading section.")}</p>`;
+    const { signal } = request;
+    dom.content.setAttribute("aria-busy", "true");
+    let first = true;
+    function append(sources) {
+      display(sources, item.path, first);
+      if (!first) return;
+      first = false;
       const title = dom.content.firstElementChild;
       title.classList.add("view-title");
       title.tabIndex = -1;
       title.focus({ preventScroll: true });
       scrollToHeading(dom.content, heading);
+    }
+    try {
+      const [, renderCreators] = await Promise.all([
+        loadSections(item, signal, append),
+        item.path === "docs/recommended-creators.md"
+          ? loadCreators(signal)
+          : null,
+      ]);
+      if (!signal.aborted) renderCreators?.(dom.content, t);
     } catch (error) {
-      if (version === routeVersion) {
+      if (!signal.aborted) {
+        request.abort();
         renderError(t("Couldn't load this section right now."), error, route);
       }
+    } finally {
+      if (currentRequest === request) dom.content.removeAttribute("aria-busy");
     }
   }
 
@@ -108,7 +123,6 @@ export function initRouter({
     wikiPreview.hide();
     imagePreview.close();
 
-    const version = ++routeVersion;
     const target = splitWikiHash(window.location.hash);
     const item = itemsById.get(target.route);
     if (
@@ -118,8 +132,12 @@ export function initRouter({
       scrollToHeading(dom.content, target.heading)
     )
       return;
+    currentRequest?.abort();
+    currentRequest = null;
+    dom.content.removeAttribute("aria-busy");
     if (item) {
-      renderSection(item, version, target.heading);
+      currentRequest = new AbortController();
+      renderSection(item, currentRequest, target.heading);
     } else {
       renderHome(target.heading);
     }

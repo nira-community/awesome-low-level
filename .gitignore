@@ -4,3 +4,5 @@ www/data/creator-tags.json
 www/data/contributors.json
 www/data/repository-stats.json
 www/data/guide-history.json
+node_modules/
+dist/

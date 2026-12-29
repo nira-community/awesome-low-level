@@ -1,4 +1,4 @@
-import { cachedLoader, mapConcurrent } from "./cache.js";
+import { cachedLoader, loadInOrder } from "./cache.js";
 import { fetchGuideJson, fetchMarkdown, getContentBase } from "./github.js";
 import { translatedPath } from "./i18n.js";
 import { parseSection, parseHome } from "./markdown.js";
@@ -50,36 +50,31 @@ export function createSectionLoader(routesByPath, language, t) {
           .catch(() => null); // Local previews may lack the generated index.
 
   // Cache parsed templates only. Failed translations can be retried on the next visit.
-  const load = cachedLoader(async (path, item) => {
-    const markdown = await fetchMarkdown(path);
+  const load = cachedLoader(async (path, signal, item) => {
+    const markdown = await fetchMarkdown(path, signal);
+    signal.throwIfAborted();
     const source = parseSection(markdown, item, routesByPath, getContentBase());
     source.firstElementChild.dataset.sourcePath = path;
     if (language !== "en" && path === item.path) markFallback(source, t);
     return source;
   }, MAX_SECTIONS);
 
-  async function loadItem(item) {
+  async function loadItem(item, signal) {
     if (language !== "en" && isPublished(language, item.path)) {
       const index = await available;
       if (!index || index.has(item.path)) {
         const path = translatedPath(item.path, language);
         try {
-          return await load(path, item);
+          return await load(path, signal, item);
         } catch (error) {
+          signal.throwIfAborted();
           if (error.status !== 404)
             console.warn("Translation failed", path, error);
         }
       }
     }
-    return load(item.path, item);
+    return load(item.path, signal, item);
   }
-  return async (item, isCurrent) => {
-    const sections = await mapConcurrent(
-      [...subtree(item)],
-      MAX_PARALLEL,
-      loadItem,
-      isCurrent,
-    );
-    return sections.flatMap((section) => Array.from(section.children));
-  };
+  return (item, signal, emit) =>
+    loadInOrder([...subtree(item)], MAX_PARALLEL, loadItem, emit, signal);
 }

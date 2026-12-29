@@ -16,6 +16,7 @@
 }
 
 .box-head {
+    flex-wrap: wrap;
     display: flex;
     align-items: baseline;
     gap: 10px;

@@ -63,8 +63,9 @@
     letter-spacing: normal;
 }
 
-.content .view-title:focus {
-    outline: none;
+.content :is(p, li, td, blockquote) a:not(:has(img), .creator-name) {
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
 }
 
 .content .meta {
@@ -225,6 +226,7 @@
     color: var(--hl-deletion);
 }
 
+.copy-buffer,
 .content .code-copy-status {
     position: absolute;
     width: 1px;

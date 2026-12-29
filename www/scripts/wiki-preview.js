@@ -6,20 +6,25 @@ const HIDE_DELAY = 200;
 const SUMMARY_API = "https://en.wikipedia.org/api/rest_v1/page/summary/";
 
 export function createWikiPreview(container, t = (text) => text) {
-  const loadSummary = cachedLoader(async (title) => {
-    const response = await fetch(SUMMARY_API + title);
+  const loadSummary = cachedLoader(async (title, signal) => {
+    const response = await fetch(SUMMARY_API + title, { signal });
     if (!response.ok) throw new Error("Preview unavailable");
     return response.json();
   }, 50);
   const previewEl = document.createElement("div");
   previewEl.className = "wiki-preview";
+  previewEl.id = "wiki-preview";
+  previewEl.setAttribute("role", "tooltip");
   document.body.append(previewEl);
 
   let hoverTimer = null;
   let activeLink = null;
+  let request;
 
   function hide() {
     clearTimeout(hoverTimer);
+    request?.abort();
+    activeLink?.removeAttribute("aria-describedby");
     activeLink = null;
     previewEl.classList.remove("show");
   }
@@ -59,12 +64,15 @@ export function createWikiPreview(container, t = (text) => text) {
     position(anchor);
 
     try {
-      const data = await loadSummary(title);
+      request = new AbortController();
+      anchor.setAttribute("aria-describedby", previewEl.id);
+      const data = await loadSummary(title, request.signal);
       if (activeLink === anchor) {
         render(data);
         position(anchor);
       }
-    } catch {
+    } catch (error) {
+      if (error.name === "AbortError") return;
       if (activeLink === anchor) {
         previewEl.innerHTML = `<p class="wiki-preview-status">${escapeHtml(t("No preview available."))}</p>`;
         position(anchor);
@@ -72,6 +80,19 @@ export function createWikiPreview(container, t = (text) => text) {
     }
   }
 
+  container.addEventListener("focusin", (event) => {
+    const link = event.target.closest("a.wiki-term");
+    if (!link || !link.matches(":focus-visible")) return;
+    hide();
+    activeLink = link;
+    hoverTimer = setTimeout(() => show(link), SHOW_DELAY);
+  });
+  container.addEventListener("focusout", (event) => {
+    if (event.target === activeLink) hide();
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") hide();
+  });
   container.addEventListener("mouseover", (event) => {
     const anchor = event.target.closest("a.wiki-term");
     if (!anchor) {

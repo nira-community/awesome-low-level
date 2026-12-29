@@ -1,4 +1,6 @@
 export default {
+  "Rendering libraries unavailable.":
+    "பக்கத்தைக் காட்டத் தேவையான நூலகங்கள் கிடைக்கவில்லை.",
   "Wiki language": "விக்கி மொழி",
   "Toggle {title} subsections": "{title} துணைப் பக்கங்கள்",
   "Filter by {topic}": "{topic} அடிப்படையில் தேர்வு செய்யுங்கள்",

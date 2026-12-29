@@ -21,8 +21,11 @@ export async function fetchReadme() {
   throw lastError;
 }
 
-async function fetchMarkdownFrom(base, path) {
-  const response = await fetch(new URL(path, base), { cache: "no-cache" });
+async function fetchMarkdownFrom(base, path, signal) {
+  const response = await fetch(new URL(path, base), {
+    cache: "no-cache",
+    signal,
+  });
   if (!response.ok) {
     const error = new Error(`Could not load ${path} (${response.status})`);
     error.status = response.status;
@@ -34,13 +37,16 @@ async function fetchMarkdownFrom(base, path) {
   return response.text();
 }
 
-export function fetchMarkdown(path) {
-  return fetchMarkdownFrom(contentBase, path);
+export function fetchMarkdown(path, signal) {
+  return fetchMarkdownFrom(contentBase, path, signal);
 }
 
 export async function fetchGuideJson(path) {
-  const response = await fetch(new URL(path, contentBase), { cache: "no-cache" });
-  if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
+  const response = await fetch(new URL(path, contentBase), {
+    cache: "no-cache",
+  });
+  if (!response.ok)
+    throw new Error(`Could not load ${path} (${response.status})`);
   return response.json();
 }
 

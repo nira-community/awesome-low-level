@@ -38,7 +38,7 @@ body {
     color: var(--white);
 }
 
-/* plain blue links, underline on hover */
+/* Shared navigation and article link states */
 .source-link,
 .crumbs a,
 .toc-tool,
@@ -49,12 +49,7 @@ body {
     text-decoration: none;
 }
 
-.source-link:hover,
-.crumbs a:hover,
-.toc-tool:hover,
-.cm-links a:hover,
-.cm-more:hover,
-.content a:hover {
+:is(.source-link, .crumbs a, .toc-tool, .cm-links a, .cm-more, .content a):is(:hover, :focus-visible) {
     text-decoration: underline;
     text-underline-offset: 3px;
 }

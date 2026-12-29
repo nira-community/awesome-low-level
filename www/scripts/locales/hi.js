@@ -1,4 +1,6 @@
 export default {
+  "Rendering libraries unavailable.":
+    "पेज दिखाने के लिए ज़रूरी लाइब्रेरी उपलब्ध नहीं हैं।",
   "Wiki language": "विकी की भाषा",
   "Toggle {title} subsections": "{title} के उप-पृष्ठ",
   "Filter by {topic}": "{topic} के अनुसार फ़िल्टर करें",

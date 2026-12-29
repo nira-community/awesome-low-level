@@ -57,7 +57,7 @@ function prepareLinks(root, path, routesByPath, contentBase = RAW_BASE) {
     }
 
     const url = resolveUrl(href, linkBase);
-    if (!url) {
+    if (!url || !["http:", "https:"].includes(url.protocol)) {
       anchor.removeAttribute("href");
       return;
     }
@@ -110,7 +110,15 @@ function prepareLinks(root, path, routesByPath, contentBase = RAW_BASE) {
 
 function renderMarkdown(markdown) {
   const source = document.createElement("div");
-  source.innerHTML = DOMPurify.sanitize(marked.parse(markdown, { gfm: true }));
+  source.append(
+    DOMPurify.sanitize(marked.parse(markdown, { gfm: true }), {
+      RETURN_DOM_FRAGMENT: true,
+      USE_PROFILES: { html: true },
+      FORBID_TAGS: ["style", "form", "input", "button", "select", "textarea"],
+      FORBID_ATTR: ["style", "id", "name"],
+      ALLOW_DATA_ATTR: false,
+    }),
+  );
   return source;
 }
 

@@ -1,0 +1,24 @@
+{
+  "name": "awesome-low-level",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build-site.mjs",
+    "test:browser": "npm run build && node scripts/check-browser.mjs dist",
+    "lint": "eslint www/scripts scripts tests",
+    "format": "prettier --write www/scripts scripts tests",
+    "check": "npm run lint && prettier --check www/scripts scripts tests && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@highlightjs/cdn-assets": "11.9.0",
+    "axe-core": "4.14.1",
+    "dompurify": "3.5.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "marked": "11.1.1",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

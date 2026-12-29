@@ -6,7 +6,7 @@ C आज भी महत्वपूर्ण क्यों है, इसक
 
 - **C लगभग हर जगह काम करती है।** आप इसे छोटे [microcontrollers](https://en.wikipedia.org/wiki/Microcontroller), embedded devices, desktop applications, servers और operating systems में पाएँगे।
 
-- **C का runtime overhead कम होता है।** C में garbage collector की आवश्यकता नहीं होती। इसके बजाय, dynamic memory allocation के मामले में आप आमतौर पर खुद तय करते हैं कि कब memory allocate करनी है और कब उसे release करना है। यदि आप ऐसे hardware पर काम कर रहे हैं जहाँ memory सीमित होती है, तो यह समझना सही होगा कि आपके program में memory कहाँ allocate हो रही है और कितने समय तक उपयोग में रहती है।
+- **C का runtime overhead कम होता है।** C में [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)) की आवश्यकता नहीं होती। इसके बजाय, dynamic memory allocation के मामले में आप आमतौर पर खुद तय करते हैं कि कब memory allocate करनी है और कब उसे release करना है। यदि आप ऐसे hardware पर काम कर रहे हैं जहाँ memory सीमित होती है, तो यह समझना सही होगा कि आपके program में memory कहाँ allocate हो रही है और कितने समय तक उपयोग में रहती है।
 
 - **C को व्यापक रूप से supported [ABI](https://en.wikipedia.org/wiki/Application_binary_interface) प्राप्त है।** Application Binary Interface (ABI) यह बताता है कि किसी विशेष platform पर compiled code एक-दूसरे के साथ कैसे interact करेगा। इसमें calling conventions, arguments पास करने का तरीका, return values और data layout जैसी चीज़ें शामिल होती हैं।
 

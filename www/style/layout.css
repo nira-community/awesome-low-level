@@ -6,6 +6,7 @@
 }
 
 .page {
+    overflow-wrap: anywhere;
     flex: 1;
     width: 100%;
     padding-top: 28px;

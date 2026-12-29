@@ -36,13 +36,15 @@ export function freshCreatorMetadata(snapshot, now = Date.now()) {
   );
 }
 
-export async function fetchCreatorMetadata() {
+export async function fetchCreatorMetadata(signal) {
   try {
     const url = new URL("data/creator-tags.json", document.baseURI);
     url.search = new URL(import.meta.url).search;
     const response = await fetch(url, {
       cache: "no-cache",
-      signal: AbortSignal.timeout(METADATA_TIMEOUT),
+      signal: AbortSignal.any
+        ? AbortSignal.any([signal, AbortSignal.timeout(METADATA_TIMEOUT)])
+        : signal,
     });
     return response.ok ? freshCreatorMetadata(await response.json()) : {};
   } catch {

@@ -2,9 +2,9 @@ import tamil from "./locales/ta.js";
 import hindi from "./locales/hi.js";
 
 export const LANGUAGES = Object.freeze({
-  en: "English",
-  ta: "தமிழ்",
-  hi: "हिन्दी",
+  en: { name: "English" },
+  ta: { name: "தமிழ்", messages: tamil },
+  hi: { name: "हिन्दी", messages: hindi },
 });
 
 export function getLanguage(url) {
@@ -26,15 +26,18 @@ export function translatedPath(path, language) {
   return `docs/translations/${language}/${path.replace(/^docs\//, "")}`;
 }
 
-const dictionaries = { ta: tamil, hi: hindi };
-
 export function translateUi(language, text, values = {}) {
-  const template = dictionaries[language]?.[text] ?? text;
+  const template = LANGUAGES[language]?.messages?.[text] ?? text;
   return template.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
 }
 
 export function initLanguage(dom, language, t) {
   document.documentElement.lang = language;
+  for (const [code, { name }] of Object.entries(LANGUAGES)) {
+    const option = new Option(name, code);
+    option.lang = code;
+    dom.languageSelect.add(option);
+  }
   dom.languageSelect.value = language;
   dom.languageSelect.addEventListener("change", () => {
     window.location.assign(

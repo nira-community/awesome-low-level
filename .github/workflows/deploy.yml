@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 
 on:
+  pull_request:
   push:
     branches: ["main"]
     paths:
@@ -10,6 +11,9 @@ on:
       - www/**
       - scripts/**
       - tests/**
+      - package*.json
+      - eslint.config.js
+      - .prettierrc*
       - .github/workflows/deploy.yml
   schedule:
     - cron: "17 3 * * 1"
@@ -17,15 +21,35 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+        env:
+          GUIDE_BASE: ${{ github.event.pull_request.base.sha }}
+      - run: npm run test:browser
+
   deploy:
+    needs: check
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -41,8 +65,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Test guide
-        run: node --test
+      - run: npm ci --ignore-scripts
 
       - name: Restore creator metadata
         uses: actions/cache/restore@v4
@@ -88,21 +111,14 @@ jobs:
           jq -n --arg readme "$readme_date" --arg docs "$docs_date" \
             '{"README.md": $readme, docs: $docs}' > www/data/guide-history.json
 
-      - name: Copy guide content
-        run: |
-          mkdir -p www/guide
-          cp README.md www/guide/README.md
-          cp -R docs www/guide/docs
-          node scripts/build-translation-index.mjs
+      - name: Build Pages site
+        run: npm run build
 
-      - name: Version site assets
-        run: node scripts/version-assets.mjs "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-
-      - name: Upload artifact (www/ folder)
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_attempt }}
-          path: "./www"
+          path: "./dist"
 
       - name: Deploy to GitHub Pages
         id: deployment
