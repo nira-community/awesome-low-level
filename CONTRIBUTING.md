@@ -45,13 +45,9 @@ To recommend a YouTube channel, add its handle in alphabetical order to [Recomme
 
 ### Translations
 
-Use the English page as your source. Write naturally in the target language and preserve the technical meaning, code examples and link destinations.
+Translate from the current English page and follow the [translation guidelines](docs/translations/GUIDELINES.md). Write naturally and preserve the technical meaning, code and link destinations.
 
-Mirror the English path under `docs/translations/<language>/`. For example, the Tamil translation of `docs/about.md` belongs at [docs/translations/ta/about.md](docs/translations/ta/about.md).
-
-Use `home.md` for the translated homepage and `labels.json` for navigation labels.
-
-Add a page only when its translation is ready. The website picks up the file automatically and shows the English original while the file is missing.
+Save the completed page under `docs/translations/<language-code>/`, keeping the same path it has under `docs/`. The website detects translations automatically and shows the English original when a file is missing.
 
 ## Contributing to the website
 
