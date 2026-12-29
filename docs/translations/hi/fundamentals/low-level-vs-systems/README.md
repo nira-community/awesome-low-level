@@ -10,4 +10,4 @@
 
 **Resources**
 
-- **[What Is Systems Programming, Really?](https://willcrichton.net/notes/systems-programming/)**
+- **[असल मे system programming क्या है ?](https://willcrichton.net/notes/systems-programming/)**
