@@ -1,4 +1,4 @@
-export const LANGUAGES = Object.freeze({ en: "English", ta: "தமிழ்", hi: "हिन्दी" });
+export const LANGUAGES = Object.freeze({ en: "English", ta: "தமிழ்" , hi: "हिन्दी"});
 
 export function getLanguage(url) {
   const language = new URL(url).searchParams.get("lang");
@@ -124,3 +124,4 @@ const dictionaries = { ta: tamil, hi: hindi };
 export function translateUi(language, text) {
   return dictionaries[language]?.[text] ?? text;
 }
+

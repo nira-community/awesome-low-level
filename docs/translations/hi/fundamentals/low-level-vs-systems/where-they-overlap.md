@@ -1,9 +1,9 @@
-#### Where They Overlap
+#### ये दोनों क्षेत्र कहाँ एक-दूसरे से मिलते हैं?
 
-Suppose you are working on a game and find that it spends a considerable amount of time waiting for data from memory in its rendering loop. You might change the way the data is arranged so that more of it can be accessed through the CPU cache. What you are doing in this particular part of the game is low-level programming, even though we would not usually classify the game itself as systems software.
+मान लो कि आप एक गेम पर काम कर रहे हो और आपको पता चलता है कि उसका rendering loop, वो memory से डेटा मिलने का काफी देर से इंतज़ार कर रहा है। आप डेटा को memory में रखने का तरीका बदल सकते हैं, ताकि CPU cache से ज़्यादा डेटा लिया जा सके। इस स्थिति में आप गेम के जिस हिस्से को optimize कर रहे हैं, वहाँ Low-Level Programming से कर रहे हैं, भले ही गेम को आमतौर पर Systems Software नहीं माना जाता।
 
-Consider a database server or a [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization). Both provide services which other software can use. Large parts of these programs need not deal directly with the CPU instructions or hardware registers, but those parts are still being developed as part of a system.
+अब एक database server या [container runtime](https://en.wikipedia.org/wiki/OS-level_virtualization) को हि देखो। ये दोनों ऐसी सेवा प्रदान करते हैं जिनका इस्तेमाल दूसरे software कर सकते हैं। इनके कोड के कई हिस्सों को सीधे CPU instructions या hardware registers के साथ काम करने की ज़रूरत नहीं होती। फिर भी, ये एक ऐसे system का हिस्सा हैं जिस पर दूसरे software निर्भर करते हैं। इसलिए इन्हें Systems Programming के अंदर रखा जाता है।
 
-A kernel, device driver, or firmware that controls a device is a good example of where the two meet. Such software may manage resources on behalf of other programs while also interacting directly with the hardware.
+ये दोनो क्षेत्र का मिलन हमे Kernel, device drivers और किसी device को control करने वाला firmware जैसे उदाहरणो मे दिखता है । ऐसा software दूसरे programs के लिए resources manage करने के साथ-साथ सीधे hardware के साथ भी काम कर सकता है।
 
-It is quite possible, then, to write a few low-level routines in an otherwise high-level program. You don't need to choose one label for the entire project.
+इसलिए, यह बिल्कुल संभव है कि किसी High-Level Program के कुछ हिस्सों में Low-Level Code लिखा जाए। किसी पूरे project को इन दोनों में से सिर्फ एक category में रखना ज़रूरी नहीं है।
