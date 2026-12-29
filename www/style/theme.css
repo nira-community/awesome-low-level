@@ -15,7 +15,7 @@
     --shadow: rgba(0, 0, 0, 0.6);
     --white: #ffffff;
 
-    --font-sans: "Outfit", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-sans: "Outfit", "Noto Sans Tamil", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
     --fs-2xs: 0.75rem;

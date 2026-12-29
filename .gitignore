@@ -1,4 +1,5 @@
 .vscode/
+www/guide/
 www/data/creator-tags.json
 www/data/contributors.json
 www/data/repository-stats.json

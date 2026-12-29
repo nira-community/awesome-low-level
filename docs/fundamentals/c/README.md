@@ -1,19 +1,19 @@
 ### Why Learn C?
 
-Despite being over 50 years old, [C](https://en.wikipedia.org/wiki/C_(programming_language)) is still one of the languages you will come across quite regularly in low-level programming. It is also a reasonable language to start with when learning how software works at the machine level.
+[C](https://en.wikipedia.org/wiki/C_(programming_language)) has been around for more than 50 years, and you'll still see it wherever software needs to work closely with the machine. Its relatively small set of language features gives you room to pay attention to how data is represented, where it lives, and how the program uses it.
 
-Here are a few reasons why C is still important:
+Here are a few reasons you'll encounter C throughout the guide.
 
-- **C runs almost everywhere.** You'll find it in tiny [microcontrollers](https://en.wikipedia.org/wiki/Microcontroller), embedded devices, desktop apps, servers, and operating systems.
+- **It runs on many kinds of hardware.** You'll find C on tiny [microcontrollers](https://en.wikipedia.org/wiki/Microcontroller), in embedded devices, and on the desktops and servers running larger applications.
 
-- **C has low runtime overhead.** C does not require a [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)), and in most cases you explicitly ask for memory when you need it and release it when you are done. If you are working on hardware with little memory available, for instance, it is useful to be able to tell where these allocations happen in your program and how long the memory is being used.
+- **It gives you control over memory.** C doesn't require a [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)). When your code allocates memory dynamically, it decides when to release it. On a device with limited memory, you can see where that space goes and how long the program needs it.
 
-- **C has a widely supported [ABI](https://en.wikipedia.org/wiki/Application_binary_interface).** An application binary interface (ABI) specifies how compiled code interacts on a particular platform, including calling conventions, argument passing, return values, and data layout.
+- **It has a widely supported [ABI](https://en.wikipedia.org/wiki/Application_binary_interface).** The application binary interface specifies how compiled code on a platform passes arguments, returns results, and lays out data.
 
-  Many other languages can call functions from a C library by following the platform's C ABI. This is why you will often see a C interface even when the application which uses it is written in another language. Operating systems, for example, commonly expose C library wrappers for [system calls](https://en.wikipedia.org/wiki/System_call), allowing programs to access those services through a familiar interface.
+  Code written in another language can use a C library by following those same rules. Operating systems often provide C library wrappers for [system calls](https://en.wikipedia.org/wiki/System_call), giving programs a familiar way to use system services.
 
-- **C is flexible.** It doesn't enforce a particular programming style, so you can structure your code to suit the problem.
+- **It gives you room to organize code around the problem.** You can choose how to group your data and how to arrange the functions that operate on it.
 
-- **A lot of software is built on C.** Many programming languages, operating systems, databases, compilers, and developer tools are written in C or heavily influenced by it. Even Python, Ruby, PHP, and Perl run on implementations that are mostly written in C or C++.
+- **It shows up in software you already use.** Compilers, operating systems, databases, and developer tools are often written in C or influenced by it. Common implementations of Python, Ruby, PHP, and Perl are written largely in C or C++.
 
-  Many modern languages also borrow ideas and syntax from C. Learning it can help you see where those ideas came from and what's happening behind the scenes in Python, JavaScript, or Java.
+  You'll also recognize some of C's ideas and syntax in languages such as JavaScript and Java. Seeing where they came from can help you understand what those languages handle for you.

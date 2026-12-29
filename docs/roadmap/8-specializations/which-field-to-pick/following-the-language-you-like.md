@@ -1,5 +1,5 @@
 #### Following the Language You Like
 
-If there is a language you particularly enjoy programming in, you can also have a look at what types of software people tend to develop in that language. A language may provide certain features suited to a field, or it may simply have a large number of libraries and existing tools used in that field.
+If there's a language you enjoy, see what people use it to build. In some fields, a language is common because its features fit the work. In others, the libraries, tools, and existing projects are a good reason to use it.
 
-For instance, if you enjoy programming in C++, some areas you could look at are game engine development, graphics programming, audio systems programming and GPGPU and parallel computing. Try developing a small project using C++ in one of those areas and see whether it is the language you enjoy or whether the particular kind of work also interests you.
+If you like C++, for example, you might try something small in graphics, game engines, audio, or general-purpose GPU computing. The project will give you a feel for whether you enjoy the work as much as you enjoy using the language.

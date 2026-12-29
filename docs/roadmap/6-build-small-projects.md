@@ -1,14 +1,14 @@
 ## 6. Build Small Projects
 
-Once you have learned some C and become familiar with the basic data structures and algorithms, try writing a few programs yourself. This gives you a reason to use the different things you have been learning together, from reading a file and allocating memory to deciding how to store the data and what to do when something goes wrong.
+Once you can write small programs in C and use a few data structures, try a project that brings those ideas together. Reading a file, deciding how to store its contents, and handling errors all give you practice using them in the same program.
 
-Take a dynamic array as an example. A dynamic array can hold a certain number of elements in its current allocation, and when there is no more room, you have to allocate more memory. Do you allocate just enough space for the next element, or do you allocate a larger amount so that the next few insertions do not require another allocation? What happens if allocating the memory fails? When implementing the data structure yourself you will come across questions like these which may not have been apparent when you first read about it.
+Consider a dynamic array. When its allocation fills up, you could grow it just enough for the next item or reserve extra room for later insertions. What happens if the allocation fails? Working through that question yourself gives you a reason to think about what the array should do when it can't grow.
 
-The following are a few ideas for projects in C. Do not be too concerned with making a complete application at first. If you're writing a hex viewer, for example, get it to read a file and display the bytes before worrying about the graphical interface or the ability to edit the file.
+**Start with a version that does one useful thing.** A hex viewer can begin as a program that reads a file and prints its bytes. You can think about editing or a graphical interface once the basic version works.
 
-- **Hex viewer:** Read a file and print its bytes in hexadecimal. You'll practice working with files, understanding how bytes are represented, and formatting output.
-- **Dynamic array:** Build an array that grows when it runs out of space. You'll practice allocating memory, resizing the array, copying data, and freeing memory.
-- **Word counter:** Read a text file and count how often each word appears. You'll practice working with strings, hash tables, and handling empty or unusual inputs.
+- **Hex viewer.** Read a file and print its bytes in hexadecimal. This gives you practice with file I/O, byte representation, and output formatting.
+- **Dynamic array.** Make an array grow when it runs out of space. Work through how to allocate, resize, preserve the existing elements, and release the storage.
+- **Word counter.** Count how often each word occurs in a text file. Use the project to practice string handling and hash tables, and see what happens with empty or unusual inputs.
 
 **Resources**
 

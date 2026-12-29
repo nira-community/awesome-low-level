@@ -2,9 +2,9 @@
 
 <img width="150" alt="cpp_logo" src="https://github.com/user-attachments/assets/3ed8fce0-cc22-48ae-bde1-3d136f6f4ad1" />
 
-One of the reasons [C++](https://en.wikipedia.org/wiki/C%2B%2B) is so widely used in systems programming is that it provides features for working at a higher level of abstraction while retaining much of the low-level control available in C. For example, with classes and templates you have ways of organizing and reusing code which are not directly available in C. RAII lets you associate the lifetime of a resource with that of an object, so you do not have to explicitly write the code to release the resource at every place where you are done using it. You can still deal directly with the memory layout of your data and with the hardware when necessary.
+[C++](https://en.wikipedia.org/wiki/C%2B%2B) gives you ways to organize and reuse code while keeping the ability to work directly with memory. Classes and templates help structure larger programs. **RAII** ties a resource to an object so that, for example, a file handle can be closed when the object that owns it is destroyed. You can use these tools alongside code that needs to control how data is laid out or how it reaches the hardware.
 
-> Prefer resources that teach modern C++ (C++17, C++20, or C++23), including RAII, standard library containers, and clear resource ownership. Older code is still common, but its conventions may differ.
+> Look for material that teaches modern C++ (C++17, C++20, or C++23) and covers RAII, standard library containers, and ownership. You'll also encounter older code with its own conventions.
 
 **Resources**
 

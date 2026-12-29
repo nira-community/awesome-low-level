@@ -1,6 +1,6 @@
 #### Futhark
 
-Futhark is an ML-style functional programming language used for [high-performance parallel computing](https://en.wikipedia.org/wiki/Parallel_computing). If you are writing a program which performs many calculations on a GPU, rather than describing what each individual thread should do, you can express the calculation using parallel operations in Futhark. The compiler has backends for CUDA, HIP and OpenCL.
+Futhark is an ML-style functional language for [high-performance parallel computing](https://en.wikipedia.org/wiki/Parallel_computing). You express a calculation with **parallel operations**, and the compiler maps that work to the target. That can be useful if you're used to writing GPU code in terms of what each thread does. Futhark has backends for CUDA, HIP, and OpenCL.
 
 **Resources**
 

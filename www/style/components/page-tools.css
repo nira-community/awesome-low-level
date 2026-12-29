@@ -1,0 +1,33 @@
+.page-tools {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+}
+
+.back-to-top {
+    position: fixed;
+    z-index: 20;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: var(--ink);
+    background: var(--bg-raised);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px var(--shadow);
+    cursor: pointer;
+}
+
+.back-to-top:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.back-to-top svg {
+    width: 20px;
+    height: 20px;
+}

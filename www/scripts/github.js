@@ -24,7 +24,9 @@ export async function fetchReadme() {
 async function fetchMarkdownFrom(base, path) {
   const response = await fetch(new URL(path, base), { cache: "no-cache" });
   if (!response.ok) {
-    throw new Error(`Could not load ${path} (${response.status})`);
+    const error = new Error(`Could not load ${path} (${response.status})`);
+    error.status = response.status;
+    throw error;
   }
   if (response.headers.get("content-type")?.includes("text/html")) {
     throw new Error(`Expected Markdown for ${path}`);

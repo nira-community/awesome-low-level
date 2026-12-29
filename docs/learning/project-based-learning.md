@@ -1,20 +1,18 @@
 ### Project-Based Learning
 
-You might be able to follow a tutorial on how to implement a particular data structure and understand most of the code being shown. But if you were to close the tutorial and attempt to implement it yourself, you may find that there are quite a few things you are unsure about.
+A linked list can look straightforward while you're following a tutorial. Try putting the tutorial aside and writing one that lets you insert and remove nodes. Now you need to decide what information a node holds and handle cases such as removing the first element or starting with an empty list.
 
-When following a tutorial, many of the decisions regarding the implementation have already been made for you. You know what the next step is because the person writing the tutorial has worked it out beforehand. When writing your own program, you have to figure out these steps yourself.
+Those decisions are a large part of what you practice on your own projects. In a tutorial, the author has already chosen a representation and worked out the order in which to build things. Writing your own version gives you a chance to make those choices and see how they affect the rest of the program.
 
-If you have been learning about linked lists, try implementing one in C that allows you to insert and remove nodes. How are you going to represent each node? What happens when you remove the first node in the list? What if the list is empty? These are some of the things you will have to consider when coming up with your own implementation.
+Pick a project that gives you a reason to use what you've been studying. If you're trying to understand allocation, for example, you could build a small [memory allocator](https://en.wikipedia.org/wiki/Memory_management). When the project has a purpose you understand, it's easier to tell which parts you still need to learn.
 
-Similarly, if you want to understand how memory allocation works, you could attempt to write a simple [memory allocator](https://en.wikipedia.org/wiki/Memory_management). The idea is to choose a task for which you can make some of the decisions yourself.
+Try working through the design yourself and look up functions or concepts as you need them. Once you have something working, read another implementation and see why it makes different choices.
 
-Try to work out how to implement these things before looking at how other people have done them. There will naturally be functions and concepts which you are unfamiliar with, so it is perfectly fine to refer to documentation along the way. Once you have something working, you can look at other implementations and try to understand why they do certain things differently from yours.
+You can start a project while you're still partway through a course. An explanation of allocation may make more sense when you've just reached a place in your code where you need to allocate memory.
 
-Also, don't feel that you need to complete an entire course before you can start working on a project. You will often find yourself going back to certain parts of a course or reading documentation because of something you encountered while working on your program. A discussion of memory allocation can make a lot more sense when you have a particular reason to allocate memory in your own code.
+**Keep the first version small** enough that you have time to experiment with it. You can return to the implementation when you know more and see what you would change.
 
-Keep your initial projects relatively small so that you have time to understand and experiment with the implementation. It is perfectly reasonable to revisit an earlier implementation and improve it once you've learned a bit more about the subject.
-
-For example, if you are implementing a dynamic array, you could first get it working with a few elements and then see what happens when you keep adding elements to it. Does it still work when there are no elements or when it needs to resize several times? You may find problems with your implementation that weren't apparent when you initially tested it. Small exercises can be useful too if you just want to practice a particular concept without writing an entire project.
+If you're building a dynamic array, get it working with a few elements first. Then try adding enough elements to make it resize several times, or try it with an empty array. Small exercises like these are also a way to practice an individual concept on its own.
 
 **Resources**
 

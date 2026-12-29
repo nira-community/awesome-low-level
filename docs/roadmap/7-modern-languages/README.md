@@ -1,8 +1,8 @@
 ## Other Languages (Optional)
 
-Having learned how to do certain things in C, you may be interested in how other languages approach those same problems. Keep in mind that there is no requirement to learn another language simply because you have reached this point in the roadmap. If you are happy working in C, you can continue doing so. You may however come across languages which provide certain features you would like to use in your projects or which allow you to express some problems in a different way.
+Once you've solved a few problems in C, try expressing one of them in another language if you're curious about its approach. Some languages give you a different way to manage memory. Others have libraries or language features that fit a project you want to build. **This part of the roadmap is optional**, so you can also keep working in C.
 
-- [General-purpose systems languages](procedural-languages/README.md): languages used to build software such as games, tools, and system services.
-- [Functional and stack-based languages](non-procedural-languages/README.md): languages worth exploring for different approaches to programming.
+- [General-purpose systems languages](procedural-languages/README.md) are used for games, tools, and system services.
+- [Functional and stack-based languages](non-procedural-languages/README.md) give you other ways to express operations and organize programs.
 
-If you already know what kind of software you'd like to build, go straight to [specializations](../8-specializations/README.md). The field descriptions can help you decide which languages to learn.
+If you already know what you'd like to build, the [specializations](../8-specializations/README.md) describe the fields and the languages you might encounter in each one.

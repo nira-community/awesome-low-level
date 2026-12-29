@@ -9,6 +9,7 @@ on:
       - media/**
       - www/**
       - scripts/refresh-creator-tags.mjs
+      - scripts/build-translation-index.mjs
       - .github/workflows/deploy.yml
   schedule:
     - cron: "17 3 * * 1"
@@ -89,6 +90,7 @@ jobs:
           mkdir -p www/guide
           cp README.md www/guide/README.md
           cp -R docs www/guide/docs
+          node scripts/build-translation-index.mjs
 
       - name: Version metadata assets
         run: |

@@ -1,13 +1,13 @@
 ### Read What the Compiler Writes
 
-Once you have written and compiled a few C programs, come back to the [assembly example from earlier](README.md). It is worth looking at the output of the compiler for code which you already understand in C, as you can then see how the corresponding operations are expressed in assembly. Save the `add` function from the example in a file called `add.c` and try the following:
+Once you've compiled a few C programs, come back to the [earlier assembly example](README.md). Save its `add` function as `add.c` and run GCC with the command below. The function is small enough that you can follow the work from its source through to the assembly.
 
 ```bash
 gcc -S -O1 -masm=intel add.c -o add.s   # writes the assembly to add.s
 ```
 
-> The `-S` flag tells GCC to stop after generating assembly, while `-O1` enables optimization so the output is often shorter and easier to read than at `-O0`. The `-masm=intel` flag tells GCC to use Intel syntax for x86 assembly. That last flag only applies to x86; on an ARM or RISC-V machine, leave it out to see that architecture's own assembly.
+> `-S` stops the build after GCC writes the assembly. `-O1` turns on optimization and often gives you fewer instructions to read. **On x86**, `-masm=intel` selects Intel syntax. Leave that flag out on ARM or RISC-V to see assembly for that architecture.
 
-Another way to experiment with this is to use Compiler Explorer in your browser. You can enter the C source on one side and see the assembly output on the other. Try adjusting the optimization level or changing part of the function. You may find that a change in the C code makes very little difference to the instructions generated, or that the same C source produces quite different assembly with optimization enabled.
+You can also try this in Compiler Explorer. Put the C source in one pane and compare it with the generated assembly in the other. Change the function or choose a different optimization level and see what happens. Sometimes two versions of the C code produce the same instructions, while changing the optimization level can alter the output for the same source.
 
 - **[Compiler Explorer](https://godbolt.org/)**

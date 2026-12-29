@@ -1,28 +1,28 @@
 ## What Is Low-Level Programming?
 
 <p align="center">
-  <img width="4139" alt="Untitled-2026-08-25-2028" src="https://github.com/user-attachments/assets/8c9d045b-edb1-46d5-91dd-558e0dd53737" />
+  <img width="1800" alt="Stack" src="https://github.com/user-attachments/assets/16045354-e2ce-41f2-9e03-4bac5e952580" />
 </p>
 
-When you create a program, the CPU does not see your functions, loops and variables in the form in which you've written them. What it receives are instructions which it can execute. The diagram above illustrates the path from the actual hardware to the languages we use to program.
+The CPU executes instructions. When you write a function or a loop, other software has to express that work in a form the processor can run. The diagram above shows some of the layers between the code you write and the circuits that carry it out.
 
-The lowest layer represents the physical components and circuits of the CPU. [Machine code](https://en.wikipedia.org/wiki/Machine_code) is the binary representation of the instructions specified by the CPU's instruction set architecture (ISA). Assembly language allows us to represent these instructions in a readable form without manually writing their binary encodings.
+The processor's **instruction set architecture (ISA)** defines the instructions its circuits can execute. [Machine code](https://en.wikipedia.org/wiki/Machine_code) encodes those instructions in binary. Assembly gives them readable names so you can work with them directly.
 
-It is certainly not very practical to express every operation in terms of individual instructions. Higher-level languages allow us to express operations in a manner closer to the problem we are trying to solve. [Compilers](https://en.wikipedia.org/wiki/Compiler) translate the source into machine code or another representation, while [interpreters](<https://en.wikipedia.org/wiki/Interpreter_(computing)>) execute programs through a runtime environment. The further these facilities abstract us away from the machine instructions, the less of the underlying work we have to deal with ourselves.
+Most programs are easier to express in a language that lets you describe the work in larger steps. [Compilers](https://en.wikipedia.org/wiki/Compiler) translate source code into machine code or another representation. [Interpreters](<https://en.wikipedia.org/wiki/Interpreter_(computing)>) run programs through a runtime. These tools take care of much of the work of expressing your program in individual machine instructions.
 
-In [low-level programming](https://en.wikipedia.org/wiki/Low-level_programming_language), however, many of these details are of interest to us. You may be concerned with how data is stored in [memory](https://en.wikipedia.org/wiki/Computer_memory), how it is manipulated by the [CPU](https://en.wikipedia.org/wiki/Central_processing_unit) or how best to use the resources available on the hardware. That said, we do not necessarily want to remove all these abstractions, but to retain control over those aspects when required.
+In [low-level programming](https://en.wikipedia.org/wiki/Low-level_programming_language), the machine details can be part of the problem you're solving. You might need to understand how a value is laid out in [memory](https://en.wikipedia.org/wiki/Computer_memory), what the [CPU](https://en.wikipedia.org/wiki/Central_processing_unit) does to it, or how much time and memory the operation costs. You can still use abstractions and choose the places where you need direct control.
 
-Examples of languages that give you this kind of control include assembly and C. Modern languages like C++, Rust, Zig and Odin are also used in low-level and systems programming, albeit with varying degrees of safety, abstraction and control.
+You'll see assembly and C used for this work, alongside C++, Rust, Zig, and Odin. Each gives you different ways to manage what your program does at the machine level.
 
-> If you're new to programming, no need to worry about understanding every line of code in the examples below. For now, just notice that the two programs do the same thing and give you different amounts of control. You'll come back to these ideas after you learn the basics.
+> If you're just starting out, look at *what each example asks the programmer to specify*. The C syntax will make more sense once you've worked through the basics.
 
-Compare two ways of summing a sequence of numbers. In a [high-level language](https://en.wikipedia.org/wiki/High-level_programming_language) such as Python, the built-in `sum()` function handles the iteration and accumulation:
+Suppose you want to add up a sequence of numbers. In a [high-level language](https://en.wikipedia.org/wiki/High-level_programming_language) such as Python, the built-in `sum()` function goes through the sequence and adds the values for you.
 
 ```python
 total = sum(numbers)
 ```
 
-In C, you can express the iteration and accumulation explicitly, while also controlling the representation and layout of the input data:
+In C, you can write out the loop and choose how the input and the running total are represented.
 
 ```c
 int total = 0;
@@ -31,6 +31,6 @@ for (size_t i = 0; i < count; i++) {
 }
 ```
 
-Assuming each addition can be represented as an `int`, both of these examples produce the same sum. What differs is how much of the operation you are specifying in your own code. In C you have chosen the type used to hold the sum, how the elements of the array are accessed and the operation to perform on each of them. With Python much of this is handled by the `sum()` function. If all you need is the sum, this is convenient, but if you are investigating how much memory the calculation uses or why it takes a certain amount of time, you may want to deal with some of those details yourself.
+Both examples calculate the same sum as long as the values and intermediate results fit in a C `int`. The C example makes the steps visible. It tells you which type holds the total, which array element gets read each time, and how the total is updated. Those details matter if you're investigating the cost of the calculation.
 
-> Low-level programming is important in areas like performance, efficiency, and controlling hardware. Examples include operating systems, embedded systems, firmware, device drivers, compilers, game engines, graphics, networking, audio, and other software that requires a lot of control over memory, hardware, and how the system functions.
+> You'll see this kind of work in operating systems, firmware, drivers, compilers, and parts of game engines, graphics, networking, and audio software.

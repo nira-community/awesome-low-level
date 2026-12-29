@@ -1,12 +1,12 @@
 #### Think Beyond Objects
 
-If you have mostly written programs using [object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming), you may be accustomed to thinking about a problem in terms of objects. In low-level programming there are other aspects of the implementation which you will often need to consider. How is the data arranged in memory? How long does the data need to live? What happens to it as you go through the program's [control flow](https://en.wikipedia.org/wiki/Control_flow)? Depending on the problem, there may be other ways of structuring the program that make these things easier to deal with, as well as making the cost of an abstraction easier to understand.
+If you mostly use [object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming), you're probably used to asking which object should own a piece of behavior. In low-level programming, you'll also spend time asking how the data is laid out, how long it needs to live, and what happens to it as the program runs through its [control flow](https://en.wikipedia.org/wiki/Control_flow).
 
-Depending on the problem, you may use [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [functional](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) programming techniques instead.
+Depending on the problem, organizing your code around [procedural](https://en.wikipedia.org/wiki/Procedural_programming), [functional](https://en.wikipedia.org/wiki/Functional_programming), or [data-oriented](https://en.wikipedia.org/wiki/Data-driven_programming) techniques can make those details easier to see.
 
-Here's the same task written in an object-oriented style in Java and a procedural style in C.
+Both examples below take 20 points off a player's health. The Java example uses a method, and the C example uses a function that takes the player's address.
 
-**Java:**
+**Java**
 
 ```java
 class Player {
@@ -23,7 +23,7 @@ player.health = 100;
 player.takeDamage(20);
 ```
 
-**C:**
+**C**
 
 ```c
 struct Player {
@@ -43,12 +43,12 @@ int main(void) {
 }
 ```
 
-> **Why is C written this way?** C doesn't have any classes or methods. A [`struct`](https://en.wikipedia.org/wiki/Struct_(C_programming_language)) groups data, and behavior lives in plain functions that are kept separate from that data.
+> C groups the player's data in a [`struct`](https://en.wikipedia.org/wiki/Struct_(C_programming_language)) and puts the operation in a plain function. When `main` passes `&player`, it gives `take_damage` the address of that struct.
 >
-> Notice that `take_damage` receives `&player`, the address of the struct. C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value), so without the pointer, the function would only get a copy, and the original `health` would stay untouched.
+> C passes arguments [by value](https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_value). The function receives *a copy of the address*, which still points to the original player.
 
-By passing a pointer to the function, we are able to modify the structure that exists in `main` rather than a separate copy of it. There is also something useful about having the operation separate from the data in this example. The arguments of the function show what data it operates on, and whether we need to give it a copy of that data or access to the original object. With larger amounts of data, such decisions can be important both for the behavior and the performance of the program.
+The function signature shows what kind of data the operation works on and whether the caller supplies a value or an address. When a program moves or modifies larger amounts of data, that choice can affect both its behavior and how much work it has to do.
 
-> OOP isn't necessarily bad or something to avoid. It's used a lot in C++, especially in game development, graphics, simulations, and large software projects. Just don't think it's the answer to every problem.
+> Object-oriented code is common in C++ projects, including games, graphics applications, and simulations. Choose the style that makes the data and the operation easiest to work with.
 
-You don't have to start from scratch. Just focus on the computer concepts and fundamentals you haven't seen yet. Once you're comfortable with memory, data representation, and program flow, you can check out other programming styles and see where each one makes sense.
+As you get comfortable with memory, data representation, and program flow, try expressing a familiar problem in another style. It's easier to see what each approach gives you when you already understand the task.

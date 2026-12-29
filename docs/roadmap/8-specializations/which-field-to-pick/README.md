@@ -1,7 +1,7 @@
 ### Choosing a Field
 
-If you are rather new to low-level programming, knowing which field you would like to go into may be difficult, as quite a few of the fields make use of the same languages and concepts. There is no need to commit yourself to a particular area of work at this stage. The following are some things you can take into consideration when deciding what to explore.
+When you're starting out, a few fields may look much the same because they share languages and concepts. **A small project** can give you a better idea of what you enjoy doing. Consider what you like to build, which languages you enjoy using, and how close to the hardware you'd like to work.
 
-- [Programming languages](following-the-language-you-like.md): explore fields where the languages you enjoy are commonly used.
-- [Working directly with hardware](following-how-close-you-want-to-be-to-hardware.md): consider whether you'd prefer working with hardware registers and peripherals or developing software using operating system interfaces.
-- [Projects and interests](following-your-interests.md): explore a field by building a small project that interests you.
+- [Programming languages](following-the-language-you-like.md) can lead you to fields where the tools you already enjoy are widely used.
+- [Working directly with hardware](following-how-close-you-want-to-be-to-hardware.md) explains how people work with devices or the software interfaces that expose them.
+- [Projects and interests](following-your-interests.md) suggests starting with one part of a project you've been thinking about.

@@ -20,6 +20,11 @@ export function translatedPath(path, language) {
 }
 
 const tamil = {
+  "Back to top": "மேலே செல்ல",
+  "Edit this page": "இந்தப் பக்கத்தைத் திருத்த",
+  "Image preview": "படத்தின் முன்னோட்டம்",
+  "View image full screen": "படத்தை முழுத் திரையில் பார்க்க",
+  "Close image preview": "படத்தின் முன்னோட்டத்தை மூடவும்",
   "Contents": "உள்ளடக்கம்",
   "Breadcrumb": "பக்கத்தின் பாதை",
   "Section navigation": "பக்க வழிகாட்டி",
@@ -64,45 +69,46 @@ const tamil = {
   "Could not copy code. Select the code to copy it manually.": "Code-ஐ copy செய்ய முடியவில்லை. நீங்களே தேர்ந்தெடுத்து copy செய்யுங்கள்.",
 };
 
-
 const hindi = {
-  "Contents": "विषय-सूची",
-  "Breadcrumb": "पेज का रास्ता ",
-  "Section navigation": "सेक्शन नेविगेशन",
+  "Back to top": "ऊपर जाएँ",
+  "Edit this page": "इस पृष्ठ को संपादित करें",
+  "Image preview": "चित्र का पूर्वावलोकन",
+  "View image full screen": "चित्र को पूरी स्क्रीन पर देखें",
+  "Close image preview": "चित्र का पूर्वावलोकन बंद करें",
+  "Contents": "विषय सूची",
+  "Breadcrumb": "पृष्ठ का पथ",
+  "Section navigation": "पृष्ठ नेविगेशन",
   "expand all": "सभी खोलें",
-  "collapse all": "सभी बंद करें",
+  "collapse all": "सभी समेटें",
   "hide": "छिपाएँ",
   "show": "दिखाएँ",
-  "Community": "community",
+  "Community": "कम्युनिटी",
   "Join the Discord": "Discord से जुड़ें",
   "Star on GitHub": "GitHub पर Star दें",
-  "Source on GitHub": "GitHub पर Source देखें",
-  "Contributors": "योगदान कर्ता",
+  "Source on GitHub": "GitHub पर सोर्स",
+  "Contributors": "योगदानकर्ता",
   "Suggest a resource": "Resource सुझाएँ",
   "Add a resource": "Resource जोड़ें",
-  "Last updated": "आखिरी बार अपडेट किया गया",
+  "Last updated": "आखिरी अपडेट",
   "history": "इतिहास",
-  "Previous": "पिछला पेज",
-  "Next": "अगला पेज",
+  "Previous": "पिछला पृष्ठ",
+  "Next": "अगला पृष्ठ",
   "Loading guide.": "गाइड लोड हो रही है...",
   "Loading…": "लोड हो रहा है...",
-  "No preview available.": "Preview उपलब्ध नहीं है।",
-  "Loading section.": "सेक्शन लोड हो रहा है...",
+  "No preview available.": "प्रीव्यू उपलब्ध नहीं है।",
+  "Loading section.": "पृष्ठ लोड हो रहा है...",
   "Couldn't load the guide right now.": "अभी गाइड लोड नहीं हो सकी।",
-  "Couldn't load this section right now.": "अभी यह सेक्शन लोड नहीं हो सका।",
+  "Couldn't load this section right now.": "अभी यह पृष्ठ लोड नहीं हो सका।",
   "Try again": "फिर से कोशिश करें",
-  "Translation unavailable. Showing the English version.": "इस पेज का हिंदी अनुवाद पे अभी काम चल रहा है । अभी अंग्रेज़ी संस्करण दिखाया जा रहा है।",
-  "stars": "stars",
-  "forks": "forks",
-  "watching": "watching",
-  "all": "सभी",
-  "View contributors": "योगदान-कर्ताओं को देखें",
+  "Translation unavailable. Showing the English version.": "इस पृष्ठ का हिन्दी अनुवाद अभी उपलब्ध नहीं है। अंग्रेज़ी संस्करण दिखाया जा रहा है।",
+  "stars": "stars", "forks": "forks", "watching": "watching",
+  "all": "सभी", "View contributors": "योगदानकर्ता देखें",
   "Search creators": "Creators खोजें",
   "Name or topic": "नाम या विषय",
-  "Filter by wiki tag": "Wiki tag के अनुसार फ़िल्टर करें",
-  "All wiki tags": "सभी Wiki tags",
-  "No creators match your search.": "आपकी search से मेल खाने वाले creators नहीं मिले।",
-  "YouTube creator information is unavailable.": "YouTube creator की जानकारी उपलब्ध नहीं है।",
+  "Filter by wiki tag": "विषय के अनुसार फ़िल्टर करें",
+  "All wiki tags": "सभी विषय",
+  "No creators match your search.": "आपकी खोज से कोई creator नहीं मिला।",
+  "YouTube creator information is unavailable.": "YouTube creators की जानकारी उपलब्ध नहीं है।",
   "Some channels could not be loaded from YouTube.": "कुछ YouTube channels लोड नहीं हो सके।",
   "Learn more": "और जानें",
   "Show less": "कम दिखाएँ",
@@ -110,13 +116,12 @@ const hindi = {
   "Copied!": "कॉपी हो गया!",
   "Code copied to clipboard.": "Code clipboard में कॉपी हो गया।",
   "Copy failed. Try again.": "कॉपी नहीं हो सका। फिर से कोशिश करें।",
-  "Could not copy code. Select the code to copy it manually.": "Code कॉपी नहीं हो सका। इसे manual रूप से कॉपी करने के लिए चुनें।",
+  "Could not copy code. Select the code to copy it manually.": "Code कॉपी नहीं हो सका। उसे चुनकर स्वयं कॉपी करें।",
 };
 
+const dictionaries = { ta: tamil, hi: hindi };
 
 export function translateUi(language, text) {
-  if (language === "ta") return tamil[text] ?? text;
-  if (language === "hi") return hindi[text] ?? text;
-  return text;
+  return dictionaries[language]?.[text] ?? text;
 }
 

@@ -1,12 +1,12 @@
 ### Low-Level Programming vs Systems Programming
 
-You will often see the terms low-level programming and systems programming being used interchangeably. This is mainly because much of systems software is written in low-level languages, although the two terms do not necessarily refer to the same thing.
+You'll often hear the terms low-level programming and systems programming used together. A kernel provides services to other programs, and parts of it need to work directly with hardware. Those two responsibilities show why the terms overlap.
 
-When we talk about **low-level programming**, we are generally concerned with how a program works at the machine level. For example, when working with an array of data, you might be interested in how the elements are laid out in memory, how much space they occupy, or how the CPU accesses them. You may also be working with registers, instructions and pointers directly. These are things that higher-level languages often allow you to deal with at a greater level of abstraction.
+When we talk about **low-level programming**, we're often talking about decisions that affect what the machine does. You might look at how much space an array takes up, how the CPU accesses its elements, or which registers and instructions a routine uses.
 
-**[Systems programming](https://en.wikipedia.org/wiki/Systems_programming)** refers to the development of software which other software relies on. Operating systems, compilers, device drivers, databases, [runtimes](https://en.wikipedia.org/wiki/Runtime_system), networking software and servers are some examples of this.
+**[Systems programming](https://en.wikipedia.org/wiki/Systems_programming)** concerns software that other software relies on. Operating systems, compilers, device drivers, databases, [runtimes](https://en.wikipedia.org/wiki/Runtime_system), and network services all provide some kind of foundation for other programs.
 
-Now, just because you are writing systems software does not mean that every part of your program needs to be written at a low level. A server, for example, can be written in Go without having to manually manage its memory, and it would still fall under systems programming. Similarly, you can do low-level programming when optimizing parts of an application which is not necessarily systems software.
+Systems software can also be written at a higher level. A server built in Go still provides a service to other programs even when the runtime manages its memory. Within an application, a programmer can do low-level work by changing the way its data is laid out.
 
 **Resources**
 

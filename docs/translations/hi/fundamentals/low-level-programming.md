@@ -1,7 +1,7 @@
 ## Low-Level Programming क्या है ? 
 
 <p align="center">
-  <img width="4139" alt="Untitled-2026-08-25-2028" src="https://github.com/user-attachments/assets/8c9d045b-edb1-46d5-91dd-558e0dd53737" />
+  <img width="1800" alt="Stack" src="https://github.com/user-attachments/assets/16045354-e2ce-41f2-9e03-4bac5e952580" />
 </p>
 
 जब आप कोई प्रोग्राम लिखते हैं, तो उसमें आपको functions, loops और variables दिखाई देते हैं, जो अक्षरों (letters), संख्याओं (numbers) और symbols से बने होते हैं। लेकिन आपका कंप्यूटर किसी प्रोग्राम को इस तरह नहीं देख सकता । वो प्रोग्राम को ऐसी instructions के रूप में समझता है, जिन्हें वह हार्डवेयर पर execute कर सके।

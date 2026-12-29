@@ -1,13 +1,13 @@
 ## Getting Started
 
-What you should study before getting into low-level programming depends somewhat on your experience with programming. Someone who has been writing applications for a few years will probably not need the same introductory material as someone who has never written a program. The roadmap in this wiki covers the fundamentals and provides resources for each of them, some of which deal with much the same material. You do not need to go through every resource.
+Where you begin depends on what you've already done. If you've been writing applications for a few years, you can move through the introductory material quickly. If you've never written a program, give yourself time to get comfortable with the basics. The roadmap offers several resources for some topics, so you can pick an explanation that works for you.
 
-If you're new to the subject, start with [What Is Low-Level Programming?](../fundamentals/low-level-programming.md) and [Low-Level Programming vs Systems Programming](../fundamentals/low-level-vs-systems/README.md). These will give you some context for what you'll be learning and why the same concepts appear in so many different fields.
+If low-level programming itself is new to you, start with [What Is Low-Level Programming?](../fundamentals/low-level-programming.md) and [Low-Level Programming vs Systems Programming](../fundamentals/low-level-vs-systems/README.md). They explain what you'll be learning and where those ideas show up in practice.
 
-Start with the section which best describes your experience with programming so far:
+Pick the starting point that fits your experience.
 
-- **[New to programming](beginners/README.md):** start from the very basics.
-- **[Already know how to program](experienced-programmers/README.md):** skip the beginner material and learn what C and low-level programming offer.
-- **[Have some low-level experience](low-level-experience.md):** jump straight to the topics you're missing.
+- **[New to programming](beginners/README.md)** takes you through the basics.
+- **[Already know how to program](experienced-programmers/README.md)** introduces the parts of C and low-level programming you may be new to.
+- **[Have some low-level experience](low-level-experience.md)** helps you find gaps in what you already know.
 
-Once you have a starting point in mind, work through the [roadmap](../roadmap/README.md), skipping subjects you already know well enough to use. Knowing which field you'd like to work in can be helpful even at this early stage: have a look at the [specializations](../roadmap/8-specializations/README.md) to see what each involves. The section on [other languages](../roadmap/7-modern-languages/README.md) is also there should a project give you a reason to look beyond C.
+From there, use the [roadmap](../roadmap/README.md) to find the subjects you still need to learn. If you already have something in mind to build, the [specializations](../roadmap/8-specializations/README.md) can help you see which subjects deserve more of your attention. You can also look at [other languages](../roadmap/7-modern-languages/README.md) when a project gives you a reason to explore beyond C.

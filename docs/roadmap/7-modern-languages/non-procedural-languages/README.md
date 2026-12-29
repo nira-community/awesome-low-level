@@ -1,5 +1,5 @@
 ### Functional and Stack-Based Languages
 
-The languages in the previous section allow you to express operations in a procedural manner similar to what you have been learning in C. There are other languages worth looking at which approach programming somewhat differently. Ante, Carp and Futhark draw on ideas from functional programming, while Forth is an example of [stack-based programming](https://en.wikipedia.org/wiki/Stack-oriented_programming).
+The previous section covers languages where you can use a procedural style much as you would in C. Ante, Carp, and Futhark draw on **functional programming**. Forth takes a [stack-based approach](https://en.wikipedia.org/wiki/Stack-oriented_programming), where operations take values from a stack and put results back on it.
 
-If you are curious about one of these languages, try writing a program in it which you have previously implemented in C. The problem itself will already be familiar to you, so you can spend your time seeing how the concepts in the other language are used to express it. None of these languages are required in order to complete the roadmap.
+If one of them interests you, try writing a program you've already implemented in C. With a familiar problem, you can spend your time seeing how the new language expresses it.
