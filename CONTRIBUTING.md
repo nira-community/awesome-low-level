@@ -10,8 +10,8 @@ Corrections, clearer explanations, useful resources and website improvements are
 On the website, select the pencil beside a heading to edit the Markdown up to the next heading. Check the file path, especially when a translation falls back to English.
 
 1. Write your edit and review **Preview** and **Changes**. Drafts stay in your browser when local storage is available.
-2. If sign-in is available, select **Sign in** to send the original section and draft to the editor service. Authorize the repository host, review the account, file and changes, then select **Create pull request**. This creates a fork if needed and commits your change to a new branch.
-3. To submit manually, select **Copy section** and open the source file using the link beside it. Check for newer edits, replace only the matching section including its heading, and submit a pull request on the repository host.
+2. If sign-in is available, select **Propose changes** to send the original section and draft to the editor service. Authorize the repository host, review the account, file and changes, then select **Create pull request**. This creates a fork if needed and commits your change to a new branch.
+3. When sign-in is unavailable, copy the Markdown and select the file path at the top of the editor. Check for newer edits, replace only the matching section including its heading, and submit a pull request on the repository host.
 
 Once you have verified your pull request, you can discard the local draft. A maintainer reviews the proposal before it appears in the guide.
 

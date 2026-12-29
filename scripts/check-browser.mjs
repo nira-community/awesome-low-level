@@ -156,8 +156,18 @@ try {
   assert.equal(await page.locator("#draftOutput script").count(), 0);
   await page.click("#changesTab");
   assert((await page.locator("#draftOutput .added").count()) > 0);
-  await page.click("#copyDraft");
-  assert.equal(await page.evaluate(() => window.copied), revision);
+  const panes = await page.locator("#editor").evaluate((el) => {
+    const left = el.querySelector("#draft").getBoundingClientRect(),
+      right = el.querySelector("#draftOutput").getBoundingClientRect();
+    return (
+      left.height > innerHeight * 0.6 &&
+      left.height === right.height &&
+      left.top === right.top &&
+      el.scrollHeight <= el.clientHeight + 1 &&
+      getComputedStyle(el).borderRadius === "0px"
+    );
+  });
+  assert(panes, "Aligned, square editor panes");
   await page.keyboard.press("Escape");
   await page.reload();
   await ready();
@@ -188,8 +198,8 @@ try {
   const child = page.locator("#content > [data-source-path]").nth(1);
   await child.locator(".edit-section").click();
   assert.equal(
-    await page.locator("#openSource").getAttribute("href"),
-    repository.editBase + (await child.getAttribute("data-source-path")),
+    await page.locator("#proposal [name=path]").inputValue(),
+    await child.getAttribute("data-source-path"),
   );
   await page.keyboard.press("Escape");
   const outline = page.locator(".article-nav details");
@@ -314,6 +324,11 @@ try {
     await page.waitForSelector("#wiki-home-title");
     await page.click("#wiki-home-title .edit-section");
     assert(!(await draft.inputValue()).includes("## Table of Contents"));
+    await page.click("#previewTab");
+    assert(await page.isVisible("#draftOutput"));
+    assert(!(await draft.isVisible()));
+    await page.click("#writeTab");
+    assert(await draft.isVisible());
     assert(
       await page
         .locator("#editor")
@@ -368,8 +383,8 @@ try {
       if (id === "how-to-refer-") {
         await title.locator(".edit-section").click();
         assert.equal(
-          await page.locator("#openSource").getAttribute("href"),
-          repository.editBase + source,
+          await page.locator("#proposal [name=path]").inputValue(),
+          source,
         );
         await page.keyboard.press("Escape");
       }

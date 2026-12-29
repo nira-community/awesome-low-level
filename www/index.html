@@ -70,43 +70,39 @@
     <div id="progress" hidden aria-hidden="true"></div>
     <dialog class="reader-dialog editor" id="editor" aria-labelledby="editorTitle">
         <div class="dialog-head">
-            <h2 id="editorTitle"></h2>
+            <div class="editor-heading">
+                <h2 id="editorTitle"></h2>
+                <a class="editor-path" target="_blank" rel="noopener"></a>
+            </div>
+            <a id="writingGuide" target="_blank" rel="noopener" data-text="Writing guidelines"></a>
             <button class="close-dialog" data-label="Close">×</button>
         </div>
-        <div class="editor-path"></div>
-        <div class="editor-actions">
-            <button data-format="**" data-label="Bold"><b>B</b></button>
-            <button data-format="*" data-label="Italic"><i>I</i></button>
-            <button data-format="&#96;" data-label="Inline code">&lt;/&gt;</button>
-            <button data-format="[" data-label="Link">↗</button>
-            <a id="writingGuide" target="_blank" rel="noopener" data-text="Writing guidelines"></a>
-        </div>
         <div class="editor-panes">
-            <div>
+            <div class="editor-format">
                 <label for="draft">Markdown</label>
-                <textarea id="draft" spellcheck="true"></textarea>
+                <button data-format="**" data-label="Bold"><b>B</b></button>
+                <button data-format="*" data-label="Italic"><i>I</i></button>
+                <button data-format="&#96;" data-label="Inline code">&lt;/&gt;</button>
+                <button data-format="[" data-label="Link">↗</button>
             </div>
-            <div>
-                <div class="editor-actions">
-                    <button id="previewTab" data-text="Preview" aria-pressed="true"></button>
-                    <button id="changesTab" data-text="Changes" aria-pressed="false"></button>
-                </div>
-                <div id="draftOutput" tabindex="0" class="content"></div>
+            <div class="editor-views">
+                <button id="writeTab" data-text="Write" aria-pressed="false"></button>
+                <button id="previewTab" data-text="Preview" aria-pressed="true"></button>
+                <button id="changesTab" data-text="Changes" aria-pressed="false"></button>
             </div>
+            <textarea id="draft" spellcheck="true" data-label="Markdown"></textarea>
+            <div id="draftOutput" tabindex="0" class="content"></div>
         </div>
-        <p id="draftStatus" role="status"></p>
-        <form id="proposal" hidden method="post" target="_blank" rel="noopener">
-            <input type="hidden" name="path">
-            <input type="hidden" name="index">
-            <input type="hidden" name="original">
-            <input type="hidden" name="draft">
-            <button id="proposeEdit" disabled></button>
-        </form>
-        <p data-text="Copy your section, open the file and replace only the matching section. Review the changes and submit a pull request there."></p>
-        <div class="editor-actions">
+        <div class="editor-footer">
+            <p id="draftStatus" role="status"></p>
             <button id="discardDraft" data-text="Discard draft"></button>
-            <button id="copyDraft" data-text="Copy section"></button>
-            <a id="openSource" target="_blank" rel="noopener"></a>
+            <form id="proposal" hidden method="post" target="_blank" rel="noopener">
+                <input type="hidden" name="path">
+                <input type="hidden" name="index">
+                <input type="hidden" name="original">
+                <input type="hidden" name="draft">
+                <button id="proposeEdit" disabled></button>
+            </form>
         </div>
     </dialog>
     <dialog class="reader-dialog" id="searchDialog" aria-labelledby="searchTitle">

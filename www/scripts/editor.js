@@ -1,7 +1,6 @@
 /* global marked */
 import { HEADING_SELECTOR, repository } from "./config.js";
 import { renderMarkdown, sourceMarkdown } from "./markdown.js";
-import { copyCode } from "./code-copy.js";
 import { sections, changedLines } from "./edit-section.js";
 
 export function initEditor(t) {
@@ -15,7 +14,8 @@ export function initEditor(t) {
   const discard = find("#discardDraft");
   const form = find("#proposal");
   const propose = find("#proposeEdit");
-  propose.textContent = t("Sign in with {host} to propose changes", {
+  propose.textContent = t("Propose changes");
+  propose.title = t("Sign in with {host} to propose changes", {
     host: repository.host,
   });
   form.onsubmit = (event) => {
@@ -29,11 +29,8 @@ export function initEditor(t) {
       field.value.trimEnd() === original ||
       stale !== null;
   }
-  const sourceLink = find("#openSource");
-  const host = { host: repository.host };
   find("#writingGuide").href =
     repository.fileBase + "CONTRIBUTING.md#writing-guidelines";
-  sourceLink.textContent = t("Open in {host}", host);
   let key, original, stale, timer;
   const memory = new Map();
   const controls = new WeakMap();
@@ -70,14 +67,20 @@ export function initEditor(t) {
       output.replaceChildren(...rendered.childNodes);
     }
   }
-  function view(diff) {
-    changes.setAttribute("aria-pressed", String(diff));
-    preview.setAttribute("aria-pressed", String(!diff));
+  const write = find("#writeTab");
+  const narrow = matchMedia("(max-width: 760px)");
+  function view(active) {
+    for (const tab of [write, preview, changes])
+      tab.setAttribute("aria-pressed", String(active === tab));
+    if (active === write) return field.focus({ preventScroll: true });
     render();
     output.scrollTop = 0;
   }
-  preview.onclick = () => view(false);
-  changes.onclick = () => view(true);
+  for (const tab of [write, preview, changes]) tab.onclick = () => view(tab);
+  narrow.addEventListener("change", () => {
+    if (dialog.open && write.getAttribute("aria-pressed") === "true")
+      view(preview);
+  });
 
   function save() {
     const dirty = field.value !== original;
@@ -113,17 +116,6 @@ export function initEditor(t) {
     save();
     render();
     field.focus();
-  };
-  find("#copyDraft").onclick = async () => {
-    const active = key;
-    try {
-      await copyCode(field.value);
-      if (active === key) status.textContent = t("Section copied");
-    } catch {
-      field.focus();
-      field.select();
-      status.textContent = t("Copy the selected text manually.");
-    }
   };
   for (const button of dialog.querySelectorAll("[data-format]")) {
     button.onclick = () => {
@@ -177,10 +169,12 @@ export function initEditor(t) {
           : "";
     find("#editorTitle").textContent = t("Edit {heading}", { heading: title });
     find(".editor-path").textContent = path;
-    sourceLink.href = repository.editBase + path;
-    view(stale !== null);
+    if (form.hidden) find(".editor-path").href = repository.editBase + path;
     dialog.showModal();
-    field.focus({ preventScroll: true });
+    const active = stale !== null ? changes : narrow.matches ? write : preview;
+    view(active);
+    if (narrow.matches && active === changes) changes.focus();
+    else field.focus({ preventScroll: true });
     field.setSelectionRange(0, 0);
     field.scrollTop = 0;
   }

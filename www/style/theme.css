@@ -30,7 +30,7 @@
 
     --page-w: 960px;
     --gutter: 56px;
-    --radius: 4px;
+    --radius: 0;
 
     --hl-keyword: #82aaff;
     --hl-string: #98c379;

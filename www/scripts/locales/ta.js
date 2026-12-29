@@ -14,16 +14,12 @@ export default {
   "Draft restored": "வரைவு மீட்டெடுக்கப்பட்டது",
   "Discard draft": "வரைவை நீக்கு",
   "Discard this draft?": "இந்த வரைவை நீக்கவா?",
-  "Copy section": "பகுதியை நகலெடு",
-  "Section copied": "பகுதி நகலெடுக்கப்பட்டது",
-  "Open in {host}": "{host} தளத்தில் திற",
+  Write: "எழுது",
+  "Propose changes": "மாற்றங்களைப் பரிந்துரை",
   "Storage unavailable. Copy your draft before leaving.":
     "சேமிக்க முடியவில்லை. வெளியேறும் முன் வரைவை நகலெடுக்கவும்.",
-  "Copy the selected text manually.": "தேர்ந்தெடுத்த உரையை நீங்களே நகலெடுக்கவும்.",
   "Source changed since your last draft. Check Changes before copying.":
     "வரைவைச் சேமித்த பின் மூலக் கோப்பு மாறியுள்ளது. நகலெடுக்கும் முன் மாற்றங்களைப் பார்க்கவும்.",
-  "Copy your section, open the file and replace only the matching section. Review the changes and submit a pull request there.":
-    "பகுதியை நகலெடுத்து, கோப்பில் அதே பகுதியை மட்டும் மாற்றவும். மாற்றங்களைச் சரிபார்த்து அங்கேயே புல் ரிக்வெஸ்ட் அனுப்பவும்.",
   Search: "தேடல்",
   "Search and bookmarks": "தேடலும் சேமித்த பக்கங்களும்",
   "Reading settings": "வாசிப்பு அமைப்புகள்",

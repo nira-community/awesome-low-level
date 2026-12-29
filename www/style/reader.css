@@ -75,7 +75,7 @@
     max-height: 88dvh;
     padding: 20px;
     border: 1px solid var(--line-strong);
-    border-radius: 10px;
+    border-radius: var(--radius);
     box-shadow: 0 18px 56px var(--shadow);
 }
 .reader-dialog::backdrop { background: rgb(0 0 0 / 60%); }
