@@ -1,7 +1,7 @@
 import { addArticleNavigation, reserveOutline } from "./article-nav.js";
 import { initReader } from "./reader.js";
 import { initEditor } from "./editor.js";
-import { REPO } from "./config.js";
+import { pageTitle } from "./config.js";
 import { addCodeCopyButtons } from "./code-copy.js";
 import { createWikiPreview } from "./wiki-preview.js";
 import { createImagePreview } from "./image-preview.js";
@@ -79,7 +79,7 @@ export function initRouter({
   }
 
   function renderHome(heading) {
-    document.title = REPO.name;
+    document.title = pageTitle();
     dom.crumbs.hidden = true;
     dom.pager.hidden = true;
     dom.community.hidden = false;
@@ -101,7 +101,7 @@ export function initRouter({
   }
 
   async function renderSection(item, request, heading) {
-    document.title = `${item.text} · ${REPO.name}`;
+    document.title = pageTitle(item.text);
     dom.community.hidden = true;
 
     showNavigation(dom, item, t);

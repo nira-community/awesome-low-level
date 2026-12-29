@@ -1,4 +1,4 @@
-# Awesome Low Level Website
+# Nira Wiki
 
 The website renders the Markdown pages in [docs/](../docs/) and builds its navigation from the [guide’s table of contents](../README.md#table-of-contents). It uses HTML, CSS and JavaScript and runs on GitHub Pages.
 

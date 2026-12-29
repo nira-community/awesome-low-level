@@ -11,10 +11,6 @@
 
 /* phone */
 @media (max-width: 480px) {
-    .brand-tag {
-        display: none;
-    }
-
     .topbar-inner,
     .topbar-actions {
         gap: 8px;

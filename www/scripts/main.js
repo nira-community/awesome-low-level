@@ -1,4 +1,4 @@
-import { REPO, repository } from "./config.js";
+import { repository } from "./config.js";
 import { escapeHtml } from "./dom-utils.js";
 import { fetchReadme, getContentBase } from "./data.js";
 import { parseReadme } from "./markdown.js";
@@ -98,7 +98,6 @@ async function loadReadme() {
 }
 
 window.history.scrollRestoration = "manual";
-document.title = REPO.name;
 initBackToTop(getElement("backToTop"), t);
 initLanguage(dom, language, t);
 const placeUpdated = initCommunity(dom, language, t);

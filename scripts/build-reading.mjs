@@ -5,7 +5,7 @@ import { LANGUAGES, translatedPath } from "../www/scripts/i18n.js";
 import { routeIdFor } from "../www/scripts/toc.js";
 import { plainText } from "../www/scripts/search.js";
 import { escapeHtml } from "../www/scripts/dom-utils.js";
-import { REPO } from "../www/scripts/config.js";
+import { pageTitle } from "../www/scripts/config.js";
 
 async function optional(file) {
   try {
@@ -25,6 +25,7 @@ export function guideRoutes(readme) {
       token.type === "heading" &&
       token.text.toLowerCase() === "table of contents",
   );
+  if (index < 0) throw new Error("Missing table of contents heading");
   const list = tokens.slice(index + 1).find((token) => token.type === "list");
   if (!list) throw new Error("No guide navigation");
   marked.walkTokens([list], (token) => {
@@ -47,7 +48,7 @@ async function writePreview(root, language, id, title, description) {
   await mkdir(directory, { recursive: true });
   const target =
     "../../../" + (language === "en" ? "" : "?lang=" + language) + "#" + id;
-  const name = escapeHtml(title + " · " + REPO.name);
+  const name = escapeHtml(pageTitle(title));
   const summary = escapeHtml(
     description.length <= 180
       ? description
@@ -69,8 +70,29 @@ async function writePreview(root, language, id, title, description) {
   );
 }
 
+function summarize(markdown) {
+  const text = plainText(markdown);
+  for (const token of marked.lexer(markdown)) {
+    if (token.type !== "paragraph") continue;
+    const intro = plainText(token.text);
+    if (intro) return { text, intro };
+  }
+  return { text, intro: text };
+}
+
 export async function buildReading(root, version) {
   const routes = guideRoutes(await readFile("README.md", "utf8"));
+  // Reuse each English page for every language that needs a fallback.
+  const english = new Map();
+  async function readPage(path, lang) {
+    if (lang !== "en") {
+      const translation = await optional(translatedPath(path, lang));
+      if (translation !== null) return summarize(translation);
+    }
+    if (!english.has(path))
+      english.set(path, summarize(await readFile(path, "utf8")));
+    return english.get(path);
+  }
   await mkdir(join(root, "data"), { recursive: true });
   for (const lang of Object.keys(LANGUAGES)) {
     const labels = JSON.parse(
@@ -78,20 +100,9 @@ export async function buildReading(root, version) {
     );
     const texts = {};
     for (const { path, id, title } of routes) {
-      const markdown =
-        (await optional(translatedPath(path, lang))) ??
-        (await readFile(path, "utf8"));
-      texts[path] = plainText(markdown);
-      const intro = marked
-        .lexer(markdown)
-        .find((token) => token.type === "paragraph" && plainText(token.text));
-      await writePreview(
-        root,
-        lang,
-        id,
-        labels[path] || title,
-        intro ? plainText(intro.text) : texts[path],
-      );
+      const { text, intro } = await readPage(path, lang);
+      texts[path] = text;
+      await writePreview(root, lang, id, labels[path] || title, intro);
     }
     await writeFile(
       join(root, "data", "search-" + lang + ".json"),

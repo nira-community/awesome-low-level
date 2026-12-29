@@ -1,4 +1,5 @@
 import { repository } from "./config.js";
+import { isHeading } from "./dom-utils.js";
 
 const icons = {
   pencil: "M4 16 16 4a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4",
@@ -36,7 +37,7 @@ export function splitWikiHash(hash) {
 export function showPageTools(root, { sourcePath, t }) {
   const doc = root.ownerDocument;
   const title = root.firstElementChild;
-  if (!title || !/^H[1-6]$/.test(title.tagName)) return;
+  if (!title || !isHeading(title)) return;
   const row = doc.createElement("div");
   row.className = "page-tools";
   const edit = doc.createElement("a");

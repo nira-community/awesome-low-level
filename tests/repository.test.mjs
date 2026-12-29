@@ -55,7 +55,7 @@ for (const [provider, expected] of Object.entries(fixtures)) {
     assert.equal(routes.contributors, root + expected.contributors);
     assert.equal(routes.contribute, root + expected.contribute);
     for (const language of Object.keys(LANGUAGES)) {
-      for (const label of ["Source on {host}", "Star on {host}"]) {
+      for (const label of ["Source on {host}", "Edit full file on {host}"]) {
         assert(
           translateUi(language, label, { host: routes.host }).includes(
             expected.host,
