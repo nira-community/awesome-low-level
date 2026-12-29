@@ -97,6 +97,7 @@ jobs:
       - name: Build Pages site
         env:
           SITE_VERSION: ${{ github.run_id }}-${{ github.run_attempt }}
+          EDITOR_ORIGIN: ${{ vars.EDITOR_ORIGIN }}
         run: npm run build
 
       - name: Upload Pages artifact

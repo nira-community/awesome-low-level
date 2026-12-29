@@ -12,6 +12,7 @@ export function sections(markdown, lexer, home = false) {
   }
   return starts
     .map(({ start, title, depth }, i) => ({
+      start,
       title,
       depth,
       original: text.slice(start, starts[i + 1]?.start).trimEnd(),

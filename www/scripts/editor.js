@@ -13,6 +13,22 @@ export function initEditor(t) {
   const preview = find("#previewTab"),
     changes = find("#changesTab");
   const discard = find("#discardDraft");
+  const form = find("#proposal");
+  const propose = find("#proposeEdit");
+  propose.textContent = t("Sign in with {host} to propose changes", {
+    host: repository.host,
+  });
+  form.onsubmit = (event) => {
+    if (form.hidden || propose.disabled) return event.preventDefault();
+    form.elements.namedItem("original").value = original;
+    form.elements.namedItem("draft").value = field.value;
+  };
+  function updateProposal() {
+    propose.disabled =
+      !field.value.trim() ||
+      field.value.trimEnd() === original ||
+      stale !== null;
+  }
   const sourceLink = find("#openSource");
   const host = { host: repository.host };
   find("#writingGuide").href =
@@ -20,6 +36,14 @@ export function initEditor(t) {
   sourceLink.textContent = t("Open in {host}", host);
   let key, original, stale, timer;
   const memory = new Map();
+  const controls = new WeakMap();
+  // Restore a missing control on history navigation without duplicating it.
+  window.addEventListener("pageshow", () => {
+    for (const heading of document.getElementById("content").children) {
+      const button = controls.get(heading);
+      if (button && !heading.contains(button)) heading.append(button);
+    }
+  });
 
   function render() {
     clearTimeout(timer);
@@ -57,6 +81,8 @@ export function initEditor(t) {
 
   function save() {
     const dirty = field.value !== original;
+    if (!dirty) stale = null;
+    updateProposal();
     discard.disabled = !dirty;
     const data = { original: stale ?? original, text: field.value };
     if (dirty) memory.set(key, data);
@@ -117,7 +143,9 @@ export function initEditor(t) {
   }
   dialog.addEventListener("close", () => clearTimeout(timer));
 
-  function open(path, occurrence, title, section) {
+  function open(path, occurrence, title, section, position) {
+    form.elements.namedItem("path").value = path;
+    form.elements.namedItem("index").value = String(position);
     key =
       "nira:draft:" +
       repository.fileBase +
@@ -137,6 +165,7 @@ export function initEditor(t) {
       draft = null;
     stale = draft && draft.original !== original ? draft.original : null;
     field.value = draft?.text ?? original;
+    updateProposal();
     discard.disabled = field.value === original;
     status.textContent =
       stale !== null
@@ -193,8 +222,9 @@ export function initEditor(t) {
           window.open(repository.editBase + path, "_blank", "noopener");
           return;
         }
-        open(path, occurrence, title, parts[position]);
+        open(path, occurrence, title, parts[position], position);
       };
+      controls.set(node, button);
       node.append(button);
     };
   }

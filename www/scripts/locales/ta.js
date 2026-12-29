@@ -1,4 +1,6 @@
 export default {
+  "Sign in with {host} to propose changes":
+    "மாற்றங்களைப் பரிந்துரைக்க {host} வழியாக உள்நுழையவும்",
   "Edit {heading}": "{heading} பகுதியைத் திருத்து",
   Bold: "தடித்த எழுத்து",
   Italic: "சாய்வெழுத்து",

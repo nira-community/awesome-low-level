@@ -95,6 +95,13 @@
             </div>
         </div>
         <p id="draftStatus" role="status"></p>
+        <form id="proposal" hidden method="post" target="_blank" rel="noopener">
+            <input type="hidden" name="path">
+            <input type="hidden" name="index">
+            <input type="hidden" name="original">
+            <input type="hidden" name="draft">
+            <button id="proposeEdit" disabled></button>
+        </form>
         <p data-text="Copy your section, open the file and replace only the matching section. Review the changes and submit a pull request there."></p>
         <div class="editor-actions">
             <button id="discardDraft" data-text="Discard draft"></button>

@@ -38,6 +38,8 @@
 .editor-actions a { margin-left: auto; }
 .editor button { min-width: 36px; }
 .editor button:disabled { opacity: .6; cursor: default; }
+#proposeEdit { width: 100%; padding: 10px; background: var(--accent); color: var(--bg); }
+.edit-section svg { display: block; width: 16px; height: 16px; }
 .editor-panes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

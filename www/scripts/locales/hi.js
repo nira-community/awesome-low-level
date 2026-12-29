@@ -1,4 +1,6 @@
 export default {
+  "Sign in with {host} to propose changes":
+    "बदलाव सुझाने के लिए {host} से साइन इन करें",
   "Edit {heading}": "{heading} संपादित करें",
   Bold: "मोटा अक्षर",
   Italic: "तिरछा अक्षर",

@@ -265,6 +265,48 @@ try {
   assert((await page.evaluate(() => window.aborts)) > before);
   delay = 0;
   await page.setViewportSize({ width: 375, height: 812 });
+  async function switchLanguages(home) {
+    for (const lang of ["ta", "en", "hi", "en"]) {
+      await page.selectOption("#languageSelect", lang);
+      await page.waitForSelector(
+        `html[lang="${lang}"] #content:not([aria-busy]) ${home ? "#wiki-home-title" : ".view-title"} .edit-section svg`,
+      );
+      const missing = await page
+        .locator("#content > :is(h1,h2,h3,h4,h5,h6)")
+        .evaluateAll((headings) =>
+          headings
+            .filter((h) => {
+              const icons = h.querySelectorAll(".edit-section svg");
+              return (
+                icons.length !== 1 ||
+                !icons[0].getBoundingClientRect().width ||
+                getComputedStyle(icons[0]).visibility === "hidden"
+              );
+            })
+            .map((h) => h.id),
+        );
+      assert.deepEqual(missing, []);
+      await page.locator("#content .edit-section").first().click();
+      await page.waitForSelector("#editor[open]");
+      await page.keyboard.press("Escape");
+    }
+  }
+  await page.goto(base + "?lang=en#roadmap");
+  await ready();
+  await switchLanguages(false);
+  await page.goto(base + "?lang=en");
+  await page.waitForSelector("#wiki-home-title");
+  await switchLanguages(true);
+  await page.goBack();
+  await page.waitForSelector(
+    'html[lang="hi"] #wiki-home-title .edit-section svg',
+  );
+  assert.equal(await page.inputValue("#languageSelect"), "hi");
+  await page.goForward();
+  await page.waitForSelector(
+    'html[lang="en"] #wiki-home-title .edit-section svg',
+  );
+  assert.equal(await page.inputValue("#languageSelect"), "en");
   const englishPaths = new Map();
   const translations = Object.keys(LANGUAGES).filter((lang) => lang !== "en");
   for (const lang of ["en", ...translations]) {

@@ -32,6 +32,14 @@ export function translateUi(language, text, values = {}) {
 }
 
 export function initLanguage(dom, language, t) {
+  // Each language has a separately cached HTML URL. Pin switches to the
+  // current asset build, then keep shared URLs independent of deployments.
+  const version = new URL(import.meta.url).searchParams.get("v");
+  const current = new URL(location.href);
+  if (version && current.searchParams.has("_build")) {
+    current.searchParams.delete("_build");
+    history.replaceState(history.state, "", current);
+  }
   document.documentElement.lang = language;
   for (const [code, { name }] of Object.entries(LANGUAGES)) {
     const option = new Option(name, code);
@@ -39,10 +47,15 @@ export function initLanguage(dom, language, t) {
     dom.languageSelect.add(option);
   }
   dom.languageSelect.value = language;
+  window.addEventListener("pageshow", () => {
+    dom.languageSelect.value = language;
+  });
   dom.languageSelect.addEventListener("change", () => {
-    window.location.assign(
-      languageUrl(window.location.href, dom.languageSelect.value),
+    const target = new URL(
+      languageUrl(location.href, dom.languageSelect.value),
     );
+    if (version) target.searchParams.set("_build", version);
+    location.assign(target);
   });
   if (language !== "en") {
     for (const selector of [
