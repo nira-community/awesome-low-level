@@ -21,13 +21,8 @@
     text-decoration: none;
 }
 
-.brand-title {
-    padding: 3px 10px;
-    background: var(--white);
-    color: #000000;
-    font-weight: 600;
-    line-height: 1.4;
-    border-radius: var(--radius);
+.brand-icon {
+    flex-shrink: 0;
 }
 
 .brand-tag {
