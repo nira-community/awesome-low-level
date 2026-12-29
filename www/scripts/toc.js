@@ -10,18 +10,39 @@ const CHEVRON =
 const ORIGINAL_LABELS = new Map([
   ["docs/about.md", "Why We Made This ?"],
   ["docs/getting-started/README.md", "How to Refer ?"],
-  ["docs/fundamentals/low-level-programming.md", "What is Low-Level Programming ?"],
+  [
+    "docs/fundamentals/low-level-programming.md",
+    "What is Low-Level Programming ?",
+  ],
   ["docs/learning/README.md", "How to Learn ?"],
   ["docs/roadmap/before-you-start.md", "Let's Gooo !"],
-  ["docs/roadmap/3-assembly/how-much-assembly-do-you-need.md", "How Much Assembly Do You Need ?"],
+  [
+    "docs/roadmap/3-assembly/how-much-assembly-do-you-need.md",
+    "How Much Assembly Do You Need ?",
+  ],
   ["docs/fundamentals/c/README.md", "Why Learning C is Important ?"],
   ["docs/fundamentals/c/expectations.md", "What Does C Expect From You ?"],
-  ["docs/roadmap/7-modern-languages/README.md", "7. Learn Modern Low-Level Languages (Optional)"],
-  ["docs/roadmap/7-modern-languages/procedural-languages/README.md", "Procedural Languages"],
-  ["docs/roadmap/7-modern-languages/non-procedural-languages/README.md", "Non-Procedural Languages"],
+  [
+    "docs/roadmap/7-modern-languages/README.md",
+    "7. Learn Modern Low-Level Languages (Optional)",
+  ],
+  [
+    "docs/roadmap/7-modern-languages/procedural-languages/README.md",
+    "Procedural Languages",
+  ],
+  [
+    "docs/roadmap/7-modern-languages/non-procedural-languages/README.md",
+    "Non-Procedural Languages",
+  ],
   ["docs/roadmap/8-specializations/README.md", "8. Pick a Specialized Field"],
-  ["docs/roadmap/8-specializations/which-field-to-pick/README.md", "Which Field to Pick ?"],
-  ["docs/roadmap/8-specializations/which-field-to-pick/following-how-close-you-want-to-be-to-hardware.md", "Following How Close You Want to Be to Hardware"],
+  [
+    "docs/roadmap/8-specializations/which-field-to-pick/README.md",
+    "Which Field to Pick ?",
+  ],
+  [
+    "docs/roadmap/8-specializations/which-field-to-pick/following-how-close-you-want-to-be-to-hardware.md",
+    "Following How Close You Want to Be to Hardware",
+  ],
 ]);
 
 export function routeIdFor(path, label, seen) {
@@ -69,7 +90,7 @@ function setExpanded(node, open) {
   node.lastElementChild.hidden = !open;
 }
 
-function buildList(items, registry, branches, language) {
+function buildList(items, registry, branches, t) {
   const list = document.createElement("ul");
 
   items.forEach((item) => {
@@ -88,10 +109,13 @@ function buildList(items, registry, branches, language) {
       toggle.type = "button";
       toggle.className = "toc-toggle";
       toggle.innerHTML = CHEVRON;
-      toggle.setAttribute("aria-label", language === "ta" ? `${item.text} துணைப் பக்கங்கள்` : language === "hi" ? `${item.text} के उप-पृष्ठ` : `Toggle ${item.text} subsections`);
+      toggle.setAttribute(
+        "aria-label",
+        t("Toggle {title} subsections", { title: item.text }),
+      );
       node.querySelector(".toc-spacer").replaceWith(toggle);
 
-      const sub = buildList(item.children, registry, branches, language);
+      const sub = buildList(item.children, registry, branches, t);
       sub.className = "toc-children";
       node.classList.add("has-children");
       node.append(sub);
@@ -105,10 +129,10 @@ function buildList(items, registry, branches, language) {
   return list;
 }
 
-export function createToc(items, onExpansionChange, language = "en") {
+export function createToc(items, onExpansionChange, t) {
   const registry = new Map();
   const branches = [];
-  const el = buildList(items, registry, branches, language);
+  const el = buildList(items, registry, branches, t);
   let currentEntry = null;
   let highlighted = [];
 
@@ -129,8 +153,9 @@ export function createToc(items, onExpansionChange, language = "en") {
     );
   }
 
-  function setCurrent(id) {
+  function setCurrent(id, { currentPage = true } = {}) {
     currentEntry?.link.classList.remove("current");
+    currentEntry?.link.removeAttribute("aria-current");
     highlighted.forEach((node) => node.classList.remove("has-current"));
     highlighted = [];
     currentEntry = null;
@@ -144,6 +169,7 @@ export function createToc(items, onExpansionChange, language = "en") {
 
     currentEntry = entry;
     entry.link.classList.add("current");
+    if (currentPage) entry.link.setAttribute("aria-current", "page");
 
     let { parent } = entry.item;
     while (parent) {

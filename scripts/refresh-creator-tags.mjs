@@ -1,7 +1,8 @@
 import {appendFile, mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {creatorHandle, freshCreatorMetadata, selectWikiTopics} from '../www/scripts/creators.js';
+import {creatorHandle, freshCreatorMetadata} from '../www/scripts/creators/metadata.js';
+import {selectWikiTopics} from '../www/scripts/creators/topics.js';
 
 const API_BASE = 'https://www.googleapis.com/youtube/v3/';
 const MAX_UPLOADS = 12;

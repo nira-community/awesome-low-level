@@ -1,3 +1,4 @@
+import { cachedLoader } from "./cache.js";
 import { escapeHtml } from "./dom-utils.js";
 
 const SHOW_DELAY = 300;
@@ -5,7 +6,11 @@ const HIDE_DELAY = 200;
 const SUMMARY_API = "https://en.wikipedia.org/api/rest_v1/page/summary/";
 
 export function createWikiPreview(container, t = (text) => text) {
-  const cache = new Map();
+  const loadSummary = cachedLoader(async (title) => {
+    const response = await fetch(SUMMARY_API + title);
+    if (!response.ok) throw new Error("Preview unavailable");
+    return response.json();
+  }, 50);
   const previewEl = document.createElement("div");
   previewEl.className = "wiki-preview";
   document.body.append(previewEl);
@@ -50,29 +55,18 @@ export function createWikiPreview(container, t = (text) => text) {
       return;
     }
 
-    if (cache.has(title)) {
-      render(cache.get(title));
-      position(anchor);
-      return;
-    }
     previewEl.innerHTML = `<p class="wiki-preview-status">${escapeHtml(t("Loading…"))}</p>`;
     position(anchor);
 
     try {
-      const response = await fetch(`${SUMMARY_API}${title}`);
-      if (!response.ok) {
-        throw new Error(`Wikipedia responded with ${response.status}`);
-      }
-      const data = await response.json();
-      cache.set(title, data);
+      const data = await loadSummary(title);
       if (activeLink === anchor) {
         render(data);
         position(anchor);
       }
     } catch {
       if (activeLink === anchor) {
-        previewEl.innerHTML =
-          `<p class="wiki-preview-status">${escapeHtml(t("No preview available."))}</p>`;
+        previewEl.innerHTML = `<p class="wiki-preview-status">${escapeHtml(t("No preview available."))}</p>`;
         position(anchor);
       }
     }
