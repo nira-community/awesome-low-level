@@ -14,7 +14,7 @@ export async function versionAssets(root, version) {
 
   await versionReferences(
     join(root, "index.html"),
-    /((?:src|href)="(?:style|scripts|vendor)\/[^"?]+\.(?:js|css))(?=")/g,
+    /((?:src|href)="(?:(?:style|scripts|vendor)\/[^"?]+\.(?:js|css)|\.\/assets\/fav\.jpg))(?=")/g,
   );
   const scripts = join(root, "scripts");
   for (const file of await readdir(scripts, { recursive: true })) {

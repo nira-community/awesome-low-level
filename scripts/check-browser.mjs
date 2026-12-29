@@ -263,6 +263,12 @@ try {
   await page.waitForSelector("#wiki-home-title");
   const contents = page.locator("#tocBox");
   const community = page.locator("#community");
+  const brand = page.locator(".brand-icon");
+  await brand.evaluate((image) => image.decode());
+  assert.equal(
+    await brand.getAttribute("src"),
+    await page.locator('link[rel="icon"]').getAttribute("href"),
+  );
   await page.waitForSelector("#cmStats b");
   const initial = await contents.boundingBox();
   const card = await community.boundingBox();
@@ -350,6 +356,9 @@ try {
     assert(ids.includes("how-to-refer-"));
     await page.waitForSelector("#cmStats b");
     assert.equal(await page.locator("#cmStats b").count(), 3);
+    const avatars = await page.locator("#cmAvatars").boundingBox();
+    const actions = await page.locator(".cm-actions").boundingBox();
+    assert(actions.y >= avatars.y + avatars.height);
     assert.equal(
       await page.locator(".cm-more").getAttribute("href"),
       repository.contributors,
