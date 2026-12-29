@@ -138,7 +138,7 @@
 }
 
 .toc-row a:is(:hover, :focus-visible) {
-    color: var(--link);
+    color: var(--accent);
     background: var(--bg-raised);
 }
 

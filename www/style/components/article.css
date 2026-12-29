@@ -112,8 +112,8 @@
     word-break: break-word;
 }
 
-.content a[href] :is(strong, b) {
-    color: inherit;
+.content a:visited {
+    color: var(--accent-visited);
 }
 
 /* small arrow on external links */
@@ -132,7 +132,7 @@
 }
 
 .content a.wiki-term:hover {
-    text-decoration: underline solid currentColor;
+    text-decoration: underline solid var(--accent);
 }
 
 .content :is(ul, ol) {

@@ -15,7 +15,7 @@
 }
 
 .page-tools a:hover {
-    color: var(--link);
+    color: var(--accent);
 }
 
 .back-to-top {

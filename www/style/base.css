@@ -34,25 +34,22 @@ body {
 }
 
 ::selection {
-    background: var(--accent);
-    color: var(--bg);
+    background: #25558a;
+    color: var(--white);
 }
 
 /* Shared navigation and article link states */
 .source-link,
 .crumbs a,
-#writingGuide,
-.editor-path[href],
+.toc-tool,
 .cm-links a,
 .cm-more,
-.content a:where([href]) {
-    color: var(--link);
+.content a {
+    color: var(--accent);
     text-decoration: none;
 }
 
-.toc-tool { color: var(--accent); }
-
-:is(.source-link, .crumbs a, .toc-tool, #writingGuide, .editor-path[href], .cm-links a, .cm-more, .content a[href]):is(:hover, :focus-visible) {
+:is(.source-link, .crumbs a, .toc-tool, .cm-links a, .cm-more, .content a):is(:hover, :focus-visible) {
     text-decoration: underline;
     text-underline-offset: 3px;
 }

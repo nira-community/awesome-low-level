@@ -16,7 +16,7 @@
 }
 
 .content .permalink:is(:hover, :focus-visible) {
-    color: var(--link);
+    color: var(--accent);
 }
 
 @media (hover: none) {
@@ -66,8 +66,8 @@
 }
 
 .article-nav a:is(:hover, :focus-visible, [aria-current]) {
-    color: var(--link);
-    border-color: var(--accent);
+    color: var(--accent);
+    border-color: currentColor;
     text-decoration: none;
 }
 

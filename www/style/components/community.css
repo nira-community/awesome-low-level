@@ -36,7 +36,7 @@
 
 .cm-primary,
 .cm-primary:hover {
-    background: var(--accent);
+    background: var(--ink);
     border-color: var(--bg);
     color: var(--bg);
 }

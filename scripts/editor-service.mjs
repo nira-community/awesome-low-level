@@ -48,7 +48,7 @@ function page(res, title, body, status = 200) {
   res.end(
     '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
       html(title) +
-      "</title><style>:root{color-scheme:light dark}body{font:17px/1.6 system-ui;max-width:48rem;margin:7vh auto;padding:0 1rem;overflow-wrap:anywhere}pre{white-space:pre-wrap;border:1px solid GrayText;padding:1em}a{color:light-dark(#075aaa,#4a9eff)}button{font:inherit;background:CanvasText;color:Canvas;padding:.55em 1em;border:0;border-radius:0;cursor:pointer}:focus-visible{outline:2px solid CanvasText;outline-offset:2px}form{display:inline-block;margin:0 8px 6px 0}</style><main><h1>" +
+      "</title><style>body{font:17px/1.6 system-ui;max-width:48rem;margin:7vh auto;padding:0 1rem;overflow-wrap:anywhere;color:#192536}pre{white-space:pre-wrap;background:#f2f5f8;padding:1em;border-radius:0}button,a{font:inherit;background:#1459ab;color:white;padding:.55em 1em;border:0;border-radius:0;display:inline-block;cursor:pointer}form{display:inline-block;margin:0 8px 6px 0}</style><main><h1>" +
       html(title) +
       "</h1>" +
       body +

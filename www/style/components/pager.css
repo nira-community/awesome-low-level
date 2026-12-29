@@ -29,7 +29,7 @@
 }
 
 .pager strong {
-    color: var(--link);
+    color: var(--accent);
     font-weight: 500;
 }
 
