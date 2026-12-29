@@ -28,7 +28,6 @@ const dom = {
   crumbs: getElement("crumbs"),
   pager: getElement("pager"),
   stats: getElement("cmStats"),
-  contributors: getElement("cmContribs"),
   avatars: getElement("cmAvatars"),
   languageSelect: getElement("languageSelect"),
 };

@@ -65,7 +65,6 @@ export function initLanguage(dom, language, t) {
       "#community .box-title",
       ".cm-primary",
       ".cm-label",
-      ".cm-links a",
     ]) {
       document.querySelectorAll(selector).forEach((node) => {
         node.textContent = t(node.textContent.trim());

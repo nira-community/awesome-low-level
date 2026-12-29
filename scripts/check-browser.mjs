@@ -358,12 +358,12 @@ try {
       await page.locator("#cmAvatars a").first().getAttribute("href"),
       repository.origin + "/reader",
     );
-    for (const key of ["url", "issue", "contribute"]) {
-      for (const link of await page
-        .locator("a[data-repository=" + key + "]")
-        .all())
-        assert.equal(await link.getAttribute("href"), repository[key]);
-    }
+    assert.equal(
+      await page.locator("#community a[data-repository]").count(),
+      2,
+    );
+    for (const link of await page.locator('a[data-repository="url"]').all())
+      assert.equal(await link.getAttribute("href"), repository.url);
     assert(
       (await page.locator(".source-link").textContent()).includes(
         repository.host,

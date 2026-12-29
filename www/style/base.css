@@ -42,14 +42,13 @@ body {
 .source-link,
 .crumbs a,
 .toc-tool,
-.cm-links a,
 .cm-more,
 .content a {
     color: var(--accent);
     text-decoration: none;
 }
 
-:is(.source-link, .crumbs a, .toc-tool, .cm-links a, .cm-more, .content a):is(:hover, :focus-visible) {
+:is(.source-link, .crumbs a, .toc-tool, .cm-more, .content a):is(:hover, :focus-visible) {
     text-decoration: underline;
     text-underline-offset: 3px;
 }

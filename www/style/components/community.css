@@ -4,7 +4,7 @@
     min-width: min(260px, 100%);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 }
 
 .community .box-head {
@@ -19,7 +19,14 @@
 }
 
 .cm-btn {
-    padding: 6px 12px;
+    display: grid;
+    place-items: center;
+    flex: 1 1 8rem;
+    min-width: 0;
+    min-height: 40px;
+    padding: 7px 10px;
+    text-align: center;
+    overflow-wrap: anywhere;
     background: var(--bg-raised);
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
@@ -46,23 +53,43 @@
 }
 
 .cm-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    margin-top: -6px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-content: center;
+    flex: 1;
+    text-align: center;
     font-size: var(--fs-xs);
     color: var(--muted);
 }
 
+.cm-stats span + span {
+    border-inline-start: 1px solid var(--line-strong);
+}
+
 .cm-stats b {
+    display: block;
+    font-size: var(--fs-lg);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
     color: var(--ink);
     font-weight: 600;
 }
 
+.cm-contributors {
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+}
+
+.cm-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+}
+
 .cm-label {
-    margin: 0 0 6px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--line);
     font-size: var(--fs-2xs);
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -70,17 +97,23 @@
     color: var(--muted);
 }
 
-.cm-avatars {
+.cm-avatars:not(:empty) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+    margin-top: 8px;
+}
+
+.cm-avatars a {
+    width: clamp(26px, calc((100% - 42px) / 8), 32px);
 }
 
 .cm-avatars img {
     display: block;
-    width: 28px;
-    height: 28px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
     background: var(--bg-raised);
@@ -91,18 +124,5 @@
 }
 
 .cm-more {
-    margin-left: 4px;
-    font-size: var(--fs-xs);
-}
-
-/* pinned to the bottom of the box */
-.cm-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    margin: auto 0 0;
-    padding: 10px 0 0;
-    list-style: none;
-    border-top: 1px solid var(--line);
     font-size: var(--fs-xs);
 }

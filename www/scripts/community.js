@@ -54,21 +54,15 @@ export function initCommunity(dom, language, t) {
       const profile = new URL(person.profile);
       if (profile.origin !== repository.origin || avatar.protocol !== "https:")
         return "";
-      avatar.searchParams.set("s", "56");
+      avatar.searchParams.set("s", "64");
       return (
         `<a href="${escapeHtml(profile.href)}" target="_blank" ` +
         `rel="noopener" title="${login}">` +
         `<img src="${escapeHtml(avatar.href)}" alt="${login}" ` +
-        'width="28" height="28" loading="lazy"></a>'
+        'width="32" height="32" loading="lazy"></a>'
       );
     });
-    const linkLabel = t(people.length ? "all" : "View contributors");
-    links.push(
-      `<a class="cm-more" href="${repository.contributors}" ` +
-        `target="_blank" rel="noopener">${linkLabel} →</a>`,
-    );
     dom.avatars.innerHTML = links.join("");
-    dom.contributors.hidden = false;
   }
 
   fetchCommunityData()
